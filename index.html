@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Boussole 2027 — Comparateur & Analyse Politique</title>
-  <!-- Tailwind CSS via CDN avec adaptation automatique au système -->
+  <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -62,9 +62,7 @@
   <!-- Contenu principal -->
   <main class="flex-1 max-w-3xl w-full mx-auto px-4 pt-4 pb-28">
 
-    <!-- ========================================================= -->
-    <!-- ONGLET 1 : CARTE POLITIQUE & AGENDA                       -->
-    <!-- ========================================================= -->
+    <!-- ONGLET 1 : CARTE POLITIQUE & AGENDA -->
     <section id="tab-map" class="tab-panel fade-in space-y-4">
       <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm">
         <div class="flex items-start justify-between gap-2 mb-3">
@@ -85,11 +83,13 @@
           <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span>Centre</span>
           <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-blue-700"></span>Droite</span>
           <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-indigo-700"></span>Extrême droite</span>
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-teal-600"></span>Souverainiste</span>
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-violet-600"></span>Indép.</span>
           <span class="flex items-center gap-1"><span class="text-amber-500 text-xs leading-none">★</span>Moi</span>
         </div>
       </div>
 
-      <!-- Résumé candidat sélectionné -->
+      <!-- Fiche résumé au clic sur un point -->
       <div id="map-selected-card" class="hidden bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-700 shadow-sm fade-in"></div>
 
       <!-- CTA si aucun vote -->
@@ -98,7 +98,7 @@
         <button onclick="switchTab('vote')" class="shrink-0 px-3.5 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 dark:bg-amber-500 dark:hover:bg-amber-400 text-white dark:text-slate-950 text-xs font-bold shadow-sm transition">Voter</button>
       </div>
 
-      <!-- AGENDA & INTERVENTIONS MÉDIAS -->
+      <!-- Agenda & Interventions médias -->
       <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
           <div>
@@ -113,9 +113,7 @@
       </div>
     </section>
 
-    <!-- ========================================================= -->
-    <!-- ONGLET 2 : AVIS (60 QUESTIONS EN 10 CATÉGORIES)           -->
-    <!-- ========================================================= -->
+    <!-- ONGLET 2 : AVIS (60 QUESTIONS EN 10 CATÉGORIES) -->
     <section id="tab-vote" class="tab-panel hidden fade-in space-y-4">
       <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
         <div class="flex items-center justify-between gap-2">
@@ -141,19 +139,15 @@
       <div id="questions-list" class="space-y-4"></div>
     </section>
 
-    <!-- ========================================================= -->
-    <!-- ONGLET 3 : ANALYSE                                        -->
-    <!-- ========================================================= -->
+    <!-- ONGLET 3 : ANALYSE -->
     <section id="tab-analysis" class="tab-panel hidden fade-in space-y-4">
       <div id="analysis-container" class="space-y-4"></div>
     </section>
 
-    <!-- ========================================================= -->
-    <!-- ONGLET 4 : CANDIDATS & DONNÉES                            -->
-    <!-- ========================================================= -->
+    <!-- ONGLET 4 : CANDIDATS & DONNÉES -->
     <section id="tab-candidates" class="tab-panel hidden fade-in space-y-4">
       <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm space-y-1.5">
-        <h2 class="text-base font-bold text-slate-900 dark:text-white">Les 10 candidats suivis</h2>
+        <h2 class="text-base font-bold text-slate-900 dark:text-white">Les 12 candidats suivis</h2>
         <p class="text-xs text-slate-500 dark:text-slate-400">Fiches sourcées sur les programmes et bases publiques (<a href="https://www.data.gouv.fr" target="_blank" rel="noopener" class="text-blue-700 dark:text-amber-400 hover:underline">data.gouv.fr</a>, <a href="https://www.vie-publique.fr" target="_blank" rel="noopener" class="text-blue-700 dark:text-amber-400 hover:underline">vie-publique.fr</a>).</p>
       </div>
 
@@ -179,20 +173,21 @@
       </div>
     </section>
 
-    <!-- ========================================================= -->
-    <!-- ONGLET 5 : LEXIQUE (18 FICHES)                            -->
-    <!-- ========================================================= -->
+    <!-- ONGLET 5 : LEXIQUE (18 FICHES) -->
     <section id="tab-glossary" class="tab-panel hidden fade-in space-y-4">
       <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
-        <div>
-          <h2 class="text-base font-bold text-slate-900 dark:text-white">Lexique politique</h2>
-          <p class="text-xs text-slate-500 dark:text-slate-400">18 fiches pédagogiques neutres sur les courants et notions clés.</p>
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold text-slate-900 dark:text-white">Lexique politique</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">18 fiches pédagogiques neutres sur les courants et notions clés.</p>
+          </div>
+          <button id="btn-back-to-analysis" onclick="returnToAnalysis()" class="hidden shrink-0 px-3 py-1.5 rounded-xl bg-blue-700 hover:bg-blue-800 dark:bg-amber-500 dark:hover:bg-amber-400 text-white dark:text-slate-950 text-[11px] font-bold shadow-sm transition">← Retour à l'analyse</button>
         </div>
         <div class="relative">
           <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z"/>
           </svg>
-          <input id="glossary-search" type="text" placeholder="Rechercher (ex: ESS, libéralisme, laïcité...)" class="w-full pl-9 pr-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-600" />
+          <input id="glossary-search" type="text" placeholder="Rechercher (ex: ESS, libéralisme, souverainisme...)" class="w-full pl-9 pr-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-600" />
         </div>
       </div>
       <div id="glossary-list" class="space-y-3"></div>
@@ -200,7 +195,7 @@
 
   </main>
 
-  <!-- Barre de navigation fixe en bas -->
+  <!-- Barre de navigation fixe inférieure -->
   <nav class="fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-slate-950/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 safe-bottom">
     <div class="max-w-3xl mx-auto grid grid-cols-5 px-1 pt-1.5 pb-1">
       <button data-tab="map" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-blue-700 dark:text-amber-400 transition">
@@ -250,24 +245,26 @@
 
   <script>
     // =========================================================================
-    // CONFIGURATION & STOCKAGE LOCAL (CONSERVE LES CLÉS q1..q50)
+    // CONFIGURATION & STOCKAGE LOCAL (CLÉS STABLES q1 à q60)
     // =========================================================================
     const STORAGE_VOTES_KEY = 'boussole_2027_votes_v6';
     const STORAGE_WEIGHTS_KEY = 'boussole_2027_weights_v6';
     const STORAGE_DATA_URL_KEY = 'boussole_2027_remote_url_v6';
-    const NSP_VALUE = 'nsp'; // Ne se prononce pas
+    const NSP_VALUE = 'nsp';
 
     let CANDIDATES = [
-      { id: 'JM', name: 'Jean-Luc Mélenchon', initials: 'JM', party: 'La France insoumise (LFI)', bloc: 'Gauche', color: '#e11d48', x: -8.6, y: 7.2, bio: 'Figure de la gauche radicale et écosocialiste, défenseur d’une rupture institutionnelle (VIe République) et d’une planification écologique.', url: 'https://lafranceinsoumise.fr', sourceLabel: 'lafranceinsoumise.fr' },
+      { id: 'JM', name: 'Jean-Luc Mélenchon', initials: 'JLM', party: 'La France insoumise (LFI)', bloc: 'Gauche', color: '#e11d48', x: -8.6, y: 7.2, bio: 'Figure de la gauche radicale et écosocialiste, défenseur d’une rupture institutionnelle (VIe République) et d’une planification écologique.', url: 'https://lafranceinsoumise.fr', sourceLabel: 'lafranceinsoumise.fr' },
       { id: 'FR', name: 'Fabien Roussel', initials: 'FR', party: 'Parti communiste français (PCF)', bloc: 'Gauche', color: '#be123c', x: -8.0, y: 3.4, bio: 'Dirigeant du PCF, promoteur d’une gauche du travail, de la réindustrialisation, du nucléaire public et des services publics forts.', url: 'https://www.pcf.fr', sourceLabel: 'pcf.fr' },
-      { id: 'RG', name: 'Raphaël Glucksmann', initials: 'RG', party: 'Place publique / Primaire gauche', bloc: 'Gauche', color: '#ec4899', x: -4.2, y: 6.8, bio: 'Eurodéputé social-démocrate, engagé pour une Europe souveraine, la justice fiscale et la transition écologique régulée.', url: 'https://place-publique.eu', sourceLabel: 'place-publique.eu' },
+      { id: 'RG', name: 'Raphaël Glucksmann', initials: 'RG', party: 'Place publique / PS', bloc: 'Gauche', color: '#ec4899', x: -4.2, y: 6.8, bio: 'Eurodéputé social-démocrate, engagé pour une Europe souveraine, la justice fiscale et la transition écologique régulée.', url: 'https://place-publique.eu', sourceLabel: 'place-publique.eu' },
       { id: 'DB', name: 'Delphine Batho', initials: 'DB', party: 'Génération Écologie', bloc: 'Écologie', color: '#059669', x: -5.4, y: 7.8, bio: 'Ancienne ministre de l’Écologie, porte-voix d’une écologie de la sobriété centrée sur le respect des limites planétaires.', url: 'https://www.generationecologie.fr', sourceLabel: 'generationecologie.fr' },
       { id: 'GA', name: 'Gabriel Attal', initials: 'GA', party: 'Renaissance', bloc: 'Centre', color: '#0ea5e9', x: 3.4, y: 2.2, bio: 'Représentant du centre libéral-social, attaché à la compétitivité, au nucléaire et à l’autorité républicaine à l’école.', url: 'https://parti-renaissance.fr', sourceLabel: 'parti-renaissance.fr' },
       { id: 'EP', name: 'Édouard Philippe', initials: 'EP', party: 'Horizons', bloc: 'Centre', color: '#0284c7', x: 5.2, y: 0.8, bio: 'Ancien Premier ministre, positionné au centre-droit pragmatique sur le désendettement, l’industrie et l’allongement de la vie active.', url: 'https://horizonsleparti.fr', sourceLabel: 'horizonsleparti.fr' },
       { id: 'BR', name: 'Bruno Retailleau', initials: 'BR', party: 'Les Républicains (LR)', bloc: 'Droite', color: '#1d4ed8', x: 6.4, y: -6.4, bio: 'Figure de la droite républicaine et conservatrice, axée sur la fermeté pénale, l’ordre et la baisse des prélèvements obligatoires.', url: 'https://republicains.fr', sourceLabel: 'republicains.fr' },
       { id: 'DL', name: 'David Lisnard', initials: 'DL', party: 'Nouvelle Énergie', bloc: 'Droite', color: '#1e40af', x: 8.6, y: -4.4, bio: 'Maire de Cannes et président de Nouvelle Énergie, défenseur du libéralisme économique et d’un État régalien recentré.', url: 'https://www.nouvelleenergie.org', sourceLabel: 'nouvelleenergie.org' },
       { id: 'ML', name: 'Marine Le Pen', initials: 'ML', party: 'Rassemblement national (RN)', bloc: 'Extrême droite', color: '#4f46e5', x: -1.4, y: -7.4, bio: 'Cheffe de file du RN, portant une ligne souverainiste nationale mêlant protection sociale ciblée et contrôle strict des frontières.', url: 'https://rassemblementnational.fr', sourceLabel: 'rassemblementnational.fr' },
-      { id: 'EZ', name: 'Éric Zemmour', initials: 'EZ', party: 'Reconquête !', bloc: 'Extrême droite', color: '#3730a3', x: 7.0, y: -9.2, bio: 'Fondateur de Reconquête !, incarnant une droite identitaire et libéral-conservatrice axée sur l’assimilation culturelle.', url: 'https://www.parti-reconquete.fr', sourceLabel: 'parti-reconquete.fr' }
+      { id: 'EZ', name: 'Éric Zemmour', initials: 'EZ', party: 'Reconquête !', bloc: 'Extrême droite', color: '#3730a3', x: 7.0, y: -9.2, bio: 'Fondateur de Reconquête !, incarnant une droite identitaire et libéral-conservatrice axée sur l’assimilation culturelle.', url: 'https://www.parti-reconquete.fr', sourceLabel: 'parti-reconquete.fr' },
+      { id: 'NP', name: 'Natacha Polony', initials: 'NP', party: 'Nous sommes la France', bloc: 'Souverainiste', color: '#0f766e', x: -3.5, y: 1.5, bio: 'Journaliste et essayiste, fondatrice du mouvement Nous sommes la France. Ligne souverainiste de gauche et républicaine : État stratège, pacte productif, reprise des autoroutes, RIC et universalisme républicain.', url: 'https://monvote2027.fr/candidat/polony', sourceLabel: 'monvote2027.fr' },
+      { id: 'SD', name: 'Sylvain Durif', initials: 'SD', party: 'Sans étiquette / ELVITA', bloc: 'Indépendant', color: '#7c3aed', x: 0.0, y: 0.0, bio: 'Vidéaste et fondateur d’ELVITA, profil atypique sans programme chiffré exhaustif ; évoque notamment la suppression de la TVA et de la CSG.', url: 'https://votons-2027.fr/candidats/durif', sourceLabel: 'votons-2027.fr' }
     ];
 
     let AGENDA = [
@@ -296,7 +293,7 @@
       'Société & Services publics'
     ];
 
-    // 60 questions (6 par catégorie). IDs q1 à q50 conservés ; q17 séparée en q17 + q54.
+    // 60 questions uniques (6 par catégorie). q17 = Parcoursup, q54 = accès libre université.
     let QUESTIONS = [
       // 1. Économie & Fiscalité (6)
       { id: 'q1', category: 'Économie & Fiscalité', text: 'Il faut rétablir un impôt sur la fortune (ISF) renforcé incluant le patrimoine financier.',
@@ -305,8 +302,8 @@
         pour: 'Un ISF financier permet de réduire les inégalités de patrimoine qui se sont fortement accrues ces dernières années. Il dégage aussi plusieurs milliards d’euros de recettes annuelles pour financer les services publics et la transition écologique.',
         contre: 'Cet impôt peut inciter les contribuables les plus fortunés et les créateurs d’entreprises à s’installer à l’étranger. Il risque également de pénaliser l’investissement dans le capital des PME françaises.',
         ecoW: -0.95, socW: 0.2,
-        positions: { JM: 5, FR: 5, RG: 4, DB: 4, GA: 1, EP: 1, BR: 1, DL: 1, ML: 3, EZ: 1 },
-        notes: { JM: 'Propose un ISF renforcé et climatique pour financer les services publics.', RG: 'Soutient un ISF européen et climatique sur les plus hauts patrimoines.', ML: 'Propose un impôt sur la fortune financière excluant la résidence principale.', GA: 'S’oppose au retour de l’ISF pour préserver l’attractivité économique.' }
+        positions: { JM: 5, FR: 5, RG: 4, DB: 4, GA: 1, EP: 1, BR: 1, DL: 1, ML: 3, EZ: 1, NP: 4, SD: null },
+        notes: { JM: 'Propose un ISF renforcé et climatique pour financer les services publics.', RG: 'Soutient un ISF européen et climatique sur les plus hauts patrimoines.', ML: 'Propose un impôt sur la fortune financière excluant la résidence principale.', GA: 'S’oppose au retour de l’ISF pour préserver l’attractivité économique.', NP: 'Défend une fiscalité plus juste sur les grands patrimoines et le capital.' }
       },
       { id: 'q2', category: 'Économie & Fiscalité', text: 'Il faut baisser fortement les impôts de production qui pèsent sur les entreprises françaises.',
         contexte: 'Les impôts de production sont prélevés sur l’outil de travail avant même qu’une entreprise réalise des bénéfices. Leur niveau est souvent jugé supérieur en France à celui de nos voisins européens.',
@@ -314,8 +311,8 @@
         pour: 'Alléger ces charges améliore directement la compétitivité des usines françaises et encourage la réindustrialisation. Cela laisse davantage de trésorerie aux entreprises pour investir et embaucher.',
         contre: 'Cette baisse prive l’État et surtout les collectivités locales de ressources fiscales stables pour financer les infrastructures et les transports. Elle profite parfois à de grands groupes déjà très bénéficiaires.',
         ecoW: 0.9, socW: -0.1,
-        positions: { JM: 1, FR: 1, RG: 2, DB: 1, GA: 4, EP: 5, BR: 5, DL: 5, ML: 3, EZ: 5 },
-        notes: { EP: 'Demande de poursuivre la baisse des impôts de production pour soutenir l’industrie.', DL: 'Plaide pour la suppression totale de la CVAE et de la fiscalité sur le travail.' }
+        positions: { JM: 1, FR: 1, RG: 2, DB: 1, GA: 4, EP: 5, BR: 5, DL: 5, ML: 3, EZ: 5, NP: null, SD: 5 },
+        notes: { EP: 'Demande de poursuivre la baisse des impôts de production pour soutenir l’industrie.', DL: 'Plaide pour la suppression totale de la CVAE et de la fiscalité sur le travail.', SD: 'Évoque une suppression radicale de la fiscalité indirecte et sociale (TVA et CSG).' }
       },
       { id: 'q3', category: 'Économie & Fiscalité', text: 'Il faut bloquer ou encadrer les prix des produits de première nécessité en cas d’inflation.',
         contexte: 'Face aux crises énergétiques ou alimentaires, le débat oppose l’intervention directe de l’État sur les prix et le soutien ciblé au pouvoir d’achat via des chèques ou baisses de taxes.',
@@ -323,7 +320,7 @@
         pour: 'Le blocage des prix offre une protection immédiate et lisible pour les ménages modestes face aux hausses spéculatives. Il garantit l’accès aux biens essentiels sans attendre la revalorisation des salaires.',
         contre: 'Un plafonnement artificiel peut entraîner des pénuries si les prix fixés ne couvrent plus les coûts de fabrication. Il risque aussi de fragiliser les agriculteurs et les petits commerçants.',
         ecoW: -0.85, socW: 0.1,
-        positions: { JM: 5, FR: 5, RG: 3, DB: null, GA: 1, EP: 1, BR: 1, DL: 1, ML: 4, EZ: 1 },
+        positions: { JM: 5, FR: 5, RG: 3, DB: null, GA: 1, EP: 1, BR: 1, DL: 1, ML: 4, EZ: 1, NP: null, SD: null },
         notes: { JM: 'Propose de bloquer par décret les prix de l’alimentation et de l’énergie.', ML: 'Prône la baisse de la TVA sur l’énergie et les produits de première nécessité.' }
       },
       { id: 'q4', category: 'Économie & Fiscalité', text: 'La réduction rapide de la dette publique doit être la priorité budgétaire numéro un.',
@@ -332,7 +329,7 @@
         pour: 'Réduire rapidement la dette redonne à la France une souveraineté budgétaire face aux marchés financiers. Cela évite de faire peser une charge fiscale toujours plus lourde sur les jeunes générations.',
         contre: 'Une politique d’austérité trop brutale risque de casser la croissance économique et d’aggraver le chômage. Elle conduit souvent à des coupes dans l’hôpital, l’école et la transition écologique.',
         ecoW: 0.85, socW: -0.25,
-        positions: { JM: 1, FR: 1, RG: 2, DB: 2, GA: 4, EP: 5, BR: 5, DL: 5, ML: 2, EZ: 4 },
+        positions: { JM: 1, FR: 1, RG: 2, DB: 2, GA: 4, EP: 5, BR: 5, DL: 5, ML: 2, EZ: 4, NP: null, SD: null },
         notes: { EP: 'Fait du redressement des comptes publics et du désendettement sa priorité centrale.', BR: 'Réclame des économies structurelles massives sur la dépense publique.' }
       },
       { id: 'q5', category: 'Économie & Fiscalité', text: 'Il faut taxer exceptionnellement les superprofits des grandes multinationales.',
@@ -341,7 +338,7 @@
         pour: 'Cette taxe fait contribuer davantage les acteurs économiques qui ont le plus profité des crises mondiales. Elle renforce le sentiment de justice fiscale au moment où des efforts sont demandés aux ménages.',
         contre: 'La notion de « superprofit » est difficile à définir juridiquement sans créer d’instabilité fiscale. Elle peut dissuader les entreprises d’investir en France ou être répercutée sur les prix de vente.',
         ecoW: -0.8, socW: 0.15,
-        positions: { JM: 5, FR: 5, RG: 4, DB: 4, GA: 2, EP: 1, BR: 1, DL: 1, ML: 3, EZ: 1 }
+        positions: { JM: 5, FR: 5, RG: 4, DB: 4, GA: 2, EP: 1, BR: 1, DL: 1, ML: 3, EZ: 1, NP: null, SD: null }
       },
       { id: 'q51', category: 'Économie & Fiscalité', text: 'Il faut réduire fortement les niches fiscales accordées aux entreprises (CIR, exonérations) sans contrepartie sociale ou écologique.',
         contexte: 'Les aides publiques aux entreprises représentent plusieurs dizaines de milliards d’euros chaque année via des exonérations de cotisations et des crédits d’impôt.',
@@ -349,7 +346,7 @@
         pour: 'Conditionner ou réduire ces niches permet de dégager d’importantes recettes budgétaires et d’orienter les aides uniquement vers les entreprises qui créent des emplois durables en France.',
         contre: 'Revenir sur ces dispositifs alourdirait brutalement le coût du travail et fragiliserait l’attractivité industrielle et la recherche privée.',
         ecoW: -0.85, socW: 0.2,
-        positions: { JM: 5, FR: 5, RG: 4, DB: 5, GA: 1, EP: 1, BR: 2, DL: 2, ML: 3, EZ: 2 }
+        positions: { JM: 5, FR: 5, RG: 4, DB: 5, GA: 1, EP: 1, BR: 2, DL: 2, ML: 3, EZ: 2, NP: null, SD: null }
       },
 
       // 2. Travail & Retraites (6)
@@ -359,7 +356,7 @@
         pour: 'Revenir à 60 ans reconnaît la pénibilité des métiers physiques et permet de profiter d’une retraite en bonne santé. Cela favorise également le renouvellement générationnel et l’emploi des jeunes.',
         contre: 'Cet abaissement creuserait fortement le déficit du système de retraites et obligerait à augmenter les cotisations sociales ou les impôts. Il réduirait aussi le volume global de travail dans le pays.',
         ecoW: -0.95, socW: 0.1,
-        positions: { JM: 5, FR: 5, RG: 3, DB: 4, GA: 1, EP: 1, BR: 1, DL: 1, ML: 4, EZ: 1 },
+        positions: { JM: 5, FR: 5, RG: 3, DB: 4, GA: 1, EP: 1, BR: 1, DL: 1, ML: 4, EZ: 1, NP: null, SD: null },
         notes: { JM: 'Veut rétablir la retraite à 60 ans avec 40 annuités de cotisation.', ML: 'Propose un départ à 60 ans pour les carrières longues et 62 ans en règle générale.', EP: 'Défend un allongement progressif de la durée d’activité pour équilibrer le système.' }
       },
       { id: 'q7', category: 'Travail & Retraites', text: 'Il faut augmenter significativement le SMIC par décision gouvernementale.',
@@ -368,8 +365,8 @@
         pour: 'Une hausse nette du SMIC améliore immédiatement le pouvoir d’achat des travailleurs les plus modestes et stimule la consommation locale. Elle valorise enfin les métiers essentiels souvent mal rémunérés.',
         contre: 'L’augmentation rapide du salaire minimum alourdit les charges des TPE-PME et peut détruire des emplois peu qualifiés. Elle risque également d’alimenter la spirale prix-salaires.',
         ecoW: -0.85, socW: 0.1,
-        positions: { JM: 5, FR: 5, RG: 4, DB: 4, GA: 2, EP: 1, BR: 1, DL: 1, ML: 3, EZ: 1 },
-        notes: { FR: 'Demande une revalorisation immédiate des salaires et une échelle mobile indexée sur l’inflation.' }
+        positions: { JM: 5, FR: 5, RG: 4, DB: 4, GA: 2, EP: 1, BR: 1, DL: 1, ML: 3, EZ: 1, NP: 4, SD: null },
+        notes: { FR: 'Demande une revalorisation immédiate des salaires et une échelle mobile indexée sur l’inflation.', NP: 'Prône une hausse des salaires inscrite dans un pacte productif national.' }
       },
       { id: 'q8', category: 'Travail & Retraites', text: 'Il faut réduire le temps de travail hebdomadaire (semaine de 4 jours ou 32 heures).',
         contexte: 'Les gains de productivité liés à l’intelligence artificielle et à l’automatisation relancent le débat sur le partage du travail et le temps libre.',
@@ -377,7 +374,7 @@
         pour: 'Travailler moins améliore la santé mentale, la vie familiale et favorise une meilleure répartition de l’emploi entre actifs. De nombreuses études montrent une baisse de l’absentéisme et une motivation accrue.',
         contre: 'Une réduction générale sans baisse de salaire risque d’augmenter fortement le coût horaire et de faire perdre des parts de marché aux entreprises. Elle est très difficile à appliquer dans les services en tension.',
         ecoW: -0.75, socW: 0.3,
-        positions: { JM: 5, FR: 5, RG: 3, DB: 4, GA: 1, EP: 1, BR: 1, DL: 1, ML: null, EZ: 1 }
+        positions: { JM: 5, FR: 5, RG: 3, DB: 4, GA: 1, EP: 1, BR: 1, DL: 1, ML: null, EZ: 1, NP: null, SD: null }
       },
       { id: 'q9', category: 'Travail & Retraites', text: 'Il faut durcir les conditions d’indemnisation du chômage pour inciter à la reprise d’emploi.',
         contexte: 'Les réformes de l’assurance chômage visent à réduire les difficultés de recrutement dans certains secteurs et à dégager des économies budgétaires.',
@@ -385,7 +382,7 @@
         pour: 'Des règles plus strictes encouragent les demandeurs d’emploi à accepter plus rapidement les offres disponibles. Elles permettent aussi d’équilibrer les comptes de l’assurance chômage.',
         contre: 'Réduire les allocations précarise les travailleurs entre deux contrats et les oblige parfois à accepter des emplois sous-qualifiés. Cela ne règle pas le manque de formation ou les bas salaires.',
         ecoW: 0.85, socW: -0.3,
-        positions: { JM: 1, FR: 1, RG: 1, DB: 1, GA: 4, EP: 5, BR: 5, DL: 5, ML: 2, EZ: 4 }
+        positions: { JM: 1, FR: 1, RG: 1, DB: 1, GA: 4, EP: 5, BR: 5, DL: 5, ML: 2, EZ: 4, NP: null, SD: null }
       },
       { id: 'q10', category: 'Travail & Retraites', text: 'Il faut introduire une part de capitalisation individuelle dans le système de retraites.',
         contexte: 'Face aux limites démographiques de la répartition, certains économistes proposent d’adosser une fraction des cotisations à l’épargne financière.',
@@ -393,7 +390,7 @@
         pour: 'La capitalisation diversifie les sources de financement des pensions et prépare mieux le vieillissement de la population. Elle permet aussi d’orienter l’épargne longue vers le financement de l’économie française.',
         contre: 'Ce système expose directement les futurs retraités aux crises boursières et à l’inflation. Il creuse les inégalités entre les ménages capables d’épargner et les travailleurs modestes.',
         ecoW: 0.9, socW: -0.2,
-        positions: { JM: 1, FR: 1, RG: 1, DB: 1, GA: 3, EP: 4, BR: 4, DL: 5, ML: null, EZ: 4 }
+        positions: { JM: 1, FR: 1, RG: 1, DB: 1, GA: 3, EP: 4, BR: 4, DL: 5, ML: null, EZ: 4, NP: null, SD: null }
       },
       { id: 'q52', category: 'Travail & Retraites', text: 'Il faut instaurer un véritable droit à la déconnexion sanctionné financièrement pour les entreprises qui le violent.',
         contexte: 'Avec le télétravail et la généralisation des smartphones professionnels, la frontière entre vie privée et vie professionnelle s’est fortement brouillée.',
@@ -401,7 +398,7 @@
         pour: 'Des sanctions dissuasives protégeraient efficacement la santé mentale des salariés et préviendraient l’épuisement professionnel (burn-out).',
         contre: 'Imposer des règles rigides pourrait nuire à la flexibilité appréciée par certains cadres et compliquer les échanges dans les équipes internationales.',
         ecoW: -0.5, socW: 0.45,
-        positions: { JM: 5, FR: 5, RG: 4, DB: 5, GA: 2, EP: 2, BR: 1, DL: 1, ML: 3, EZ: 1 }
+        positions: { JM: 5, FR: 5, RG: 4, DB: 5, GA: 2, EP: 2, BR: 1, DL: 1, ML: 3, EZ: 1, NP: null, SD: null }
       },
 
       // 3. Santé & Protection sociale (6)
@@ -411,7 +408,7 @@
         pour: 'Réguler l’installation permettrait de réorienter les nouveaux médecins vers les départements sous-dotés. C’est jugé indispensable par de nombreux élus pour garantir l’égalité républicaine face à la santé.',
         contre: 'La contrainte risque de décourager les jeunes étudiants en médecine et d’aggraver la pénurie globale. Les syndicats médicaux préfèrent augmenter le nombre de places en fac et déléguer des tâches.',
         ecoW: -0.65, socW: 0.1,
-        positions: { JM: 5, FR: 5, RG: 4, DB: 4, GA: 2, EP: 2, BR: 2, DL: 1, ML: 4, EZ: 2 }
+        positions: { JM: 5, FR: 5, RG: 4, DB: 4, GA: 2, EP: 2, BR: 2, DL: 1, ML: 4, EZ: 2, NP: null, SD: null }
       },
       { id: 'q12', category: 'Santé & Protection sociale', text: 'Il faut supprimer les mutuelles privées pour tout rembourser à 100 % par la Sécurité sociale.',
         contexte: 'La France dispose d’un modèle mixte associant Sécurité sociale et complémentaires santé privées, souvent critiqué pour ses frais de gestion.',
@@ -419,7 +416,7 @@
         pour: 'Une « Grande Sécu » supprimerait les milliards d’euros de frais de gestion et de publicité des mutuelles privées. Elle mettrait fin aux inégalités de couverture entre salariés et retraités.',
         contre: 'La suppression des mutuelles détruirait des dizaines de milliers d’emplois dans le secteur mutualiste. Elle obligerait à relever fortement les cotisations sociales pour financer le remboursement intégral.',
         ecoW: -0.9, socW: 0.2,
-        positions: { JM: 5, FR: 5, RG: 3, DB: 3, GA: 1, EP: 1, BR: 1, DL: 1, ML: 2, EZ: 1 }
+        positions: { JM: 5, FR: 5, RG: 3, DB: 3, GA: 1, EP: 1, BR: 1, DL: 1, ML: 2, EZ: 1, NP: null, SD: null }
       },
       { id: 'q13', category: 'Santé & Protection sociale', text: 'Il faut augmenter le reste à charge (franchises médicales) sur les médicaments et consultations.',
         contexte: 'Les dépenses de l’Assurance maladie progressent plus vite que les recettes avec le vieillissement de la population et le coût des innovations médicales.',
@@ -427,7 +424,7 @@
         pour: 'Une participation directe responsabilise les patients et limite les surconsommations médicales inutiles. Elle aide à contenir le déficit de la branche maladie sans augmenter les impôts.',
         contre: 'Cette mesure pénalise d’abord les malades chroniques et les ménages modestes qui risquent de renoncer à des soins. Elle agit comme un impôt indirect peu juste socialement.',
         ecoW: 0.85, socW: -0.2,
-        positions: { JM: 1, FR: 1, RG: 1, DB: 1, GA: 4, EP: 4, BR: 4, DL: 4, ML: 1, EZ: 3 }
+        positions: { JM: 1, FR: 1, RG: 1, DB: 1, GA: 4, EP: 4, BR: 4, DL: 4, ML: 1, EZ: 3, NP: null, SD: null }
       },
       { id: 'q14', category: 'Santé & Protection sociale', text: 'Il faut instaurer un revenu minimum universel sans condition d’activité pour tous les majeurs.',
         contexte: 'La complexité des prestations sociales et le taux élevé de non-recours au RSA alimentent l’idée d’un socle de revenu automatique.',
@@ -435,7 +432,7 @@
         pour: 'Un revenu universel éradiquerait la grande pauvreté et supprimerait la bureaucratie liée au contrôle des aides. Il offrirait une sécurité de base permettant de se former ou de créer une activité.',
         contre: 'Son coût budgétaire annuel serait colossal et exigerait une refonte totale de l’impôt sur le revenu. Certains craignent qu’il ne désincite à reprendre des emplois peu qualifiés.',
         ecoW: -0.7, socW: 0.4,
-        positions: { JM: 4, FR: 2, RG: 3, DB: 4, GA: 1, EP: 1, BR: 1, DL: 1, ML: 1, EZ: 1 }
+        positions: { JM: 4, FR: 2, RG: 3, DB: 4, GA: 1, EP: 1, BR: 1, DL: 1, ML: 1, EZ: 1, NP: null, SD: null }
       },
       { id: 'q15', category: 'Santé & Protection sociale', text: 'Il faut réserver certaines aides sociales non contributives aux seuls citoyens français.',
         contexte: 'Le débat sur la « préférence » ou « priorité » nationale oppose égalité de résidence et recentrage de la solidarité sur la nationalité.',
@@ -443,7 +440,7 @@
         pour: 'Réserver ces aides aux citoyens français valorise la nationalité et limite la pression financière sur la protection sociale. Cela répond à une demande de réciprocité exprimée par une partie de l’électorat.',
         contre: 'Les résidents étrangers en situation régulière travaillent et paient des impôts et cotisations en France. Les exclure des aides serait contraire aux principes constitutionnels d’égalité.',
         ecoW: 0.25, socW: -0.95,
-        positions: { JM: 1, FR: 1, RG: 1, DB: 1, GA: 1, EP: 1, BR: 3, DL: 2, ML: 5, EZ: 5 },
+        positions: { JM: 1, FR: 1, RG: 1, DB: 1, GA: 1, EP: 1, BR: 3, DL: 2, ML: 5, EZ: 5, NP: null, SD: null },
         notes: { ML: 'Défend la priorité nationale sur les prestations familiales et le logement social.', EZ: 'Souhaite réserver strictement les aides non contributives aux citoyens français.' }
       },
       { id: 'q53', category: 'Santé & Protection sociale', text: 'Il faut créer une cinquième branche de la Sécurité sociale entièrement dédiée et largement financée pour la dépendance et le grand âge.',
@@ -452,7 +449,7 @@
         pour: 'Un financement public massif garantirait des soins dignes en EHPAD, revaloriserait les aides à domicile et soulagerait financièrement les familles.',
         contre: 'Cette mesure nécessiterait de trouver plusieurs milliards d’euros de recettes nouvelles via une hausse des cotisations ou une contribution sociale.',
         ecoW: -0.7, socW: 0.3,
-        positions: { JM: 5, FR: 5, RG: 4, DB: 4, GA: 3, EP: 2, BR: 2, DL: 1, ML: 4, EZ: 2 }
+        positions: { JM: 5, FR: 5, RG: 4, DB: 4, GA: 3, EP: 2, BR: 2, DL: 1, ML: 4, EZ: 2, NP: null, SD: null }
       },
 
       // 4. Éducation & Jeunesse (6) — Q17 séparée en q17 + q54
@@ -462,7 +459,8 @@
         pour: 'L’uniforme gomme les marques extérieures de richesse et limite les moqueries liées aux vêtements de marque. Il renforce aussi le sentiment d’appartenance à une même communauté républicaine.',
         contre: 'Financer plusieurs tenues par élève représenterait un coût important qui pourrait être mieux investi dans le bâti scolaire ou l’embauche d’enseignants. Son efficacité réelle sur la réussite scolaire reste non démontrée.',
         ecoW: 0.2, socW: -0.75,
-        positions: { JM: 1, FR: 2, RG: 1, DB: 1, GA: 4, EP: 4, BR: 5, DL: 4, ML: 5, EZ: 5 }
+        positions: { JM: 1, FR: 2, RG: 1, DB: 1, GA: 4, EP: 4, BR: 5, DL: 4, ML: 5, EZ: 5, NP: 4, SD: null },
+        notes: { NP: 'Favorable au renforcement de l’exigence et des cadres républicains à l’école.' }
       },
       { id: 'q17', category: 'Éducation & Jeunesse', text: 'Il faut supprimer la plateforme nationale Parcoursup.',
         contexte: 'L’algorithme national d’affectation post-bac cristallise l’angoisse des lycéens et des familles face à l’opacité de certains classements locaux.',
@@ -470,7 +468,7 @@
         pour: 'Supprimer Parcoursup mettrait fin au stress généré par la plateforme et à l’opacité perçue des critères de classement appliqués par chaque établissement.',
         contre: 'Sans plateforme nationale unifiée, les étudiants devraient multiplier les dossiers papier ou locaux sans visibilité globale sur les places restantes.',
         ecoW: -0.5, socW: 0.4,
-        positions: { JM: 5, FR: 5, RG: 3, DB: 4, GA: 1, EP: 1, BR: 1, DL: 1, ML: 3, EZ: 1 }
+        positions: { JM: 5, FR: 5, RG: 3, DB: 4, GA: 1, EP: 1, BR: 1, DL: 1, ML: 3, EZ: 1, NP: null, SD: null }
       },
       { id: 'q54', category: 'Éducation & Jeunesse', text: 'Il faut rétablir un accès libre et non sélectif à l’université pour tous les bacheliers.',
         contexte: 'Indépendamment de l’outil Parcoursup, la question de fond est celle de la sélection (ou non) à l’entrée des licences universitaires.',
@@ -478,7 +476,7 @@
         pour: 'Un accès libre garantit à chaque bachelier le droit d’étudier la discipline de son choix sans tri social caché dès 18 ans.',
         contre: 'L’absence totale de prérequis provoque un fort taux d’échec en première année et sature les amphithéâtres déjà sous-dotés.',
         ecoW: -0.65, socW: 0.5,
-        positions: { JM: 5, FR: 5, RG: 3, DB: 4, GA: 1, EP: 1, BR: 1, DL: 1, ML: 2, EZ: 1 }
+        positions: { JM: 5, FR: 5, RG: 3, DB: 4, GA: 1, EP: 1, BR: 1, DL: 1, ML: 2, EZ: 1, NP: null, SD: null }
       },
       { id: 'q18', category: 'Éducation & Jeunesse', text: 'Il faut accorder beaucoup plus d’autonomie financière et de recrutement aux chefs d’établissement.',
         contexte: 'Le système éducatif français est l’un des plus centralisés d’Europe, laissant peu de marges de manœuvre locales aux proviseurs et principaux.',
@@ -486,7 +484,7 @@
         pour: 'Une plus grande autonomie permettrait de bâtir des projets pédagogiques adaptés aux besoins précis de chaque quartier et de stabiliser les équipes enseignantes.',
         contre: 'Le risque est de creuser les inégalités entre établissements favorisés et défavorisés et de favoriser le clientélisme dans le recrutement local des professeurs.',
         ecoW: 0.75, socW: -0.1,
-        positions: { JM: 1, FR: 1, RG: 2, DB: 1, GA: 4, EP: 4, BR: 5, DL: 5, ML: 2, EZ: 4 }
+        positions: { JM: 1, FR: 1, RG: 2, DB: 1, GA: 4, EP: 4, BR: 5, DL: 5, ML: 2, EZ: 4, NP: null, SD: null }
       },
       { id: 'q19', category: 'Éducation & Jeunesse', text: 'Il faut augmenter massivement le salaire des enseignants sans condition d’heures supplémentaires.',
         contexte: 'L’Éducation nationale traverse une crise d’attractivité durable, liée notamment à des salaires inférieurs à la moyenne des pays comparables de l’OCDE.',
@@ -494,7 +492,7 @@
         pour: 'Une revalorisation sans condition est indispensable pour attirer de nouveau les jeunes diplômés et retenir les enseignants expérimentés. Elle améliore la qualité de l’enseignement sur le long terme.',
         contre: 'Revaloriser uniformément près de 850 000 fonctionnaires crée une dépense publique permanente très lourde. Certains préfèrent rémunérer prioritairement le mérite ou l’exercice en zone difficile.',
         ecoW: -0.75, socW: 0.35,
-        positions: { JM: 5, FR: 5, RG: 4, DB: 4, GA: 2, EP: 2, BR: 1, DL: 1, ML: 3, EZ: 2 }
+        positions: { JM: 5, FR: 5, RG: 4, DB: 4, GA: 2, EP: 2, BR: 1, DL: 1, ML: 3, EZ: 2, NP: null, SD: null }
       },
       { id: 'q20', category: 'Éducation & Jeunesse', text: 'Il faut rétablir des groupes de niveau stricts au collège en français et en mathématiques.',
         contexte: 'La baisse des scores français dans les enquêtes internationales (PISA) relance le débat sur le modèle du collège unique hétérogène.',
@@ -502,7 +500,7 @@
         pour: 'Regrouper les élèves selon leur niveau réel permet un enseignement plus efficace : les élèves en difficulté bénéficient d’un rythme adapté sans freiner les plus avancés.',
         contre: 'De nombreuses études pédagogiques alertent sur l’effet de stigmatisation des groupes faibles et la perte d’émulation collective offerte par la mixité scolaire.',
         ecoW: 0.25, socW: -0.7,
-        positions: { JM: 1, FR: 1, RG: 1, DB: 1, GA: 5, EP: 4, BR: 5, DL: 5, ML: 4, EZ: 5 }
+        positions: { JM: 1, FR: 1, RG: 1, DB: 1, GA: 5, EP: 4, BR: 5, DL: 5, ML: 4, EZ: 5, NP: null, SD: null }
       },
 
       // 5. Écologie & Énergie (6)
@@ -512,7 +510,7 @@
         pour: 'Le nucléaire fournit une électricité abondante, pilotable et très faiblement émettrice de CO2. Il assure la souveraineté énergétique française face au gaz et au pétrole importés.',
         contre: 'La construction de nouveaux réacteurs exige des investissements colossaux, des délais très longs et laisse ouverte la question de la gestion des déchets radioactifs sur des millénaires.',
         ecoW: 0.35, socW: -0.45,
-        positions: { JM: 1, FR: 5, RG: 3, DB: 1, GA: 5, EP: 5, BR: 5, DL: 5, ML: 5, EZ: 5 },
+        positions: { JM: 1, FR: 5, RG: 3, DB: 1, GA: 5, EP: 5, BR: 5, DL: 5, ML: 5, EZ: 5, NP: null, SD: null },
         notes: { DB: 'Défend une sortie progressive du nucléaire au profit de la sobriété et des renouvelables.', FR: 'Soutient pleinement la filière nucléaire publique et les emplois industriels associés.' }
       },
       { id: 'q22', category: 'Écologie & Énergie', text: 'Il faut accélérer le déploiement des éoliennes et des panneaux solaires partout en France.',
@@ -521,7 +519,7 @@
         pour: 'Le solaire et l’éolien se déploient beaucoup plus rapidement que de nouvelles centrales nucléaires et leur coût de production a chuté. Ils diversifient le mix énergétique national.',
         contre: 'Leur production est intermittente et oblige à maintenir des centrales à gaz de secours ou des réseaux électriques coûteux. Les éoliennes sont vivement contestées dans certains territoires ruraux.',
         ecoW: -0.4, socW: 0.65,
-        positions: { JM: 5, FR: 4, RG: 5, DB: 5, GA: 4, EP: 3, BR: 2, DL: 2, ML: 1, EZ: 1 },
+        positions: { JM: 5, FR: 4, RG: 5, DB: 5, GA: 4, EP: 3, BR: 2, DL: 2, ML: 1, EZ: 1, NP: null, SD: null },
         notes: { ML: 'S’oppose au déploiement massif des éoliennes terrestres au nom de la protection des paysages.' }
       },
       { id: 'q23', category: 'Écologie & Énergie', text: 'Il faut interdire la vente de voitures neuves à moteur thermique dès 2035.',
@@ -530,7 +528,7 @@
         pour: 'Cette date butoir donne de la visibilité aux constructeurs pour investir massivement dans les batteries et l’électrique. Elle réduit durablement la pollution de l’air et notre dépendance au pétrole.',
         contre: 'Le prix élevé des véhicules électriques pénalise les ménages modestes et ruraux qui dépendent de leur voiture. La transition risque aussi de détruire des emplois dans la sous-traitance automobile.',
         ecoW: -0.45, socW: 0.6,
-        positions: { JM: 4, FR: 2, RG: 4, DB: 5, GA: 3, EP: 3, BR: 1, DL: 1, ML: 1, EZ: 1 }
+        positions: { JM: 4, FR: 2, RG: 4, DB: 5, GA: 3, EP: 3, BR: 1, DL: 1, ML: 1, EZ: 1, NP: null, SD: null }
       },
       { id: 'q24', category: 'Écologie & Énergie', text: 'Il faut maintenir et étendre les zones à faibles émissions (ZFE) dans les grandes villes.',
         contexte: 'La pollution aux particules fines cause des dizaines de milliers de décès prématurés chaque année, mais restreindre l’accès aux métropoles crée de vives tensions.',
@@ -538,7 +536,7 @@
         pour: 'Les ZFE améliorent concrètement la qualité de l’air respiré par des millions d’urbains et réduisent les maladies respiratoires. Elles incitent au développement des transports en commun.',
         contre: 'Elles sont perçues comme une mesure socialement injuste qui interdit aux travailleurs modestes de se rendre en ville avec leur ancien véhicule faute de moyens pour en changer.',
         ecoW: -0.35, socW: 0.55,
-        positions: { JM: 2, FR: 1, RG: 3, DB: 5, GA: 3, EP: 3, BR: 1, DL: 1, ML: 1, EZ: 1 }
+        positions: { JM: 2, FR: 1, RG: 3, DB: 5, GA: 3, EP: 3, BR: 1, DL: 1, ML: 1, EZ: 1, NP: null, SD: null }
       },
       { id: 'q25', category: 'Écologie & Énergie', text: 'Il faut réduire fortement les taxes sur les carburants pour soulager les automobilistes.',
         contexte: 'Le prix à la pompe est un sujet social très sensible qui oppose soutien immédiat aux ménages ruraux et objectifs climatiques.',
@@ -546,7 +544,8 @@
         pour: 'Baisser la fiscalité redonne immédiatement du pouvoir d’achat aux millions de Français obligés d’utiliser leur voiture pour travailler. Cela soutient aussi les artisans et transporteurs.',
         contre: 'Une baisse générale coûte plus de 10 Md€ par an au budget de l’État et bénéficie surtout aux plus gros rouleurs. Elle freine l’incitation financière à passer à des mobilités décarbonées.',
         ecoW: 0.4, socW: -0.45,
-        positions: { JM: 2, FR: 3, RG: 1, DB: 1, GA: 1, EP: 1, BR: 3, DL: 4, ML: 5, EZ: 5 }
+        positions: { JM: 2, FR: 3, RG: 1, DB: 1, GA: 1, EP: 1, BR: 3, DL: 4, ML: 5, EZ: 5, NP: 4, SD: null },
+        notes: { NP: 'Propose la mise en place d’une TICPE flottante pour amortir les hausses de prix.' }
       },
       { id: 'q55', category: 'Écologie & Énergie', text: 'Il faut interdire définitivement l’usage du glyphosate et des pesticides de synthèse les plus controversés.',
         contexte: 'La préservation de la biodiversité et de la santé publique se heurte aux besoins de rendement et à la concurrence agricole européenne.',
@@ -554,7 +553,7 @@
         pour: 'Interdire ces produits protège les nappes phréatiques, les insectes pollinisateurs et la santé des agriculteurs et riverains.',
         contre: 'Sans solution alternative économiquement viable, une interdiction unilatérale en France risquerait d’accélérer les importations de produits traités à l’étranger.',
         ecoW: -0.55, socW: 0.65,
-        positions: { JM: 5, FR: 4, RG: 5, DB: 5, GA: 2, EP: 2, BR: 1, DL: 1, ML: 1, EZ: 1 }
+        positions: { JM: 5, FR: 4, RG: 5, DB: 5, GA: 2, EP: 2, BR: 1, DL: 1, ML: 1, EZ: 1, NP: null, SD: null }
       },
 
       // 6. Sécurité & Justice (6)
@@ -564,7 +563,7 @@
         pour: 'Elles renforcent la dissuasion pénale et envoient un signal ferme face au sentiment d’impunité ressenti par une partie de la population et des victimes.',
         contre: 'Elles portent atteinte à l’indépendance du juge qui ne peut plus adapter la peine à la gravité précise des faits. Elles aggravent aussi la surpopulation carcérale.',
         ecoW: 0.25, socW: -0.9,
-        positions: { JM: 1, FR: 1, RG: 1, DB: 1, GA: 3, EP: 3, BR: 5, DL: 5, ML: 5, EZ: 5 }
+        positions: { JM: 1, FR: 1, RG: 1, DB: 1, GA: 3, EP: 3, BR: 5, DL: 5, ML: 5, EZ: 5, NP: null, SD: null }
       },
       { id: 'q27', category: 'Sécurité & Justice', text: 'Il faut construire au moins 15 000 nouvelles places de prison rapidement.',
         contexte: 'Les établissements pénitentiaires français connaissent une surpopulation chronique qui dégrade les conditions de détention et de travail des surveillants.',
@@ -572,7 +571,7 @@
         pour: 'Construire de nouvelles places permet d’exécuter réellement les peines prononcées par la justice et d’offrir une cellule individuelle digne à chaque détenu.',
         contre: 'La construction et l’exploitation de prisons coûtent extrêmement cher. De nombreux criminologues privilégient le développement des peines alternatives pour mieux prévenir la récidive.',
         ecoW: 0.25, socW: -0.8,
-        positions: { JM: 1, FR: 2, RG: 2, DB: 1, GA: 4, EP: 4, BR: 5, DL: 5, ML: 5, EZ: 5 }
+        positions: { JM: 1, FR: 2, RG: 2, DB: 1, GA: 4, EP: 4, BR: 5, DL: 5, ML: 5, EZ: 5, NP: null, SD: null }
       },
       { id: 'q28', category: 'Sécurité & Justice', text: 'Il faut légaliser et encadrer le cannabis pour les adultes.',
         contexte: 'La France applique l’une des législations les plus répressives d’Europe tout en enregistrant l’un des taux de consommation les plus élevés.',
@@ -580,7 +579,7 @@
         pour: 'Un monopole public encadré permettrait d’assécher financièrement les réseaux de trafiquants, de contrôler la qualité du produit et de dégager des recettes fiscales pour la prévention.',
         contre: 'La légalisation risque de banaliser un produit nocif pour le cerveau des jeunes et d’augmenter le nombre de consommateurs réguliers et d’accidents de la route.',
         ecoW: -0.25, socW: 0.85,
-        positions: { JM: 5, FR: 2, RG: 4, DB: 5, GA: 1, EP: 2, BR: 1, DL: 1, ML: 1, EZ: 1 }
+        positions: { JM: 5, FR: 2, RG: 4, DB: 5, GA: 1, EP: 2, BR: 1, DL: 1, ML: 1, EZ: 1, NP: null, SD: null }
       },
       { id: 'q29', category: 'Sécurité & Justice', text: 'Il faut supprimer la majorité pénale différenciée et juger les mineurs de 16 ans comme des adultes.',
         contexte: 'La question de la réponse pénale face aux violences commises par des adolescents revient régulièrement dans le débat public.',
@@ -588,7 +587,7 @@
         pour: 'Appliquer des sanctions d’adulte permet une réponse plus dissuasive et responsabilise davantage les auteurs de délits graves ou répétés.',
         contre: 'La justice des mineurs repose sur la primauté de l’éducatif sur le répressif afin d’éviter l’enfermement précoce qui favorise la récidive durable.',
         ecoW: 0.2, socW: -0.9,
-        positions: { JM: 1, FR: 1, RG: 1, DB: 1, GA: 2, EP: 2, BR: 4, DL: 4, ML: 5, EZ: 5 }
+        positions: { JM: 1, FR: 1, RG: 1, DB: 1, GA: 2, EP: 2, BR: 4, DL: 4, ML: 5, EZ: 5, NP: null, SD: null }
       },
       { id: 'q30', category: 'Sécurité & Justice', text: 'Il faut rétablir une police de proximité présente au quotidien dans tous les quartiers.',
         contexte: 'Les liens entre forces de l’ordre et habitants se sont tendus dans plusieurs quartiers, posant la question des méthodes de sécurisation.',
@@ -596,7 +595,7 @@
         pour: 'Des policiers connus et présents à pied améliorent la confiance des citoyens, désamorcent les tensions avant qu’elles n’éclatent et facilitent le renseignement local.',
         contre: 'Ce modèle exige des effectifs importants et dédiés ; ses détracteurs estiment que la priorité doit aller à l’interpellation ferme et aux enquêtes judiciaires.',
         ecoW: -0.45, socW: 0.45,
-        positions: { JM: 5, FR: 5, RG: 4, DB: 4, GA: 3, EP: 3, BR: 2, DL: 2, ML: 2, EZ: 1 }
+        positions: { JM: 5, FR: 5, RG: 4, DB: 4, GA: 3, EP: 3, BR: 2, DL: 2, ML: 2, EZ: 1, NP: null, SD: null }
       },
       { id: 'q56', category: 'Sécurité & Justice', text: 'Il faut généraliser la vidéosurveillance algorithmique dans l’espace public pour détecter les comportements suspects.',
         contexte: 'Après son expérimentation lors des Jeux olympiques de Paris 2024, la question de la pérennisation de ces outils de sécurité divise fortement.',
@@ -604,7 +603,7 @@
         pour: 'Ces outils aident les forces de l’ordre à repérer plus rapidement des bagages abandonnés, des mouvements de foule ou des violences dans les gares et rues.',
         contre: 'Les défenseurs des libertés craignent une dérive vers une surveillance de masse permanente et un affaiblissement de la vie privée.',
         ecoW: 0.3, socW: -0.75,
-        positions: { JM: 1, FR: 1, RG: 1, DB: 1, GA: 4, EP: 4, BR: 5, DL: 4, ML: 5, EZ: 5 }
+        positions: { JM: 1, FR: 1, RG: 1, DB: 1, GA: 4, EP: 4, BR: 5, DL: 4, ML: 5, EZ: 5, NP: null, SD: null }
       },
 
       // 7. Immigration & Nationalité (6)
@@ -614,7 +613,7 @@
         pour: 'Passer au droit du sang exclusif ou à la demande volontaire fait de la nationalité française un engagement conscient et limite l’attractivité migratoire.',
         contre: 'Supprimer le droit du sol rompt avec l’histoire républicaine d’intégration et risque de créer des générations d’enfants nés et éduqués en France sans droits citoyens.',
         ecoW: 0.2, socW: -0.95,
-        positions: { JM: 1, FR: 1, RG: 1, DB: 1, GA: 1, EP: 2, BR: 4, DL: 4, ML: 5, EZ: 5 }
+        positions: { JM: 1, FR: 1, RG: 1, DB: 1, GA: 1, EP: 2, BR: 4, DL: 4, ML: 5, EZ: 5, NP: null, SD: null }
       },
       { id: 'q32', category: 'Immigration & Nationalité', text: 'Il faut fixer des quotas annuels stricts d’immigration légale votés par le Parlement.',
         contexte: 'L’idée d’un plafond chiffré annuel vise à associer directement les députés et sénateurs à la politique d’accueil.',
@@ -622,7 +621,7 @@
         pour: 'Des quotas annuels permettent d’adapter précisément le nombre de titres de séjour aux capacités locales d’accueil, de logement et d’emploi.',
         contre: 'Les flux familiaux, étudiants ou liés au droit d’asile relèvent de droits fondamentaux qui ne peuvent être plafonnés arbitrairement par la loi.',
         ecoW: 0.2, socW: -0.85,
-        positions: { JM: 1, FR: 1, RG: 1, DB: 1, GA: 3, EP: 3, BR: 5, DL: 5, ML: 5, EZ: 5 }
+        positions: { JM: 1, FR: 1, RG: 1, DB: 1, GA: 3, EP: 3, BR: 5, DL: 5, ML: 5, EZ: 5, NP: null, SD: null }
       },
       { id: 'q33', category: 'Immigration & Nationalité', text: 'Il faut régulariser largement les travailleurs sans-papiers occupant des emplois en tension.',
         contexte: 'Des secteurs clés comme la restauration, le bâtiment ou l’aide à la personne font face à une pénurie persistante de main-d’œuvre.',
@@ -630,7 +629,7 @@
         pour: 'Régulariser ces travailleurs répond aux besoins immédiats des entreprises, augmente les cotisations sociales et protège ces salariés contre l’exploitation illégale.',
         contre: 'Certains responsables redoutent un « appel d’air » qui encouragerait de nouvelles entrées irrégulières sur le territoire français.',
         ecoW: -0.45, socW: 0.85,
-        positions: { JM: 5, FR: 4, RG: 4, DB: 4, GA: 2, EP: 2, BR: 1, DL: 1, ML: 1, EZ: 1 }
+        positions: { JM: 5, FR: 4, RG: 4, DB: 4, GA: 2, EP: 2, BR: 1, DL: 1, ML: 1, EZ: 1, NP: null, SD: null }
       },
       { id: 'q34', category: 'Immigration & Nationalité', text: 'Il faut supprimer l’Aide médicale d’État (AME) et la limiter aux seules urgences vitales.',
         contexte: 'L’AME finance les soins des étrangers en situation irrégulière présents en France de manière continue.',
@@ -638,7 +637,7 @@
         pour: 'Limiter la prise en charge aux urgences vitales réduit les dépenses publiques et envoie un signal de fermeté contre l’immigration irrégulière.',
         contre: 'Les professionnels de santé alertent sur le risque de propagation d’épidémies et sur la saturation coûteuse des services d’urgences hospitalières.',
         ecoW: 0.35, socW: -0.9,
-        positions: { JM: 1, FR: 1, RG: 1, DB: 1, GA: 2, EP: 2, BR: 5, DL: 4, ML: 5, EZ: 5 }
+        positions: { JM: 1, FR: 1, RG: 1, DB: 1, GA: 2, EP: 2, BR: 5, DL: 4, ML: 5, EZ: 5, NP: null, SD: null }
       },
       { id: 'q35', category: 'Immigration & Nationalité', text: 'Il faut organiser un référendum national pour durcir la politique migratoire.',
         contexte: 'Le recours au référendum permettrait de consulter directement les Français mais soulève des débats constitutionnels.',
@@ -646,7 +645,7 @@
         pour: 'Consulter directement les citoyens permettrait de trancher démocratiquement un sujet majeur et de légitimer les réformes adoptées.',
         contre: 'Un référendum binaire (oui/non) risque de polariser le débat public sans résoudre les contraintes juridiques européennes et internationales.',
         ecoW: 0.15, socW: -0.85,
-        positions: { JM: 1, FR: 1, RG: 1, DB: 1, GA: 2, EP: 3, BR: 5, DL: 4, ML: 5, EZ: 5 }
+        positions: { JM: 1, FR: 1, RG: 1, DB: 1, GA: 2, EP: 3, BR: 5, DL: 4, ML: 5, EZ: 5, NP: null, SD: null }
       },
       { id: 'q57', category: 'Immigration & Nationalité', text: 'Il faut conditionner l’aide au développement versée par la France à la coopération des pays tiers sur les expulsions (OQTF).',
         contexte: 'Moins de 10 % des obligations de quitter le territoire français (OQTF) sont exécutées, souvent faute de laissez-passer consulaires.',
@@ -654,7 +653,7 @@
         pour: 'Conditionner les aides et les visas crée un levier diplomatique concret pour obliger les pays d’origine à reprendre leurs ressortissants.',
         contre: 'Couper l’aide humanitaire ou éducative pénalise des populations pauvres et peut aggraver les crises économiques qui poussent à l’émigration.',
         ecoW: 0.25, socW: -0.8,
-        positions: { JM: 1, FR: 1, RG: 1, DB: 1, GA: 4, EP: 4, BR: 5, DL: 5, ML: 5, EZ: 5 }
+        positions: { JM: 1, FR: 1, RG: 1, DB: 1, GA: 4, EP: 4, BR: 5, DL: 5, ML: 5, EZ: 5, NP: null, SD: null }
       },
 
       // 8. Europe & International (6)
@@ -664,7 +663,8 @@
         pour: 'Affirmer la primauté nationale garantit que le dernier mot appartient toujours au Parlement élu par les citoyens français.',
         contre: 'Remettre en cause la primauté du droit européen fragiliserait le marché unique, la libre circulation et la crédibilité internationale de la France.',
         ecoW: 0.1, socW: -0.8,
-        positions: { JM: 4, FR: 4, RG: 1, DB: 1, GA: 1, EP: 1, BR: 3, DL: 3, ML: 5, EZ: 5 }
+        positions: { JM: 4, FR: 4, RG: 1, DB: 1, GA: 1, EP: 1, BR: 3, DL: 3, ML: 5, EZ: 5, NP: 4, SD: null },
+        notes: { NP: 'Défend la souveraineté énergétique, alimentaire, militaire et monétaire sans prôner une sortie immédiate de l’UE.' }
       },
       { id: 'q37', category: 'Europe & International', text: 'Il faut créer une véritable défense européenne commune avec un commandement intégré.',
         contexte: 'Les tensions géopolitiques en Europe de l’Est relancent l’idée d’une autonomie stratégique européenne complémentaire ou distincte de l’OTAN.',
@@ -672,7 +672,7 @@
         pour: 'Mutualiser les industries de défense et les budgets permettrait à l’Europe de peser militairement face aux grandes puissances.',
         contre: 'La France risque de perdre la maîtrise souveraine de son armée et de sa dissuasion nucléaire au profit d’intérêts divergents entre États membres.',
         ecoW: 0.1, socW: 0.65,
-        positions: { JM: 1, FR: 1, RG: 5, DB: 3, GA: 5, EP: 4, BR: 2, DL: 2, ML: 1, EZ: 1 }
+        positions: { JM: 1, FR: 1, RG: 5, DB: 3, GA: 5, EP: 4, BR: 2, DL: 2, ML: 1, EZ: 1, NP: null, SD: null }
       },
       { id: 'q38', category: 'Europe & International', text: 'Il faut sortir du marché européen de l’électricité pour revenir à des tarifs nationaux.',
         contexte: 'Le mécanisme européen d’indexation marginale fait fortement monter les prix de l’électricité lorsque le gaz est cher.',
@@ -680,7 +680,7 @@
         pour: 'Sortir de ce marché permettrait aux ménages et usines français de payer directement le coût réel, beaucoup plus bas, de l’électricité nucléaire nationale.',
         contre: 'Les interconnexions européennes sont vitales pour éviter les coupures lors des vagues de froid hivernales ou des maintenances du parc nucléaire.',
         ecoW: -0.4, socW: -0.35,
-        positions: { JM: 5, FR: 5, RG: 3, DB: 3, GA: 2, EP: 2, BR: 4, DL: 3, ML: 5, EZ: 5 }
+        positions: { JM: 5, FR: 5, RG: 3, DB: 3, GA: 2, EP: 2, BR: 4, DL: 3, ML: 5, EZ: 5, NP: null, SD: null }
       },
       { id: 'q39', category: 'Europe & International', text: 'Il faut stopper tout nouvel accord de libre-échange européen (comme le Mercosur).',
         contexte: 'La concurrence de produits agricoles importés ne respectant pas les mêmes normes environnementales alimente la colère du monde agricole.',
@@ -688,7 +688,7 @@
         pour: 'Stopper ces accords protège la souveraineté alimentaire française, les revenus des agriculteurs et réduit l’empreinte carbone liée aux transports.',
         contre: 'Les accords commerciaux ouvrent aussi des débouchés majeurs à l’exportation pour l’industrie aéronautique, le luxe et les vins et spiritueux français.',
         ecoW: -0.5, socW: -0.25,
-        positions: { JM: 5, FR: 5, RG: 4, DB: 5, GA: 3, EP: 2, BR: 4, DL: 3, ML: 5, EZ: 5 }
+        positions: { JM: 5, FR: 5, RG: 4, DB: 5, GA: 3, EP: 2, BR: 4, DL: 3, ML: 5, EZ: 5, NP: null, SD: null }
       },
       { id: 'q40', category: 'Europe & International', text: 'La France doit maintenir un soutien militaire et financier massif à l’Ukraine dans la durée.',
         contexte: 'Le soutien européen face à l’invasion russe pose la question des ressources budgétaires et de la stratégie de paix sur le continent.',
@@ -696,7 +696,7 @@
         pour: 'Soutenir l’Ukraine défend le droit international, l’intangibilité des frontières et empêche une déstabilisation plus large de l’Union européenne.',
         contre: 'Certains estiment que l’aide militaire prolongée comporte un risque d’escalade et qu’il faut concentrer l’effort diplomatique sur un cessez-le-feu négocié.',
         ecoW: 0.0, socW: 0.55,
-        positions: { JM: 2, FR: 2, RG: 5, DB: 4, GA: 5, EP: 5, BR: 4, DL: 4, ML: 2, EZ: 2 }
+        positions: { JM: 2, FR: 2, RG: 5, DB: 4, GA: 5, EP: 5, BR: 4, DL: 4, ML: 2, EZ: 2, NP: null, SD: null }
       },
       { id: 'q58', category: 'Europe & International', text: 'Il faut mettre en place des droits de douane européens stricts (taxe carbone aux frontières élargie) contre les produits extra-européens.',
         contexte: 'La concurrence industrielle de la Chine et des États-Unis fragilise les usines européennes soumises à des normes sociales et climatiques plus strictes.',
@@ -704,7 +704,7 @@
         pour: 'Des droits de douane rééquilibrent la concurrence internationale, protègent l’emploi industriel et incitent à produire plus proprement.',
         contre: 'Des mesures protectionnistes risquent de déclencher des guerres commerciales et de faire monter le prix des produits importés pour les consommateurs.',
         ecoW: -0.45, socW: 0.0,
-        positions: { JM: 4, FR: 5, RG: 5, DB: 5, GA: 4, EP: 3, BR: 4, DL: 2, ML: 5, EZ: 4 }
+        positions: { JM: 4, FR: 5, RG: 5, DB: 5, GA: 4, EP: 3, BR: 4, DL: 2, ML: 5, EZ: 4, NP: null, SD: null }
       },
 
       // 9. Démocratie & Institutions (6)
@@ -714,7 +714,8 @@
         pour: 'Le RIC renforce la souveraineté populaire, apaise les crises sociales en donnant la parole aux citoyens et oblige les élus à mieux écouter le pays.',
         contre: 'Des référendums fréquents pourraient déstabiliser la cohérence des lois et remettre en cause les droits fondamentaux des minorités.',
         ecoW: -0.3, socW: 0.1,
-        positions: { JM: 5, FR: 4, RG: 3, DB: 4, GA: 1, EP: 1, BR: 1, DL: 2, ML: 5, EZ: 3 }
+        positions: { JM: 5, FR: 4, RG: 3, DB: 4, GA: 1, EP: 1, BR: 1, DL: 2, ML: 5, EZ: 3, NP: 5, SD: null },
+        notes: { NP: 'Soutient le RIC et le recours fréquent au référendum citoyen direct.' }
       },
       { id: 'q42', category: 'Démocratie & Institutions', text: 'Il faut passer à la proportionnelle intégrale pour les élections législatives.',
         contexte: 'Le mode de scrutin majoritaire amplifie les victoires mais sous-représente souvent certaines sensibilités politiques à l’Assemblée nationale.',
@@ -722,7 +723,7 @@
         pour: 'La proportionnelle garantit que chaque courant politique dispose d’un nombre de sièges fidèle à son poids réel dans l’électorat.',
         contre: 'Elle rend beaucoup plus difficile la formation de majorités stables et peut provoquer des blocages politiques durables.',
         ecoW: -0.25, socW: 0.2,
-        positions: { JM: 5, FR: 5, RG: 4, DB: 5, GA: 2, EP: 2, BR: 1, DL: 1, ML: 5, EZ: 4 }
+        positions: { JM: 5, FR: 5, RG: 4, DB: 5, GA: 2, EP: 2, BR: 1, DL: 1, ML: 5, EZ: 4, NP: null, SD: null }
       },
       { id: 'q43', category: 'Démocratie & Institutions', text: 'Il faut convoquer une Assemblée constituante pour passer à une VIe République.',
         contexte: 'La concentration des pouvoirs entre les mains du président de la République sous la Ve République est régulièrement contestée.',
@@ -730,7 +731,7 @@
         pour: 'Une VIe République permettrait de rééquilibrer les pouvoirs en faveur du Parlement, d’abolir le 49.3 et d’inscrire de nouveaux droits sociaux et écologiques.',
         contre: 'Les institutions de la Ve République ont prouvé leur solidité face aux crises ; ouvrir un processus constituant pourrait plonger le pays dans une longue incertitude.',
         ecoW: -0.65, socW: 0.45,
-        positions: { JM: 5, FR: 4, RG: 3, DB: 4, GA: 1, EP: 1, BR: 1, DL: 1, ML: 1, EZ: 1 }
+        positions: { JM: 5, FR: 4, RG: 3, DB: 4, GA: 1, EP: 1, BR: 1, DL: 1, ML: 1, EZ: 1, NP: null, SD: null }
       },
       { id: 'q44', category: 'Démocratie & Institutions', text: 'Il faut rendre le vote obligatoire et reconnaître pleinement le vote blanc dans les résultats.',
         contexte: 'La progression de l’abstention lors des scrutins nationaux et locaux fragilise la légitimité démocratique des élus.',
@@ -738,7 +739,7 @@
         pour: 'Cette réforme inciterait tous les citoyens à participer au débat public et donnerait une portée politique réelle au refus de choisir entre les candidats.',
         contre: 'Contraindre les citoyens à voter porte atteinte à la liberté individuelle et peut pousser vers des votes de protestation peu réfléchis.',
         ecoW: -0.35, socW: 0.2,
-        positions: { JM: 4, FR: 4, RG: 3, DB: 4, GA: 2, EP: 2, BR: 2, DL: 1, ML: 2, EZ: 2 }
+        positions: { JM: 4, FR: 4, RG: 3, DB: 4, GA: 2, EP: 2, BR: 2, DL: 1, ML: 2, EZ: 2, NP: null, SD: null }
       },
       { id: 'q45', category: 'Démocratie & Institutions', text: 'Il faut réduire fortement le nombre de députés et de sénateurs.',
         contexte: 'Le débat sur le coût et l’efficacité de la représentation nationale refait surface à chaque projet de réforme institutionnelle.',
@@ -746,7 +747,7 @@
         pour: 'Réduire le nombre d’élus permettrait d’accélérer le travail législatif et d’envoyer un signal d’exemplarité budgétaire.',
         contre: 'Les économies réalisées seraient minimes à l’échelle de l’État et la réforme éloignerait physiquement les élus des territoires ruraux.',
         ecoW: 0.55, socW: -0.3,
-        positions: { JM: 1, FR: 1, RG: 1, DB: 1, GA: 4, EP: 4, BR: 4, DL: 5, ML: 4, EZ: 5 }
+        positions: { JM: 1, FR: 1, RG: 1, DB: 1, GA: 4, EP: 4, BR: 4, DL: 5, ML: 4, EZ: 5, NP: null, SD: null }
       },
       { id: 'q59', category: 'Démocratie & Institutions', text: 'Il faut limiter strictement l’usage de l’article 49.3 à un seul texte budgétaire par an.',
         contexte: 'L’usage répété du 49.3 permet à l’exécutif de faire adopter des lois sans vote lorsqu’il ne dispose pas de majorité absolue à l’Assemblée.',
@@ -754,7 +755,7 @@
         pour: 'Restreindre le 49.3 obligerait le gouvernement à négocier de véritables compromis parlementaires et restaurerait la confiance démocratique.',
         contre: 'Sans cet outil de rationalisation, le risque de blocage budgétaire prolongé (type « shutdown ») augmenterait fortement en l’absence de majorité absolue.',
         ecoW: -0.35, socW: 0.35,
-        positions: { JM: 5, FR: 5, RG: 5, DB: 5, GA: 2, EP: 2, BR: 3, DL: 2, ML: 5, EZ: 3 }
+        positions: { JM: 5, FR: 5, RG: 5, DB: 5, GA: 2, EP: 2, BR: 3, DL: 2, ML: 5, EZ: 3, NP: null, SD: null }
       },
 
       // 10. Société & Services publics (6)
@@ -764,7 +765,7 @@
         pour: 'Légaliser l’aide active à mourir respecte la dignité et le choix des personnes souffrant de maladies incurables sans espoir de guérison.',
         contre: 'Certains soignants craignent des pressions implicites sur les personnes âgées ou fragiles et plaident d’abord pour un accès universel aux soins palliatifs.',
         ecoW: -0.1, socW: 0.85,
-        positions: { JM: 5, FR: 5, RG: 5, DB: 5, GA: 4, EP: 3, BR: 1, DL: 2, ML: 2, EZ: 1 }
+        positions: { JM: 5, FR: 5, RG: 5, DB: 5, GA: 4, EP: 3, BR: 1, DL: 2, ML: 2, EZ: 1, NP: null, SD: null }
       },
       { id: 'q47', category: 'Société & Services publics', text: 'Il faut renationaliser les autoroutes et ouvrir un grand pôle public de l’énergie.',
         contexte: 'Le niveau des péages autoroutiers et des factures énergétiques alimente les critiques contre les concessions accordées au secteur privé.',
@@ -772,7 +773,8 @@
         pour: 'Reprendre le contrôle public permettrait de maîtriser les tarifs de péage et d’orienter les bénéfices vers l’entretien du rail et la transition énergétique.',
         contre: 'Racheter les concessions de manière anticipée coûterait plusieurs dizaines de milliards d’euros en indemnités financières à l’État.',
         ecoW: -0.9, socW: 0.1,
-        positions: { JM: 5, FR: 5, RG: 4, DB: 4, GA: 1, EP: 1, BR: 1, DL: 1, ML: 4, EZ: 2 }
+        positions: { JM: 5, FR: 5, RG: 4, DB: 4, GA: 1, EP: 1, BR: 1, DL: 1, ML: 4, EZ: 2, NP: 5, SD: null },
+        notes: { NP: 'Prône la reprise en main publique des autoroutes et des infrastructures essentielles.' }
       },
       { id: 'q48', category: 'Société & Services publics', text: 'Il faut privatiser l’audiovisuel public (France Télévisions, Radio France).',
         contexte: 'Le financement et l’indépendance éditoriale des médias publics sont régulièrement débattus à l’approche des échéances électorales.',
@@ -780,7 +782,7 @@
         pour: 'La privatisation réduirait significativement les dépenses publiques et mettrait fin à une concurrence financée par l’impôt face aux médias privés.',
         contre: 'Le service public garantit une information indépendante, des programmes culturels et éducatifs accessibles à tous et un maillage territorial unique (France Bleu/régions).',
         ecoW: 0.9, socW: -0.45,
-        positions: { JM: 1, FR: 1, RG: 1, DB: 1, GA: 1, EP: 1, BR: 3, DL: 4, ML: 4, EZ: 5 }
+        positions: { JM: 1, FR: 1, RG: 1, DB: 1, GA: 1, EP: 1, BR: 3, DL: 4, ML: 4, EZ: 5, NP: null, SD: null }
       },
       { id: 'q49', category: 'Société & Services publics', text: 'Il faut imposer des quotas de logements sociaux plus stricts dans toutes les communes.',
         contexte: 'Plus de 2,6 millions de ménages sont en attente d’un logement social, créant de fortes tensions dans les grandes agglomérations.',
@@ -788,7 +790,7 @@
         pour: 'Renforcer les quotas favorise la mixité sociale et permet aux classes populaires et moyennes de se loger à proximité de leur lieu de travail.',
         contre: 'Des objectifs rigides heurtent l’autonomie des maires et se heurtent au manque de foncier disponible ou au coût croissant de la construction.',
         ecoW: -0.75, socW: 0.45,
-        positions: { JM: 5, FR: 5, RG: 4, DB: 5, GA: 2, EP: 2, BR: 1, DL: 1, ML: 2, EZ: 1 }
+        positions: { JM: 5, FR: 5, RG: 4, DB: 5, GA: 2, EP: 2, BR: 1, DL: 1, ML: 2, EZ: 1, NP: null, SD: null }
       },
       { id: 'q50', category: 'Société & Services publics', text: 'Il faut appliquer une interdiction stricte des signes religieux visibles dans l’espace public.',
         contexte: 'La conception française de la laïcité oppose neutralité stricte de la sphère publique et liberté d’expression religieuse dans la rue.',
@@ -796,7 +798,7 @@
         pour: 'Une interdiction élargie est défendue par certains comme le moyen d’affirmer l’égalité républicaine et de lutter contre les pressions communautaires.',
         contre: 'Dans une démocratie libérale, la laïcité garantit la liberté de conscience des citoyens dans la rue ; seul l’État et ses agents doivent être neutres.',
         ecoW: 0.1, socW: -0.9,
-        positions: { JM: 1, FR: 2, RG: 1, DB: 1, GA: 2, EP: 2, BR: 4, DL: 3, ML: 4, EZ: 5 }
+        positions: { JM: 1, FR: 2, RG: 1, DB: 1, GA: 2, EP: 2, BR: 4, DL: 3, ML: 4, EZ: 5, NP: null, SD: null }
       },
       { id: 'q60', category: 'Société & Services publics', text: 'Il faut garantir un accès direct à un guichet physique de service public à moins de 20 minutes de chaque commune.',
         contexte: 'La dématérialisation accélérée des démarches administratives isole de nombreux citoyens éloignés du numérique, notamment en zone rurale.',
@@ -804,24 +806,24 @@
         pour: 'Réimplanter des agents humains maintient la cohésion territoriale, lutte contre la fracture numérique et garantit l’égalité d’accès aux droits.',
         contre: 'Ouvrir et maintenir des guichets physiques dans toutes les zones peu denses engendre des coûts de fonctionnement très élevés pour les collectivités et l’État.',
         ecoW: -0.65, socW: 0.15,
-        positions: { JM: 5, FR: 5, RG: 4, DB: 4, GA: 3, EP: 2, BR: 2, DL: 1, ML: 4, EZ: 2 }
+        positions: { JM: 5, FR: 5, RG: 4, DB: 4, GA: 3, EP: 2, BR: 2, DL: 1, ML: 4, EZ: 2, NP: null, SD: null }
       }
     ];
 
     const LEXICON = [
       { term: 'Libéralisme', cat: 'Courant économique', desc: 'Valorise la liberté d’entreprendre, la concurrence, la baisse des impôts et une intervention limitée de l’État dans l’économie.' },
       { term: 'Social-démocratie', cat: 'Courant de gauche', desc: 'Accepte l’économie de marché tout en la corrigeant par la fiscalité progressive, le dialogue social et un État-providence protecteur.' },
-      { term: 'Économie sociale et solidaire (ESS)', cat: 'Sous-catégorie économique', desc: 'Regroupe les coopératives, mutuelles, associations et fondations privilégiant l’utilité sociale et locale plutôt que la maximisation du profit.' },
+      { term: 'Économie sociale et solidaire', cat: 'Sous-catégorie économique', desc: 'Regroupe les coopératives, mutuelles, associations et fondations privilégiant l’utilité sociale et locale plutôt que la maximisation du profit.' },
       { term: 'Souverainisme', cat: 'Notion clé', desc: 'Idée selon laquelle la France doit garder la maîtrise complète de ses lois, de ses frontières et de sa politique économique face aux institutions supranationales.' },
       { term: 'Écologie politique', cat: 'Courant transversal', desc: 'Place la préservation du climat et de la biodiversité au cœur des décisions publiques, allant de la transition verte régulée à la sobriété.' },
       { term: 'Conservatisme', cat: 'Courant sociétal', desc: 'Met l’accent sur la préservation des traditions, l’autorité, l’ordre public et la prudence face aux transformations sociétales rapides.' },
       { term: 'Progressisme', cat: 'Courant sociétal', desc: 'Favorise l’extension des droits individuels, l’égalité sociale, l’ouverture culturelle et les réformes sociétales.' },
-      { term: 'Gaullisme', cat: 'Courant historique', desc: 'Insiste sur l’indépendance nationale de la France, un État stratège fort et le lien direct entre le président et le peuple.' },
+      { term: 'Universalisme républicain', cat: 'Principe politique', desc: 'Considère tous les citoyens comme égaux devant la loi indépendamment de leurs origines, religions ou appartenances particulières.' },
+      { term: 'État-providence', cat: 'Modèle social', desc: 'Système dans lequel la puissance publique intervient activement pour garantir la protection sociale (santé, retraites, chômage, aides familiales).' },
       { term: 'Protectionnisme', cat: 'Notion économique', desc: 'Politique visant à protéger les producteurs nationaux de la concurrence étrangère grâce à des droits de douane ou des normes strictes.' },
       { term: 'Keynésianisme', cat: 'Théorie économique', desc: 'Soutient que l’État doit relancer l’activité économique par la dépense publique et le soutien à la demande en période de crise.' },
       { term: 'Néolibéralisme', cat: 'Sous-catégorie économique', desc: 'Courant prônant la déréglementation des marchés, les privatisations et l’ouverture maximale au libre-échange international.' },
-      { term: 'Républicanisme', cat: 'Principe politique', desc: 'Attachement aux institutions de la République, à l’égalité devant la loi, à la souveraineté populaire et à l’universalisme citoyen.' },
-      { term: 'Radicalisme', cat: 'Courant historique', desc: 'Courant défendant des réformes profondes des structures politiques ou sociales, aujourd’hui associé à la gauche ou à la droite de rupture.' },
+      { term: 'Gaullisme', cat: 'Courant historique', desc: 'Insiste sur l’indépendance nationale de la France, un État stratège fort et le lien direct entre le président et le peuple.' },
       { term: 'Populisme', cat: 'Notion clé', desc: 'Style politique opposant « le peuple » à « l’élite » et appelant fréquemment au recours direct au référendum.' },
       { term: 'Fédéralisme européen', cat: 'Courant européen', desc: 'Prône une intégration politique accrue de l’Union européenne avec une défense, un budget et un gouvernement communs plus puissants.' },
       { term: 'Laïcité', cat: 'Principe républicain', desc: 'Séparation de l’État et des religions garantissant à la fois la neutralité des services publics et la liberté de conscience de chacun.' },
@@ -853,7 +855,9 @@
       agendaCandidateId: 'all',
       selectedMapCandId: null,
       detailCandId: null,
-      detailFilter: 'all', // all | agree | disagree
+      detailFilter: 'all',
+      highlightedTermId: null,
+      cameFromAnalysis: false,
       chartInstance: null
     };
 
@@ -869,7 +873,10 @@
         state.votes = JSON.parse(localStorage.getItem(STORAGE_VOTES_KEY)) || {};
         state.weights = JSON.parse(localStorage.getItem(STORAGE_WEIGHTS_KEY)) || {};
         const u = localStorage.getItem(STORAGE_DATA_URL_KEY);
-        if (u) document.getElementById('remote-data-url').value = u;
+        if (u) {
+          const el = document.getElementById('remote-data-url');
+          if (el) el.value = u;
+        }
       } catch (e) {
         state.votes = {};
         state.weights = {};
@@ -889,6 +896,7 @@
     let toastTimer = null;
     function showToast(msg) {
       const el = document.getElementById('toast');
+      if (!el) return;
       el.textContent = msg;
       el.classList.remove('hidden');
       clearTimeout(toastTimer);
@@ -899,6 +907,19 @@
       return String(str || '').replace(/[&<>"']/g, s => ({
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
       }[s]));
+    }
+
+    function slugifyTerm(str) {
+      return 'lex-' + String(str || '')
+        .toLowerCase()
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-|-$/g, '');
+    }
+
+    function lexLink(label, targetTerm) {
+      const id = slugifyTerm(targetTerm || label);
+      return `<button type="button" onclick="jumpToLexiconTerm('${id}', '${escapeHtml(targetTerm || label)}')" class="inline-flex items-center px-1.5 py-0.5 mx-0.5 rounded-md bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-500/30 dark:hover:bg-amber-500/25 font-semibold text-[11px] leading-tight transition underline decoration-dotted underline-offset-2">${escapeHtml(label)}</button>`;
     }
 
     function getWeight(qId) {
@@ -921,7 +942,8 @@
     function updateProgressUI() {
       const done = getHandledCount();
       const total = QUESTIONS.length;
-      document.getElementById('header-progress').textContent = `${done}/${total}`;
+      const hp = document.getElementById('header-progress');
+      if (hp) hp.textContent = `${done}/${total}`;
       const vt = document.getElementById('vote-progress-text');
       const vb = document.getElementById('vote-progress-bar');
       if (vt) vt.textContent = `${done} / ${total}`;
@@ -929,30 +951,23 @@
     }
 
     // =========================================================================
-    // CALCULS PONDÉRÉS (EXCLUANT NSP ET POSITIONS NULL)
+    // MOTEUR DE CALCUL (EXCLUSION DES NSP & DES POSITIONS NULL)
     // =========================================================================
     function computeUserPosition() {
-      let ecoNum = 0, ecoDen = 0;
-      let socNum = 0, socDen = 0;
-      let numericCount = 0;
-
+      let ecoNum = 0, ecoDen = 0, socNum = 0, socDen = 0, count = 0;
       QUESTIONS.forEach(q => {
-        const vote = state.votes[q.id];
-        if (isNumericVote(vote)) {
-          numericCount++;
-          const weight = getWeight(q.id);
-          const dir = (vote - 3) / 2;
-          ecoNum += dir * q.ecoW * weight;
-          ecoDen += Math.abs(q.ecoW) * weight;
-          socNum += dir * q.socW * weight;
-          socDen += Math.abs(q.socW) * weight;
-        }
+        const v = state.votes[q.id];
+        if (!isNumericVote(v)) return;
+        count++;
+        const norm = (v - 3) / 2;
+        const w = getWeight(q.id);
+        if (q.ecoW !== 0) { ecoNum += norm * q.ecoW * w; ecoDen += Math.abs(q.ecoW) * w; }
+        if (q.socW !== 0) { socNum += norm * q.socW * w; socDen += Math.abs(q.socW) * w; }
       });
-
-      if (numericCount === 0) return null;
+      if (count === 0) return null;
       const x = ecoDen > 0 ? Number(((ecoNum / ecoDen) * 10).toFixed(1)) : 0;
       const y = socDen > 0 ? Number(((socNum / socDen) * 10).toFixed(1)) : 0;
-      return { x, y, count: numericCount };
+      return { x, y, count };
     }
 
     function computeWeightedAffinities() {
@@ -960,10 +975,7 @@
       if (numericAnswered.length === 0) return null;
 
       return CANDIDATES.map(c => {
-        let matchScore = 0;
-        let maxScore = 0;
-        let comparedCount = 0;
-
+        let matchScore = 0, maxScore = 0, comparedCount = 0;
         numericAnswered.forEach(q => {
           const candVal = q.positions ? q.positions[c.id] : null;
           if (candVal === null || candVal === undefined) return;
@@ -973,13 +985,12 @@
           matchScore += (4 - Math.abs(userVal - candVal)) * weight;
           maxScore += 4 * weight;
         });
-
         const affinity = maxScore > 0 ? Math.round((matchScore / maxScore) * 100) : 0;
         return { ...c, affinity, comparedCount };
       }).sort((a, b) => b.affinity - a.affinity);
     }
 
-    function explainProfile(x, y) {
+    function explainDetailedProfile(x, y, numericAnswered) {
       let ecoText = x <= -4 ? 'Orientation nettement interventionniste : forte redistribution, services publics étendus et régulation des marchés.'
         : x <= -1.2 ? 'Sensibilité sociale-démocrate : économie de marché régulée et correction des inégalités par l’impôt.'
         : x < 1.2 ? 'Position économique équilibrée entre initiative privée et protection publique.'
@@ -1001,7 +1012,33 @@
       else if (x < -2) label = 'Gauche républicaine / Interventionniste';
       else if (x > 2) label = 'Droite libérale / Économique';
 
-      return { label, ecoText, socText };
+      const paragraphs = [];
+      if (x <= -4 && y >= 3.5) {
+        paragraphs.push(`Ton positionnement combine une forte demande d’${lexLink('État-providence', 'État-providence')} et d’${lexLink('interventionnisme étatique', 'Interventionnisme étatique')} avec un net ${lexLink('progressisme', 'Progressisme')}. Dans le paysage français, ce profil se rapproche de la ${lexLink('social-démocratie', 'Social-démocratie')}, de l’${lexLink('écologie politique', 'Écologie politique')} et de l’${lexLink('écosocialisme', 'Écosocialisme')}.`);
+      } else if (x <= -1.2 && y <= -2) {
+        paragraphs.push(`Ton profil associe une approche économique favorable à l’${lexLink('État-providence', 'État-providence')} et au ${lexLink('protectionnisme', 'Protectionnisme')} avec un socle sociétal plus proche du ${lexLink('conservatisme', 'Conservatisme')} et du ${lexLink('souverainisme', 'Souverainisme')}.`);
+      } else if (x >= 3.5 && y <= -3) {
+        paragraphs.push(`Tes choix traduisent une cohérence entre ${lexLink('libéralisme', 'Libéralisme')} économique et ${lexLink('conservatisme', 'Conservatisme')} sociétal, avec un attachement marqué à l’${lexLink('universalisme républicain', 'Universalisme républicain')} et à l’ordre.`);
+      } else if (x >= 1.5 && y >= 1.5) {
+        paragraphs.push(`Tu te situes dans un espace réformiste combinant ${lexLink('libéralisme', 'Libéralisme')} économique modéré, ${lexLink('progressisme', 'Progressisme')} sociétal et ouverture au ${lexLink('fédéralisme européen', 'Fédéralisme européen')}.`);
+      } else if (x <= -1.2 && y >= 0.5) {
+        paragraphs.push(`Tes réponses s’inscrivent dans la tradition de la ${lexLink('social-démocratie', 'Social-démocratie')} et du ${lexLink('keynésianisme', 'Keynésianisme')} : soutien aux services publics, correction des inégalités et ${lexLink('écologie politique', 'Écologie politique')}.`);
+      } else {
+        paragraphs.push(`Ton profil occupe une zone pivot équilibrée, empruntant à la fois à l’${lexLink('universalisme républicain', 'Universalisme républicain')}, à la ${lexLink('social-démocratie', 'Social-démocratie')} et à un ${lexLink('libéralisme', 'Libéralisme')} pragmatique.`);
+      }
+
+      const strongCount = numericAnswered.filter(q => state.votes[q.id] === 1 || state.votes[q.id] === 5).length;
+      const nuancedCount = numericAnswered.filter(q => state.votes[q.id] >= 2 && state.votes[q.id] <= 4).length;
+      const strongPct = numericAnswered.length ? Math.round((strongCount / numericAnswered.length) * 100) : 0;
+      const nuancedPct = numericAnswered.length ? Math.round((nuancedCount / numericAnswered.length) * 100) : 0;
+
+      if (strongPct >= 55) {
+        paragraphs.push(`Avec <strong>${strongPct}%</strong> de réponses tranchées (1 ou 5), tu exprimes des convictions nettement affirmées sur les grands choix de société (notion à comparer avec le ${lexLink('populisme', 'Populisme')} ou les projets de rupture).`);
+      } else {
+        paragraphs.push(`Sur ${numericAnswered.length} réponses exprimées, tu comptes <strong>${strongCount}</strong> position(s) tranchée(s) (${strongPct}%) et <strong>${nuancedCount}</strong> position(s) nuancée(s) (${nuancedPct}%).`);
+      }
+
+      return { label, ecoText, socText, paragraphs, strongCount, nuancedCount, strongPct, nuancedPct };
     }
 
     // =========================================================================
@@ -1009,7 +1046,8 @@
     // =========================================================================
     function switchTab(tabId) {
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
-      document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+      const activePanel = document.getElementById(`tab-${tabId}`);
+      if (activePanel) activePanel.classList.remove('hidden');
 
       document.querySelectorAll('.nav-btn').forEach(btn => {
         const active = btn.dataset.tab === tabId;
@@ -1018,6 +1056,9 @@
         btn.classList.toggle('text-slate-500', !active);
         btn.classList.toggle('dark:text-slate-400', !active);
       });
+
+      const backBtn = document.getElementById('btn-back-to-analysis');
+      if (backBtn) backBtn.classList.toggle('hidden', !(tabId === 'glossary' && state.cameFromAnalysis));
 
       if (tabId === 'map') {
         renderPoliticalChart();
@@ -1035,274 +1076,303 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
+    window.switchTab = switchTab;
+
+    window.jumpToLexiconTerm = function(termId, termLabel) {
+      state.highlightedTermId = termId;
+      state.cameFromAnalysis = true;
+      const searchEl = document.getElementById('glossary-search');
+      if (searchEl) searchEl.value = termLabel || '';
+      switchTab('glossary');
+      setTimeout(() => {
+        const el = document.getElementById(termId);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 120);
+      setTimeout(() => {
+        if (state.highlightedTermId === termId) {
+          state.highlightedTermId = null;
+          renderGlossary();
+        }
+      }, 3500);
+    };
+
+    window.returnToAnalysis = function() {
+      state.cameFromAnalysis = false;
+      state.highlightedTermId = null;
+      const searchEl = document.getElementById('glossary-search');
+      if (searchEl) searchEl.value = '';
+      switchTab('analysis');
+    };
+
     // =========================================================================
-    // ONGLET 1 : CARTE CHART.JS ADAPTATIVE
+    // ONGLET 1 : CARTE CHART.JS & AGENDA
     // =========================================================================
     function renderPoliticalChart() {
-      const ctx = document.getElementById('politicalMapCanvas').getContext('2d');
-      const userPos = computeUserPosition();
-      const dark = isSystemDark();
-
-      document.getElementById('map-user-badge').classList.toggle('hidden', !userPos);
-      document.getElementById('map-cta-vote').classList.toggle('hidden', !!userPos);
-
+      const canvas = document.getElementById('politicalMapCanvas');
+      if (!canvas) return;
       if (state.chartInstance) state.chartInstance.destroy();
 
+      const dark = isSystemDark();
       const gridColor = dark ? '#1e293b' : '#e2e8f0';
-      const axisColor = dark ? '#475569' : '#94a3b8';
-      const labelColor = dark ? '#cbd5e1' : '#334155';
-      const pointBorder = dark ? '#0f172a' : '#ffffff';
+      const zeroAxisColor = dark ? '#475569' : '#94a3b8';
+      const labelColor = dark ? '#e2e8f0' : '#0f172a';
+      const subLabelColor = dark ? '#94a3b8' : '#64748b';
 
-      const candidateData = CANDIDATES.map(c => ({
-        x: c.x, y: c.y, candId: c.id, label: c.initials, name: c.name, color: c.color
-      }));
+      const userPos = computeUserPosition();
+      const badge = document.getElementById('map-user-badge');
+      const cta = document.getElementById('map-cta-vote');
+      if (userPos) {
+        badge.classList.remove('hidden');
+        cta.classList.add('hidden');
+      } else {
+        badge.classList.add('hidden');
+        cta.classList.remove('hidden');
+      }
 
       const datasets = [{
         label: 'Candidats',
-        data: candidateData,
-        backgroundColor: candidateData.map(d => d.color),
-        borderColor: pointBorder,
+        data: CANDIDATES.map(c => ({ x: c.x, y: c.y, meta: c })),
+        backgroundColor: CANDIDATES.map(c => c.color),
+        borderColor: dark ? '#020617' : '#ffffff',
         borderWidth: 2,
-        pointRadius: 11,
-        pointHoverRadius: 14,
-        pointStyle: 'circle'
+        pointRadius: 9,
+        pointHoverRadius: 12
       }];
 
       if (userPos) {
         datasets.push({
           label: 'MOI',
-          data: [{ x: userPos.x, y: userPos.y, name: 'MOI (profil pondéré)' }],
+          data: [{ x: userPos.x, y: userPos.y, meta: { isUser: true, name: 'MOI', party: `Position pondérée (${userPos.count} avis)` } }],
           backgroundColor: '#f59e0b',
-          borderColor: dark ? '#fef3c7' : '#78350f',
+          borderColor: dark ? '#ffffff' : '#0f172a',
           borderWidth: 2,
-          pointRadius: 13,
-          pointHoverRadius: 16,
-          pointStyle: 'star'
+          pointStyle: 'star',
+          pointRadius: 15,
+          pointHoverRadius: 18
         });
       }
 
-      const axisLabelsPlugin = {
-        id: 'axisLabelsPlugin',
-        afterDraw(chart) {
-          const { ctx: c, scales: { x, y }, chartArea } = chart;
-          c.save();
+      const labelsPlugin = {
+        id: 'axisAndPointLabels',
+        afterDatasetsDraw(chart) {
+          const { ctx, scales: { x, y } } = chart;
+          ctx.save();
+          ctx.font = '700 10px Inter, sans-serif';
+          ctx.fillStyle = subLabelColor;
+          ctx.textAlign = 'center';
+          ctx.fillText('PROGRESSISME (+10)', x.getPixelForValue(0), y.top + 12);
+          ctx.fillText('CONSERVATISME / SOUVERAINISME (-10)', x.getPixelForValue(0), y.bottom - 5);
+          ctx.textAlign = 'left';
+          ctx.fillText('INTERVENTION', x.left + 4, y.getPixelForValue(0) - 6);
+          ctx.textAlign = 'right';
+          ctx.fillText('LIBÉRALISME', x.right - 4, y.getPixelForValue(0) - 6);
 
-          const x0 = x.getPixelForValue(0);
-          const y0 = y.getPixelForValue(0);
-          c.strokeStyle = axisColor;
-          c.lineWidth = 1.5;
-          c.beginPath();
-          c.moveTo(chartArea.left, y0); c.lineTo(chartArea.right, y0);
-          c.moveTo(x0, chartArea.top); c.lineTo(x0, chartArea.bottom);
-          c.stroke();
-
-          c.font = '700 10px Inter, sans-serif';
-          c.fillStyle = labelColor;
-          c.textAlign = 'center';
-          c.fillText('Progressisme (+10)', x0, chartArea.top - 9);
-          c.fillText('Conservatisme (-10)', x0, chartArea.bottom + 15);
-
-          c.textAlign = 'left';
-          c.fillText('Intervention (-10)', chartArea.left + 2, y0 - 6);
-          c.textAlign = 'right';
-          c.fillText('Libéralisme (+10)', chartArea.right - 2, y0 - 6);
-
-          chart.getDatasetMeta(0).data.forEach((pt, idx) => {
-            c.font = '800 8px Inter, sans-serif';
-            c.fillStyle = '#ffffff';
-            c.textAlign = 'center';
-            c.textBaseline = 'middle';
-            c.fillText(candidateData[idx].label, pt.x, pt.y + 0.5);
+          chart.data.datasets.forEach((ds, dsIdx) => {
+            const meta = chart.getDatasetMeta(dsIdx);
+            meta.data.forEach((pt, idx) => {
+              const item = ds.data[idx].meta;
+              ctx.font = item.isUser ? '800 10px Inter, sans-serif' : '700 9px Inter, sans-serif';
+              ctx.fillStyle = item.isUser ? (dark ? '#fbbf24' : '#b45309') : labelColor;
+              ctx.textAlign = 'center';
+              ctx.fillText(item.isUser ? 'MOI' : item.initials, pt.x, pt.y - (item.isUser ? 16 : 12));
+            });
           });
-
-          if (userPos && chart.getDatasetMeta(1)?.data[0]) {
-            const uPt = chart.getDatasetMeta(1).data[0];
-            c.font = '800 9.5px Inter, sans-serif';
-            c.fillStyle = dark ? '#fbbf24' : '#b45309';
-            c.textAlign = 'center';
-            c.fillText('MOI', uPt.x, uPt.y + 18);
-          }
-
-          c.restore();
+          ctx.restore();
         }
       };
 
-      state.chartInstance = new Chart(ctx, {
+      state.chartInstance = new Chart(canvas.getContext('2d'), {
         type: 'scatter',
         data: { datasets },
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          layout: { padding: { top: 22, bottom: 22, left: 6, right: 6 } },
+          onClick: (evt, els) => {
+            if (!els.length) return;
+            const el = els[0];
+            const m = state.chartInstance.data.datasets[el.datasetIndex].data[el.index].meta;
+            if (!m.isUser) {
+              state.selectedMapCandId = m.id;
+              renderMapSelectedCard(m);
+            }
+          },
           scales: {
-            x: { min: -10.5, max: 10.5, grid: { color: gridColor }, ticks: { display: false }, border: { display: false } },
-            y: { min: -10.5, max: 10.5, grid: { color: gridColor }, ticks: { display: false }, border: { display: false } }
+            x: {
+              min: -10, max: 10,
+              grid: { color: c => c.tick.value === 0 ? zeroAxisColor : gridColor, lineWidth: c => c.tick.value === 0 ? 1.5 : 1 },
+              ticks: { stepSize: 5, color: subLabelColor, font: { size: 9 } }
+            },
+            y: {
+              min: -10, max: 10,
+              grid: { color: c => c.tick.value === 0 ? zeroAxisColor : gridColor, lineWidth: c => c.tick.value === 0 ? 1.5 : 1 },
+              ticks: { stepSize: 5, color: subLabelColor, font: { size: 9 } }
+            }
           },
           plugins: {
             legend: { display: false },
             tooltip: {
               callbacks: {
                 label(ctx) {
-                  const r = ctx.raw;
-                  return `${r.name} — Éco: ${r.x > 0 ? '+' : ''}${r.x} | Soc: ${r.y > 0 ? '+' : ''}${r.y}`;
+                  const m = ctx.raw.meta;
+                  return m.isUser ? `MOI : Éco ${ctx.raw.x} / Soc ${ctx.raw.y}` : `${m.name} (${m.party})`;
                 }
               }
             }
-          },
-          onClick(_, elements) {
-            if (!elements.length) return;
-            const el = elements[0];
-            if (el.datasetIndex === 0) {
-              state.selectedMapCandId = CANDIDATES[el.index].id;
-              renderMapSelectedCard();
-            }
           }
         },
-        plugins: [axisLabelsPlugin]
+        plugins: [labelsPlugin]
       });
-
-      renderMapSelectedCard();
     }
 
-    function renderMapSelectedCard() {
-      const box = document.getElementById('map-selected-card');
-      const cand = CANDIDATES.find(c => c.id === state.selectedMapCandId);
-      if (!cand) { box.classList.add('hidden'); return; }
-      box.classList.remove('hidden');
-      box.innerHTML = `
+    function renderMapSelectedCard(c) {
+      const card = document.getElementById('map-selected-card');
+      card.classList.remove('hidden');
+      card.innerHTML = `
         <div class="flex items-start justify-between gap-3">
-          <div class="flex items-center gap-2.5 min-w-0">
-            <span class="w-10 h-10 rounded-full flex items-center justify-center text-white text-xs font-extrabold shrink-0" style="background:${cand.color}">${cand.initials}</span>
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-full text-xs font-extrabold text-white flex items-center justify-center shrink-0" style="background:${c.color}">${escapeHtml(c.initials)}</div>
             <div class="min-w-0">
-              <h3 class="text-sm font-bold text-slate-900 dark:text-white truncate">${escapeHtml(cand.name)}</h3>
-              <p class="text-xs text-slate-500 dark:text-slate-400 truncate">${escapeHtml(cand.party)}</p>
+              <h3 class="text-sm font-bold text-slate-900 dark:text-white truncate">${escapeHtml(c.name)}</h3>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${escapeHtml(c.party)}</p>
             </div>
           </div>
-          <span class="text-[10px] font-bold px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-amber-300 shrink-0">Éco ${cand.x > 0 ? '+' : ''}${cand.x} • Soc ${cand.y > 0 ? '+' : ''}${cand.y}</span>
+          <button onclick="document.getElementById('map-selected-card').classList.add('hidden')" class="text-slate-400 hover:text-slate-700 dark:hover:text-white text-lg leading-none px-1">&times;</button>
         </div>
-        <p class="text-xs text-slate-600 dark:text-slate-300 mt-2.5 leading-relaxed">${escapeHtml(cand.bio)}</p>
-        <div class="mt-3 flex justify-end gap-2">
-          <button onclick="filterAgendaByCandidate('${cand.id}')" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold transition">Agenda</button>
-          <a href="${cand.url}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-xl bg-blue-700 hover:bg-blue-800 dark:bg-amber-500 text-white dark:text-slate-950 text-xs font-bold transition">Site officiel ↗</a>
+        <p class="text-xs text-slate-600 dark:text-slate-300 mt-2.5 leading-relaxed">${escapeHtml(c.bio)}</p>
+        <div class="mt-3 pt-2.5 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-[11px]">
+          <span class="text-slate-500">Éco: <strong class="text-slate-900 dark:text-white">${c.x > 0 ? '+' : ''}${c.x}</strong> • Soc: <strong class="text-slate-900 dark:text-white">${c.y > 0 ? '+' : ''}${c.y}</strong></span>
+          <a href="${escapeHtml(c.url)}" target="_blank" rel="noopener" class="font-bold text-blue-700 dark:text-amber-400 hover:underline">Source ↗</a>
         </div>
       `;
     }
 
     function populateAgendaFilter() {
       const sel = document.getElementById('agenda-candidate-filter');
+      if (!sel) return;
       sel.innerHTML = `<option value="all">Tous les candidats</option>` +
-        CANDIDATES.map(c => `<option value="${c.id}">${escapeHtml(c.name)} (${c.initials})</option>`).join('');
+        CANDIDATES.map(c => `<option value="${c.id}">${escapeHtml(c.name)}</option>`).join('');
       sel.value = state.agendaCandidateId;
     }
 
-    window.filterAgendaByCandidate = function(candId) {
-      state.agendaCandidateId = candId;
-      document.getElementById('agenda-candidate-filter').value = candId;
-      renderAgenda();
-      document.getElementById('agenda-list').scrollIntoView({ behavior: 'smooth', block: 'center' });
-    };
-
     function renderAgenda() {
       const list = document.getElementById('agenda-list');
-      const items = AGENDA.filter(item => state.agendaCandidateId === 'all' || item.candidateId === state.agendaCandidateId);
-      if (!items.length) {
-        list.innerHTML = `<div class="p-4 text-center text-xs text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-950 rounded-xl border border-slate-200 dark:border-slate-800">Aucune intervention enregistrée pour ce candidat.</div>`;
+      if (!list) return;
+      const filtered = AGENDA.filter(a => state.agendaCandidateId === 'all' || a.candidateId === state.agendaCandidateId);
+      if (!filtered.length) {
+        list.innerHTML = `<p class="text-xs text-slate-500 text-center py-4">Aucune intervention enregistrée pour ce candidat.</p>`;
         return;
       }
-      list.innerHTML = items.map(item => {
-        const cand = CANDIDATES.find(c => c.id === item.candidateId);
-        const upcoming = item.status === 'À venir';
+      list.innerHTML = filtered.map(a => {
+        const c = CANDIDATES.find(x => x.id === a.candidateId) || { name: 'Candidat', initials: '?', color: '#475569' };
+        const isUp = a.status === 'À venir';
         return `
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
-            <div class="flex items-start gap-2.5 min-w-0">
-              <span class="w-8 h-8 rounded-full flex items-center justify-center text-white text-[10px] font-extrabold shrink-0 mt-0.5" style="background:${cand ? cand.color : '#475569'}">${cand ? cand.initials : '?'}</span>
-              <div class="min-w-0">
-                <div class="flex flex-wrap items-center gap-1.5">
-                  <span class="text-xs font-bold text-slate-900 dark:text-white">${cand ? escapeHtml(cand.name) : 'Candidat'}</span>
-                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${upcoming ? 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-500/15 dark:text-emerald-300 dark:border-emerald-500/30' : 'bg-slate-200 text-slate-700 border-slate-300 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700'}">${escapeHtml(item.status)}</span>
-                </div>
-                <div class="text-xs font-semibold text-blue-700 dark:text-amber-400 mt-0.5">${escapeHtml(item.show)}</div>
-                <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">${escapeHtml(item.date)} — ${escapeHtml(item.summary)}</div>
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex items-start gap-3">
+            <div class="w-9 h-9 rounded-full text-[11px] font-extrabold text-white flex items-center justify-center shrink-0 mt-0.5" style="background:${c.color}">${escapeHtml(c.initials)}</div>
+            <div class="flex-1 min-w-0 space-y-1">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span class="text-xs font-bold text-slate-900 dark:text-white truncate">${escapeHtml(c.name)}</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${isUp ? 'bg-amber-100 text-amber-800 border border-amber-300 dark:bg-amber-500/20 dark:text-amber-300 dark:border-amber-500/30' : 'bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300'}">${escapeHtml(a.status)}</span>
               </div>
+              <div class="text-[11px] font-semibold text-blue-700 dark:text-sky-400">${escapeHtml(a.show)}</div>
+              <div class="text-[10px] text-slate-500 dark:text-slate-400">${escapeHtml(a.date)}</div>
+              <p class="text-[11px] text-slate-600 dark:text-slate-300 leading-snug">${escapeHtml(a.summary)}</p>
+              <a href="${escapeHtml(a.url)}" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-[11px] font-bold text-blue-700 dark:text-amber-400 hover:underline pt-0.5">Voir sur ${escapeHtml(a.platform)} ↗</a>
             </div>
-            <a href="${item.url}" target="_blank" rel="noopener" class="self-start sm:self-center shrink-0 px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 hover:border-blue-600 dark:hover:border-amber-400 text-xs font-bold text-slate-700 dark:text-slate-200 transition">${escapeHtml(item.platform)} ↗</a>
           </div>
         `;
       }).join('');
     }
 
     // =========================================================================
-    // ONGLET 2 : AVIS (60 QUESTIONS + BOUTON NE SE PRONONCE PAS)
+    // ONGLET 2 : AVIS (60 QUESTIONS + NSP + PASTILLES CLIQUABLES)
     // =========================================================================
-    window.setStatusFilter = function(status) {
-      state.statusFilter = status;
-      document.getElementById('filter-status-all').className = status === 'all'
-        ? 'px-3 py-1.5 rounded-xl text-xs font-bold bg-blue-700 text-white dark:bg-amber-500 dark:text-slate-950 transition'
-        : 'px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition';
-      document.getElementById('filter-status-unanswered').className = status === 'unanswered'
-        ? 'px-3 py-1.5 rounded-xl text-xs font-bold bg-blue-700 text-white dark:bg-amber-500 dark:text-slate-950 transition'
-        : 'px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition';
+    function renderCategoryFilters() {
+      const wrap = document.getElementById('category-filters');
+      const cats = ['Toutes', ...CATEGORIES];
+      wrap.innerHTML = cats.map(cat => {
+        const active = state.activeCategory === cat;
+        return `<button onclick="setCategory('${escapeHtml(cat)}')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border transition ${active ? 'bg-blue-700 text-white border-blue-700 dark:bg-amber-500 dark:text-slate-950 dark:border-amber-500' : 'bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-950 dark:text-slate-300 dark:border-slate-700'}">${escapeHtml(cat)}</button>`;
+      }).join('');
+    }
+
+    window.setCategory = function(cat) {
+      state.activeCategory = cat;
+      renderCategoryFilters();
       renderQuestions();
     };
 
-    function renderCategoryFilters() {
-      const container = document.getElementById('category-filters');
-      const allCats = ['Toutes', ...CATEGORIES];
-      container.innerHTML = allCats.map(cat => {
-        const active = state.activeCategory === cat;
-        return `<button data-cat="${escapeHtml(cat)}" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border transition ${active ? 'bg-blue-700 text-white border-blue-700 dark:bg-amber-500 dark:text-slate-950 dark:border-amber-500' : 'bg-slate-50 text-slate-700 border-slate-300 dark:bg-slate-950 dark:text-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">${escapeHtml(cat)}</button>`;
-      }).join('');
+    window.setStatusFilter = function(status) {
+      state.statusFilter = status;
+      const bAll = document.getElementById('filter-status-all');
+      const bUn = document.getElementById('filter-status-unanswered');
+      const onCls = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-blue-700 text-white dark:bg-amber-500 dark:text-slate-950 transition';
+      const offCls = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition';
+      bAll.className = status === 'all' ? onCls : offCls;
+      bUn.className = status === 'unanswered' ? onCls : offCls;
+      renderQuestions();
+    };
 
-      container.querySelectorAll('[data-cat]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.activeCategory = btn.dataset.cat;
-          renderCategoryFilters();
-          renderQuestions();
-        });
-      });
-    }
+    window.voteQuestion = function(qId, val) {
+      state.votes[qId] = val;
+      state.expanded[qId] = true;
+      saveLocalState();
+      renderQuestions();
+    };
+
+    window.voteNsp = function(qId) {
+      state.votes[qId] = NSP_VALUE;
+      state.expanded[qId] = true;
+      saveLocalState();
+      renderQuestions();
+    };
+
+    window.clearVote = function(qId) {
+      delete state.votes[qId];
+      saveLocalState();
+      renderQuestions();
+    };
+
+    window.setWeight = function(qId, w) {
+      state.weights[qId] = w;
+      saveLocalState();
+      renderQuestions();
+    };
+
+    window.toggleCandidatesPanel = function(qId) {
+      state.expanded[qId] = !state.expanded[qId];
+      renderQuestions();
+    };
 
     window.openCandidateSourceModal = function(qId, candId) {
       const q = QUESTIONS.find(x => x.id === qId);
       const c = CANDIDATES.find(x => x.id === candId);
       if (!q || !c) return;
+      const pos = q.positions ? q.positions[candId] : null;
+      const note = (q.notes && q.notes[candId]) ? q.notes[candId] : '';
+      const scoreLabels = { 1: '1/5 — Pas du tout', 2: '2/5 — Plutôt pas', 3: '3/5 — Neutre', 4: '4/5 — Plutôt oui', 5: '5/5 — Tout à fait' };
+      const posBadge = (pos !== null && pos !== undefined)
+        ? `<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200 dark:bg-amber-500/20 dark:text-amber-300 dark:border-amber-500/30">${scoreLabels[pos]}</span>`
+        : `<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700">Position non précisée</span>`;
 
-      const score = q.positions ? q.positions[c.id] : null;
-      const isNull = score === null || score === undefined;
-      const note = q.notes && q.notes[c.id] ? q.notes[c.id] : null;
-
-      const labels = {
-        1: '1/5 — Pas du tout d’accord',
-        2: '2/5 — Plutôt pas d’accord',
-        3: '3/5 — Neutre / Nuancé',
-        4: '4/5 — Plutôt d’accord',
-        5: '5/5 — Tout à fait d’accord'
-      };
-
-      const content = document.getElementById('modal-candidate-source-content');
-      content.innerHTML = `
+      document.getElementById('modal-candidate-source-content').innerHTML = `
         <div class="flex items-start justify-between gap-2">
           <div class="flex items-center gap-2.5 min-w-0">
-            <span class="w-9 h-9 rounded-full flex items-center justify-center text-white text-xs font-extrabold shrink-0" style="background:${c.color}">${c.initials}</span>
+            <span class="w-9 h-9 rounded-full text-xs font-extrabold text-white flex items-center justify-center shrink-0" style="background:${c.color}">${escapeHtml(c.initials)}</span>
             <div class="min-w-0">
               <h3 class="text-sm font-bold text-slate-900 dark:text-white truncate">${escapeHtml(c.name)}</h3>
               <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${escapeHtml(c.party)}</p>
             </div>
           </div>
-          <button onclick="closeCandidateSourceModal()" class="text-slate-400 hover:text-slate-700 dark:hover:text-white text-xl leading-none px-1">×</button>
+          <button onclick="closeCandidateSourceModal()" class="text-slate-400 hover:text-slate-700 dark:hover:text-white text-xl leading-none px-1">&times;</button>
         </div>
-
-        <div class="text-xs font-bold px-2.5 py-1.5 rounded-xl ${isNull ? 'bg-slate-100 text-slate-600 border border-slate-300 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700' : 'bg-blue-50 text-blue-800 border border-blue-200 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-500/30'}">
-          ${isNull ? 'Position non précisée' : labels[score]}
-        </div>
-
+        <div>${posBadge}</div>
         ${note ? `<p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">${escapeHtml(note)}</p>` : ''}
-
-        <div class="flex items-center justify-between pt-2 border-t border-slate-200 dark:border-slate-800 gap-2">
-          <a href="${c.url}" target="_blank" rel="noopener" class="flex-1 text-center px-3 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 dark:bg-amber-500 dark:hover:bg-amber-400 text-white dark:text-slate-950 text-xs font-bold">
-            Source : ${escapeHtml(c.sourceLabel || 'Site officiel')} ↗
+        <div class="pt-2 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
+          <a href="${escapeHtml(c.url)}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-xs font-bold text-blue-700 dark:text-amber-400 hover:underline">
+            <span>Consulter la source</span>
+            <span>↗</span>
           </a>
-          <button onclick="closeCandidateSourceModal()" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-semibold hover:bg-slate-200 dark:hover:bg-slate-700">Fermer</button>
+          <button onclick="closeCandidateSourceModal()" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200">Fermer</button>
         </div>
       `;
       document.getElementById('modal-candidate-source').classList.remove('hidden');
@@ -1312,199 +1382,137 @@
       document.getElementById('modal-candidate-source').classList.add('hidden');
     };
 
-    function renderCandidateScaleHTML(q, userVal) {
-      const cols = [1, 2, 3, 4, 5].map(score => {
-        const cands = CANDIDATES.filter(c => q.positions && q.positions[c.id] === score);
-        const isUserHere = userVal === score;
-        const labels = { 1: '1 • Pas du tout', 2: '2 • Plutôt pas', 3: '3 • Neutre', 4: '4 • Plutôt oui', 5: '5 • Tout à fait' };
-        return `
-          <div class="flex items-start gap-2 py-1.5 ${score < 5 ? 'border-b border-slate-200 dark:border-slate-800' : ''}">
-            <div class="w-24 shrink-0 text-[10px] font-bold ${isUserHere ? 'text-amber-600 dark:text-amber-400' : 'text-slate-500 dark:text-slate-400'} pt-1">${labels[score]}</div>
-            <div class="flex-1 flex flex-wrap gap-1.5">
-              ${isUserHere ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-extrabold">★ MOI</span>` : ''}
-              ${cands.map(c => `<button type="button" onclick="openCandidateSourceModal('${q.id}','${c.id}')" class="w-7 h-7 rounded-full flex items-center justify-center text-white text-[10px] font-extrabold shadow-sm hover:scale-110 transition" style="background:${c.color}" title="${escapeHtml(c.name)}">${c.initials}</button>`).join('')}
-              ${(!isUserHere && cands.length === 0) ? `<span class="text-[10px] text-slate-400 italic">—</span>` : ''}
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      const nullCands = CANDIDATES.filter(c => !q.positions || q.positions[c.id] === null || q.positions[c.id] === undefined);
-      const nullRow = nullCands.length ? `
-        <div class="mt-2 pt-2 border-t border-slate-300 dark:border-slate-700 flex items-start gap-2">
-          <div class="w-24 shrink-0 text-[10px] font-semibold text-slate-500 dark:text-slate-400 leading-tight pt-1">Position non précisée</div>
-          <div class="flex-1 flex flex-wrap items-center gap-1.5">
-            ${nullCands.map(c => `<button type="button" onclick="openCandidateSourceModal('${q.id}','${c.id}')" class="w-7 h-7 rounded-full flex items-center justify-center bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-dashed border-slate-400 dark:border-slate-500 text-[10px] font-bold hover:border-blue-600 dark:hover:border-amber-400 transition" title="${escapeHtml(c.name)} — Non précisé">${c.initials}</button>`).join('')}
-          </div>
-        </div>
-      ` : '';
-
-      return `
-        <div class="mt-2 bg-slate-50 dark:bg-slate-950 rounded-xl p-3 border border-slate-200 dark:border-slate-800 fade-in">
-          <div class="mb-1.5">
-            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Placement des candidats (clique sur une pastille)</span>
-          </div>
-          ${cols}
-          ${nullRow}
-        </div>
-      `;
-    }
-
     function renderQuestions() {
-      const list = document.getElementById('questions-list');
+      const container = document.getElementById('questions-list');
       const filtered = QUESTIONS.filter(q => {
-        const matchCat = state.activeCategory === 'Toutes' || q.category === state.activeCategory;
-        const matchStatus = state.statusFilter === 'all' || !isHandledVote(state.votes[q.id]);
-        return matchCat && matchStatus;
+        const catOk = state.activeCategory === 'Toutes' || q.category === state.activeCategory;
+        const stOk = state.statusFilter === 'all' || !isHandledVote(state.votes[q.id]);
+        return catOk && stOk;
       });
 
       if (!filtered.length) {
-        list.innerHTML = `<div class="bg-white dark:bg-slate-900 rounded-2xl p-6 text-center text-xs text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-800">Aucune question à afficher pour ce filtre.</div>`;
-        updateProgressUI();
+        container.innerHTML = `<div class="bg-white dark:bg-slate-900 rounded-2xl p-6 text-center text-xs text-slate-500 border border-slate-200 dark:border-slate-800">Aucune question dans ce filtre.</div>`;
         return;
       }
 
-      list.innerHTML = filtered.map(q => {
-        const userVal = state.votes[q.id];
-        const isNsp = userVal === NSP_VALUE;
-        const weight = getWeight(q.id);
-        const isExpanded = !!state.expanded[q.id];
+      container.innerHTML = filtered.map(q => {
+        const userVote = state.votes[q.id];
+        const isNsp = userVote === NSP_VALUE;
+        const curWeight = getWeight(q.id);
+        const isOpen = !!state.expanded[q.id] || isHandledVote(userVote);
+        const globalIdx = QUESTIONS.findIndex(x => x.id === q.id) + 1;
+
+        const missingCands = CANDIDATES.filter(c => !q.positions || q.positions[c.id] === null || q.positions[c.id] === undefined);
 
         return `
-          <article class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3" id="card-${q.id}">
+          <article class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
             <div class="flex items-center justify-between gap-2">
-              <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200 dark:bg-slate-800 dark:text-amber-300 dark:border-slate-700">${escapeHtml(q.category)}</span>
-              <span class="text-[11px] font-semibold text-slate-400">${q.id.toUpperCase()}</span>
+              <span class="text-[10px] font-bold uppercase tracking-wide text-blue-700 dark:text-sky-400 bg-blue-50 dark:bg-sky-500/10 px-2 py-0.5 rounded-full border border-blue-200 dark:border-sky-500/20">${escapeHtml(q.category)}</span>
+              <span class="text-[10px] font-semibold text-slate-500">Q${globalIdx}/${QUESTIONS.length}</span>
             </div>
 
             <h3 class="text-sm font-bold text-slate-900 dark:text-white leading-snug">${escapeHtml(q.text)}</h3>
 
-            <!-- Situation actuelle (fin 2026) -->
-            <div class="bg-amber-50 dark:bg-amber-950/40 rounded-xl p-3 border border-amber-200 dark:border-amber-500/30 space-y-1">
+            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed"><strong class="text-slate-900 dark:text-white">Contexte :</strong> ${escapeHtml(q.contexte)}</p>
+
+            <div class="bg-amber-50 border border-amber-200 dark:bg-amber-950/35 dark:border-amber-500/40 rounded-xl p-3 space-y-1">
               <div class="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-amber-800 dark:text-amber-400">
-                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M12 2a10 10 0 100 20 10 10 0 000-20z"/></svg>
                 <span>Situation actuelle (fin 2026)</span>
               </div>
               <p class="text-xs text-amber-950 dark:text-amber-100/90 leading-relaxed">${escapeHtml(q.situationActuelle)}</p>
             </div>
 
-            <!-- Contexte -->
-            <div class="bg-slate-50 dark:bg-slate-950 rounded-xl p-3 border border-slate-200 dark:border-slate-800 space-y-1">
-              <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Contexte & Enjeux</div>
-              <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">${escapeHtml(q.contexte)}</p>
-            </div>
-
-            <!-- Arguments Pour / Contre -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <div class="bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-500/20 rounded-xl p-3">
-                <div class="text-[10px] font-bold uppercase text-emerald-800 dark:text-emerald-400 mb-1">Arguments Pour</div>
-                <p class="text-xs text-emerald-950 dark:text-slate-200 leading-relaxed">${escapeHtml(q.pour)}</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+              <div class="bg-emerald-50 border border-emerald-200 dark:bg-emerald-950/25 dark:border-emerald-500/30 rounded-xl p-3">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-400 block mb-1">Arguments Pour</span>
+                <p class="text-emerald-950 dark:text-slate-200 leading-relaxed">${escapeHtml(q.pour)}</p>
               </div>
-              <div class="bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-500/20 rounded-xl p-3">
-                <div class="text-[10px] font-bold uppercase text-rose-800 dark:text-rose-400 mb-1">Arguments Contre</div>
-                <p class="text-xs text-rose-950 dark:text-slate-200 leading-relaxed">${escapeHtml(q.contre)}</p>
+              <div class="bg-rose-50 border border-rose-200 dark:bg-rose-950/25 dark:border-rose-500/30 rounded-xl p-3">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-rose-800 dark:text-rose-400 block mb-1">Arguments Contre</span>
+                <p class="text-rose-950 dark:text-slate-200 leading-relaxed">${escapeHtml(q.contre)}</p>
               </div>
             </div>
 
-            <!-- Pondération -->
-            <div class="space-y-1.5">
-              <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Importance du sujet pour moi</div>
+            <div class="space-y-1.5 pt-1">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Importance de ce sujet</span>
               <div class="grid grid-cols-4 gap-1.5">
-                ${WEIGHT_OPTIONS.map(opt => {
-                  const active = weight === opt.value;
-                  return `<button data-w-q="${q.id}" data-w-val="${opt.value}" class="py-1.5 px-1 rounded-xl border text-[10px] font-bold transition ${active ? 'bg-amber-500 text-white border-amber-500 dark:text-slate-950' : 'bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'}">${opt.label} <span class="opacity-80">${opt.mult}</span></button>`;
-                }).join('')}
-              </div>
-            </div>
-
-            <!-- Échelle de vote + Ne se prononce pas -->
-            <div class="space-y-2">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Mon avis (1 → 5)</span>
-                ${userVal !== undefined ? `<button data-clear-q="${q.id}" class="text-[10px] font-bold text-rose-600 dark:text-rose-400 hover:underline">Effacer</button>` : ''}
-              </div>
-              <div class="grid grid-cols-5 gap-1.5">
-                ${SCALE_OPTIONS.map(opt => {
-                  const selected = userVal === opt.value;
-                  return `<button data-v-q="${q.id}" data-v-val="${opt.value}" class="py-2 px-1 rounded-xl border text-center transition active:scale-95 ${selected ? opt.active : 'bg-slate-50 dark:bg-slate-950 border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'}">
-                    <div class="text-xs font-extrabold">${opt.short}</div>
-                    <div class="text-[9px] font-medium opacity-90 truncate">${opt.label}</div>
+                ${WEIGHT_OPTIONS.map(w => {
+                  const active = curWeight === w.value;
+                  return `<button onclick="setWeight('${q.id}', ${w.value})" class="py-1.5 px-1 rounded-xl border text-[11px] font-bold transition ${active ? 'bg-amber-500 text-slate-950 border-amber-500 shadow-sm' : 'bg-slate-50 text-slate-700 border-slate-200 dark:bg-slate-950 dark:text-slate-300 dark:border-slate-700'}">
+                    <span class="block leading-tight">${w.label}</span>
+                    <span class="text-[10px] opacity-80">${w.mult}</span>
                   </button>`;
                 }).join('')}
               </div>
-              <button data-nsp-q="${q.id}" class="w-full py-1.5 rounded-xl border text-[11px] font-bold transition ${isNsp ? 'bg-slate-700 text-white border-slate-700 dark:bg-slate-200 dark:text-slate-950 dark:border-slate-200' : 'bg-slate-50 dark:bg-slate-950 border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'}">
-                ${isNsp ? '✓ Ne se prononce pas (exclue du calcul)' : 'Ne se prononce pas'}
-              </button>
             </div>
 
-            <!-- Accordéon placement -->
-            <div>
-              <button data-toggle-q="${q.id}" class="w-full py-2 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold flex items-center justify-center gap-1.5 transition">
-                <span>${isExpanded ? 'Masquer le placement des candidats' : 'Voir le placement des candidats'}</span>
-                <svg class="w-4 h-4 transition-transform ${isExpanded ? 'rotate-180' : ''}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            <div class="space-y-1.5 pt-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Ton avis</span>
+                <div class="flex items-center gap-3">
+                  <button onclick="voteNsp('${q.id}')" class="text-[10px] font-bold px-2 py-0.5 rounded-lg border transition ${isNsp ? 'bg-slate-800 text-white border-slate-800 dark:bg-slate-200 dark:text-slate-950' : 'bg-slate-100 text-slate-600 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700'}">Ne se prononce pas</button>
+                  ${isHandledVote(userVote) ? `<button onclick="clearVote('${q.id}')" class="text-[10px] font-semibold text-slate-500 hover:text-rose-600 underline">Effacer</button>` : ''}
+                </div>
+              </div>
+              <div class="grid grid-cols-5 gap-1.5">
+                ${SCALE_OPTIONS.map(opt => {
+                  const active = userVote === opt.value;
+                  return `<button onclick="voteQuestion('${q.id}', ${opt.value})" class="py-2 px-1 rounded-xl border text-center transition ${active ? opt.active + ' shadow-md' : 'bg-slate-50 text-slate-700 border-slate-200 dark:bg-slate-950 dark:text-slate-300 dark:border-slate-700'}">
+                    <span class="block text-xs font-extrabold leading-none">${opt.short}</span>
+                    <span class="block text-[9px] font-semibold mt-1 leading-tight truncate">${opt.label}</span>
+                  </button>`;
+                }).join('')}
+              </div>
+            </div>
+
+            <div class="pt-2 border-t border-slate-200 dark:border-slate-800">
+              <button onclick="toggleCandidatesPanel('${q.id}')" class="w-full flex items-center justify-between text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-blue-700 dark:hover:text-amber-400">
+                <span>Placement des 12 candidats (cliquer sur les initiales pour la source)</span>
+                <span class="text-[10px]">${isOpen ? '▲' : '▼'}</span>
               </button>
-              ${isExpanded ? renderCandidateScaleHTML(q, userVal) : ''}
+
+              ${isOpen ? `
+                <div class="mt-3 space-y-2.5 fade-in">
+                  <div class="grid grid-cols-5 gap-1.5 text-center">
+                    ${[1, 2, 3, 4, 5].map(score => {
+                      const here = CANDIDATES.filter(c => q.positions && q.positions[c.id] === score);
+                      return `
+                        <div class="bg-slate-50 dark:bg-slate-950 rounded-xl p-1.5 border border-slate-200 dark:border-slate-800 min-h-[56px] flex flex-col items-center gap-1">
+                          <span class="text-[9px] font-bold text-slate-500">${score}</span>
+                          <div class="flex flex-wrap justify-center gap-1">
+                            ${here.map(c => `<button type="button" onclick="openCandidateSourceModal('${q.id}','${c.id}')" title="${escapeHtml(c.name)}" class="w-6 h-6 rounded-full text-[8px] font-extrabold text-white flex items-center justify-center shadow hover:scale-110 transition ring-1 ring-white/40" style="background:${c.color}">${escapeHtml(c.initials)}</button>`).join('')}
+                          </div>
+                        </div>
+                      `;
+                    }).join('')}
+                  </div>
+
+                  ${missingCands.length ? `
+                    <div class="flex flex-wrap items-center gap-1.5 pt-1 text-[10px] text-slate-500 dark:text-slate-400">
+                      <span class="font-semibold">Non précisé :</span>
+                      ${missingCands.map(c => `<button type="button" onclick="openCandidateSourceModal('${q.id}','${c.id}')" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 font-bold hover:border-blue-600 dark:hover:border-amber-400 transition">
+                        <span class="w-2 h-2 rounded-full" style="background:${c.color}"></span>${escapeHtml(c.initials)}
+                      </button>`).join('')}
+                    </div>
+                  ` : ''}
+                </div>
+              ` : ''}
             </div>
           </article>
         `;
       }).join('');
-
-      list.querySelectorAll('[data-w-q]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.weights[btn.dataset.wQ] = Number(btn.dataset.wVal);
-          saveLocalState();
-          renderQuestions();
-        });
-      });
-
-      list.querySelectorAll('[data-v-q]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const qId = btn.dataset.vQ;
-          const val = Number(btn.dataset.vVal);
-          if (state.votes[qId] === val) delete state.votes[qId];
-          else { state.votes[qId] = val; state.expanded[qId] = true; }
-          saveLocalState();
-          renderQuestions();
-        });
-      });
-
-      list.querySelectorAll('[data-nsp-q]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const qId = btn.dataset.nspQ;
-          if (state.votes[qId] === NSP_VALUE) delete state.votes[qId];
-          else { state.votes[qId] = NSP_VALUE; state.expanded[qId] = true; }
-          saveLocalState();
-          renderQuestions();
-        });
-      });
-
-      list.querySelectorAll('[data-clear-q]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          delete state.votes[btn.dataset.clearQ];
-          saveLocalState();
-          renderQuestions();
-        });
-      });
-
-      list.querySelectorAll('[data-toggle-q]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const qId = btn.dataset.toggleQ;
-          state.expanded[qId] = !state.expanded[qId];
-          renderQuestions();
-        });
-      });
-
-      updateProgressUI();
     }
 
     // =========================================================================
-    // ONGLET 3 : ANALYSE + SUJETS PRIORITAIRES + DÉTAIL CANDIDAT CLIQUABLE
+    // ONGLET 3 : ANALYSE + DIAGNOSTIC + SUJETS PRIORITAIRES + DÉTAIL CANDIDAT
     // =========================================================================
     function renderAnalysis() {
       const container = document.getElementById('analysis-container');
       const userPos = computeUserPosition();
       const ranked = computeWeightedAffinities();
       const handledCount = getHandledCount();
+      const numericAnswered = QUESTIONS.filter(q => isNumericVote(state.votes[q.id]));
 
       if (!userPos || !ranked) {
         container.innerHTML = `
@@ -1517,25 +1525,25 @@
         return;
       }
 
-      const exp = explainProfile(userPos.x, userPos.y);
+      const exp = explainDetailedProfile(userPos.x, userPos.y, numericAnswered);
       const ecoPct = Math.round(((userPos.x + 10) / 20) * 100);
       const socPct = Math.round(((userPos.y + 10) / 20) * 100);
 
-      // Calcul du bloc "Mes sujets prioritaires" (pondération ×2 et ×3)
-      const priorityQuestions = QUESTIONS.filter(q => isNumericVote(state.votes[q.id]) && getWeight(q.id) >= 2);
+      const priorityQuestions = QUESTIONS
+        .filter(q => isNumericVote(state.votes[q.id]) && getWeight(q.id) >= 2)
+        .map(q => ({ q, w: getWeight(q.id), vote: state.votes[q.id] }));
+
       const priorityByCat = {};
-      priorityQuestions.forEach(q => {
-        if (!priorityByCat[q.category]) priorityByCat[q.category] = [];
-        priorityByCat[q.category].push({ q, vote: state.votes[q.id], w: getWeight(q.id) });
+      priorityQuestions.forEach(item => {
+        if (!priorityByCat[item.q.category]) priorityByCat[item.q.category] = [];
+        priorityByCat[item.q.category].push(item);
       });
 
       const prioritiesHTML = priorityQuestions.length ? `
         <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-amber-300 dark:border-amber-500/30 shadow-sm space-y-3">
-          <div class="flex items-center justify-between gap-2">
-            <div>
-              <span class="text-[10px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">Pondération ×2 et ×3</span>
-              <h3 class="text-sm font-bold text-slate-900 dark:text-white">Mes sujets prioritaires (${priorityQuestions.length})</h3>
-            </div>
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">Pondération ×2 et ×3</span>
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white">Mes sujets prioritaires (${priorityQuestions.length})</h3>
           </div>
           <div class="space-y-2">
             ${Object.entries(priorityByCat).map(([cat, items]) => {
@@ -1573,10 +1581,10 @@
           <span><strong>Confidentialité :</strong> tes réponses et scores restent stockés uniquement sur ton appareil (<code class="font-semibold">localStorage</code>).</span>
         </div>
 
-        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3.5">
           <div class="flex items-start justify-between gap-2">
             <div>
-              <span class="text-[10px] font-bold uppercase tracking-wider text-blue-700 dark:text-amber-400">Ton profil politique pondéré</span>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-blue-700 dark:text-amber-400">Diagnostic approfondi</span>
               <h2 class="text-base font-extrabold text-slate-900 dark:text-white mt-0.5">${escapeHtml(exp.label)}</h2>
             </div>
             <span class="shrink-0 text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">${handledCount}/${QUESTIONS.length} traitées</span>
@@ -1585,6 +1593,14 @@
           <div class="space-y-1.5 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
             <p><strong class="text-slate-900 dark:text-white">Économie :</strong> ${escapeHtml(exp.ecoText)}</p>
             <p><strong class="text-slate-900 dark:text-white">Société :</strong> ${escapeHtml(exp.socText)}</p>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-blue-50/60 dark:bg-slate-950 border border-blue-200/80 dark:border-slate-800 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-blue-800 dark:text-amber-400">Lecture détaillée & nuances</span>
+              <span class="text-[10px] text-slate-500 dark:text-slate-400">Notions cliquables → Lexique</span>
+            </div>
+            ${exp.paragraphs.map(p => `<p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">${p}</p>`).join('')}
           </div>
 
           <div class="space-y-3 bg-slate-50 dark:bg-slate-950 rounded-xl p-3.5 border border-slate-200 dark:border-slate-800">
@@ -1617,7 +1633,7 @@
 
         <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
           <div>
-            <h3 class="text-sm font-bold text-slate-900 dark:text-white">Affinité pondérée avec les 10 candidats</h3>
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white">Affinité pondérée avec les 12 candidats</h3>
             <p class="text-[11px] text-slate-500 dark:text-slate-400">Clique sur un candidat pour détailler vos accords, désaccords et ses propositions question par question.</p>
           </div>
           <div class="space-y-2.5">
@@ -1651,129 +1667,112 @@
       document.getElementById('modal-candidate-detail').classList.remove('hidden');
     };
 
-    window.closeCandidateDetailModal = function() {
-      document.getElementById('modal-candidate-detail').classList.add('hidden');
-    };
-
-    window.setDetailFilter = function(f) {
+    window.setCandidateDetailFilter = function(f) {
       state.detailFilter = f;
       renderCandidateDetailModal();
+    };
+
+    window.closeCandidateDetailModal = function() {
+      document.getElementById('modal-candidate-detail').classList.add('hidden');
     };
 
     function renderCandidateDetailModal() {
       const c = CANDIDATES.find(x => x.id === state.detailCandId);
       if (!c) return;
 
-      const numericAnswered = QUESTIONS.filter(q => isNumericVote(state.votes[q.id]));
-      const catStats = {};
+      const answered = QUESTIONS.filter(q => isNumericVote(state.votes[q.id]));
+      const catStats = CATEGORIES.map(cat => {
+        const qs = answered.filter(q => q.category === cat && q.positions && q.positions[c.id] !== null && q.positions[c.id] !== undefined);
+        if (!qs.length) return null;
+        let dist = 0, maxD = 0;
+        qs.forEach(q => {
+          const w = getWeight(q.id);
+          dist += Math.abs(state.votes[q.id] - q.positions[c.id]) * w;
+          maxD += 4 * w;
+        });
+        return { cat, score: maxD ? Math.round((1 - dist / maxD) * 100) : 0, count: qs.length };
+      }).filter(Boolean).sort((a, b) => b.score - a.score);
 
-      numericAnswered.forEach(q => {
-        const cScore = q.positions ? q.positions[c.id] : null;
-        if (cScore === null || cScore === undefined) return;
-        const uScore = state.votes[q.id];
-        const w = getWeight(q.id);
-        if (!catStats[q.category]) catStats[q.category] = { match: 0, max: 0, count: 0 };
-        catStats[q.category].match += (4 - Math.abs(uScore - cScore)) * w;
-        catStats[q.category].max += 4 * w;
-        catStats[q.category].count++;
-      });
+      const bestCats = catStats.slice(0, 2);
+      const worstCats = catStats.length > 2 ? [...catStats].sort((a, b) => a.score - b.score).slice(0, 2) : [];
 
-      const catList = Object.entries(catStats).map(([cat, st]) => ({
-        cat,
-        pct: Math.round((st.match / st.max) * 100),
-        count: st.count
-      })).sort((a, b) => b.pct - a.pct);
-
-      const bestCats = catList.filter(x => x.pct >= 65).slice(0, 3);
-      const worstCats = [...catList].reverse().filter(x => x.pct < 50).slice(0, 3);
-
-      const filteredQs = QUESTIONS.filter(q => {
-        const uScore = state.votes[q.id];
-        if (!isNumericVote(uScore)) return false;
-        const cScore = q.positions ? q.positions[c.id] : null;
-        if (cScore === null || cScore === undefined) return state.detailFilter === 'all';
-        const diff = Math.abs(uScore - cScore);
-        if (state.detailFilter === 'agree') return diff <= 1;
-        if (state.detailFilter === 'disagree') return diff >= 2;
+      const qRows = QUESTIONS.map(q => {
+        const uv = state.votes[q.id];
+        const cv = q.positions ? q.positions[c.id] : null;
+        let status = 'uncompared';
+        if (isNumericVote(uv) && cv !== null && cv !== undefined) {
+          const diff = Math.abs(uv - cv);
+          status = diff <= 1 ? 'agree' : diff >= 3 ? 'disagree' : 'mid';
+        }
+        return { q, uv, cv, status };
+      }).filter(r => {
+        if (state.detailFilter === 'agree') return r.status === 'agree';
+        if (state.detailFilter === 'disagree') return r.status === 'disagree';
         return true;
       });
 
-      const shortLbl = v => v === null || v === undefined ? 'Non précisé' : ({1:'1/5 Pas du tout',2:'2/5 Plutôt pas',3:'3/5 Neutre',4:'4/5 Plutôt oui',5:'5/5 Tout à fait'}[v]);
+      const scoreLabels = {1:'Pas du tout',2:'Plutôt pas',3:'Neutre',4:'Plutôt oui',5:'Tout à fait'};
 
-      const container = document.getElementById('modal-candidate-detail-content');
-      container.innerHTML = `
-        <div class="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3 shrink-0">
+      document.getElementById('modal-candidate-detail-content').innerHTML = `
+        <div class="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3 shrink-0 bg-white dark:bg-slate-900">
           <div class="flex items-center gap-3 min-w-0">
-            <span class="w-10 h-10 rounded-full flex items-center justify-center text-white text-xs font-extrabold shrink-0" style="background:${c.color}">${c.initials}</span>
+            <span class="w-10 h-10 rounded-full text-xs font-extrabold text-white flex items-center justify-center shrink-0" style="background:${c.color}">${escapeHtml(c.initials)}</span>
             <div class="min-w-0">
-              <h3 class="text-sm font-bold text-slate-900 dark:text-white truncate">${escapeHtml(c.name)}</h3>
-              <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${escapeHtml(c.party)} — Comparaison détaillée</p>
+              <h3 class="text-sm font-extrabold text-slate-900 dark:text-white truncate">${escapeHtml(c.name)}</h3>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${escapeHtml(c.party)}</p>
             </div>
           </div>
-          <button onclick="closeCandidateDetailModal()" class="text-slate-400 hover:text-slate-700 dark:hover:text-white text-2xl leading-none px-1">×</button>
+          <button onclick="closeCandidateDetailModal()" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center text-lg leading-none">&times;</button>
         </div>
 
-        <div class="overflow-y-auto p-4 space-y-4">
-          <!-- Thématiques fortes / Accords & Désaccords -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <div class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-500/20 space-y-1.5">
-              <div class="text-[10px] font-bold uppercase text-emerald-800 dark:text-emerald-400">Domaines d’accord forts</div>
-              ${bestCats.length ? bestCats.map(x => `<div class="flex justify-between text-xs"><span class="truncate text-slate-800 dark:text-slate-200">${escapeHtml(x.cat)}</span><span class="font-bold text-emerald-700 dark:text-emerald-400 ml-2">${x.pct}%</span></div>`).join('') : '<p class="text-[11px] text-slate-500">Aucun thème ≥ 65 % pour le moment.</p>'}
+        <div class="flex-1 overflow-y-auto p-4 space-y-4">
+          ${catStats.length ? `
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-500/30 space-y-1.5">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-400">Meilleurs accords</span>
+                ${bestCats.map(b => `<div class="flex justify-between text-xs font-semibold text-emerald-950 dark:text-emerald-100"><span class="truncate pr-2">${escapeHtml(b.cat.split('&')[0].trim())}</span><span>${b.score}%</span></div>`).join('')}
+              </div>
+              <div class="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-500/30 space-y-1.5">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-rose-800 dark:text-rose-400">Principaux désaccords</span>
+                ${worstCats.length ? worstCats.map(w => `<div class="flex justify-between text-xs font-semibold text-rose-950 dark:text-rose-100"><span class="truncate pr-2">${escapeHtml(w.cat.split('&')[0].trim())}</span><span>${w.score}%</span></div>`).join('') : `<div class="text-xs text-slate-500">Pas assez de données comparées.</div>`}
+              </div>
             </div>
-            <div class="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-500/20 space-y-1.5">
-              <div class="text-[10px] font-bold uppercase text-rose-800 dark:text-rose-400">Principaux désaccords</div>
-              ${worstCats.length ? worstCats.map(x => `<div class="flex justify-between text-xs"><span class="truncate text-slate-800 dark:text-slate-200">${escapeHtml(x.cat)}</span><span class="font-bold text-rose-700 dark:text-rose-400 ml-2">${x.pct}%</span></div>`).join('') : '<p class="text-[11px] text-slate-500">Aucun désaccord marqué (< 50 %).</p>'}
+          ` : `
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400">
+              Aucune position documentée pour ce candidat sur les questions auxquelles tu as répondu.
             </div>
-          </div>
+          `}
 
-          <!-- Scores par catégorie -->
-          <div class="space-y-2">
-            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Affinité par thématique</div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              ${catList.map(x => `
-                <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-1">
-                  <div class="flex justify-between text-[11px] font-bold">
-                    <span class="truncate text-slate-800 dark:text-slate-200">${escapeHtml(x.cat)}</span>
-                    <span class="text-blue-700 dark:text-amber-400 ml-2">${x.pct}%</span>
-                  </div>
-                  <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
-                    <div class="h-full rounded-full" style="width:${x.pct}%; background:${x.pct >= 65 ? '#059669' : x.pct < 45 ? '#e11d48' : '#d97706'}"></div>
-                  </div>
-                </div>
-              `).join('')}
-            </div>
-          </div>
-
-          <!-- Filtres question par question -->
-          <div class="space-y-2.5 pt-2 border-t border-slate-200 dark:border-slate-800">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Question par question (${filteredQs.length})</div>
-              <div class="flex gap-1.5">
-                <button onclick="setDetailFilter('all')" class="px-2.5 py-1 rounded-lg text-[10px] font-bold ${state.detailFilter==='all' ? 'bg-blue-700 text-white dark:bg-amber-500 dark:text-slate-950' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}">Toutes</button>
-                <button onclick="setDetailFilter('agree')" class="px-2.5 py-1 rounded-lg text-[10px] font-bold ${state.detailFilter==='agree' ? 'bg-emerald-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}">Accords</button>
-                <button onclick="setDetailFilter('disagree')" class="px-2.5 py-1 rounded-lg text-[10px] font-bold ${state.detailFilter==='disagree' ? 'bg-rose-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}">Désaccords</button>
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Détail question par question</h4>
+              <div class="flex gap-1">
+                ${[
+                  {k:'all', l:'Toutes'},
+                  {k:'agree', l:'Accords'},
+                  {k:'disagree', l:'Désaccords'}
+                ].map(f => `<button onclick="setCandidateDetailFilter('${f.k}')" class="px-2.5 py-1 rounded-lg text-[10px] font-bold transition ${state.detailFilter===f.k ? 'bg-blue-700 text-white dark:bg-amber-500 dark:text-slate-950' : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'}">${f.l}</button>`).join('')}
               </div>
             </div>
 
             <div class="space-y-2">
-              ${filteredQs.length ? filteredQs.map(q => {
-                const uScore = state.votes[q.id];
-                const cScore = q.positions ? q.positions[c.id] : null;
-                const note = q.notes && q.notes[c.id] ? q.notes[c.id] : null;
-                const isAgree = cScore !== null && cScore !== undefined && Math.abs(uScore - cScore) <= 1;
-                const isDisagree = cScore !== null && cScore !== undefined && Math.abs(uScore - cScore) >= 2;
+              ${qRows.map(r => {
+                const uTxt = r.uv === NSP_VALUE ? 'NSP' : (isNumericVote(r.uv) ? `${r.uv}/5 (${scoreLabels[r.uv]})` : 'Non répondu');
+                const cTxt = (r.cv !== null && r.cv !== undefined) ? `${r.cv}/5 (${scoreLabels[r.cv]})` : 'Non précisée';
+                const note = (r.q.notes && r.q.notes[c.id]) ? r.q.notes[c.id] : '';
+                const bCls = r.status === 'agree' ? 'border-emerald-300 dark:border-emerald-500/30' : r.status === 'disagree' ? 'border-rose-300 dark:border-rose-500/30' : 'border-slate-200 dark:border-slate-800';
                 return `
-                  <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border ${isAgree ? 'border-emerald-200 dark:border-emerald-500/30' : isDisagree ? 'border-rose-200 dark:border-rose-500/30' : 'border-slate-200 dark:border-slate-800'} space-y-1.5">
-                    <div class="text-xs font-bold text-slate-900 dark:text-white leading-snug">${escapeHtml(q.text)}</div>
-                    <div class="flex flex-wrap gap-2 text-[10px] font-bold">
-                      <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 dark:bg-amber-500/20 dark:text-amber-300">Moi : ${shortLbl(uScore)}</span>
-                      <span class="px-2 py-0.5 rounded-full bg-blue-100 text-blue-900 dark:bg-slate-800 dark:text-slate-200">${escapeHtml(c.initials)} : ${shortLbl(cScore)}</span>
+                  <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border ${bCls} space-y-1.5">
+                    <div class="text-[11px] font-bold text-slate-900 dark:text-white leading-snug">${escapeHtml(r.q.text)}</div>
+                    <div class="flex flex-wrap gap-x-4 gap-y-1 text-[10px]">
+                      <span class="text-slate-600 dark:text-slate-400">Moi : <strong class="text-slate-900 dark:text-white">${uTxt}</strong></span>
+                      <span class="text-slate-600 dark:text-slate-400">${escapeHtml(c.initials)} : <strong class="text-blue-700 dark:text-amber-400">${cTxt}</strong></span>
                     </div>
-                    ${note ? `<p class="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">${escapeHtml(note)}</p>` : ''}
-                    <a href="${c.url}" target="_blank" rel="noopener" class="inline-block text-[10px] font-bold text-blue-700 dark:text-amber-400 hover:underline">Source : ${escapeHtml(c.sourceLabel || 'Site officiel')} ↗</a>
+                    ${note ? `<p class="text-[11px] text-slate-700 dark:text-slate-300 italic">« ${escapeHtml(note)} »</p>` : ''}
+                    <a href="${escapeHtml(c.url)}" target="_blank" rel="noopener" class="inline-block text-[10px] font-bold text-blue-700 dark:text-amber-400 hover:underline">Source ↗</a>
                   </div>
                 `;
-              }).join('') : `<div class="p-4 text-center text-xs text-slate-500">Aucune question dans ce filtre.</div>`}
+              }).join('') || `<p class="text-xs text-slate-500 text-center py-3">Aucune question dans ce filtre.</p>`}
             </div>
           </div>
         </div>
@@ -1784,85 +1783,27 @@
     // ONGLET 4 : CANDIDATS
     // =========================================================================
     function renderCandidates() {
-      document.getElementById('candidates-list').innerHTML = CANDIDATES.map(c => `
-        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm space-y-2.5">
+      const el = document.getElementById('candidates-list');
+      if (!el) return;
+      el.innerHTML = CANDIDATES.map(c => `
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm space-y-2">
           <div class="flex items-start justify-between gap-3">
-            <div class="flex items-center gap-3 min-w-0">
-              <span class="w-10 h-10 rounded-full flex items-center justify-center text-white text-xs font-extrabold shrink-0" style="background:${c.color}">${c.initials}</span>
-              <div class="min-w-0">
-                <h3 class="text-sm font-bold text-slate-900 dark:text-white truncate">${escapeHtml(c.name)}</h3>
-                <p class="text-xs text-slate-500 dark:text-slate-400 truncate">${escapeHtml(c.party)}</p>
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full text-xs font-extrabold text-white flex items-center justify-center shrink-0" style="background:${c.color}">${escapeHtml(c.initials)}</div>
+              <div>
+                <h3 class="text-sm font-bold text-slate-900 dark:text-white">${escapeHtml(c.name)}</h3>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400">${escapeHtml(c.party)}</p>
               </div>
             </div>
             <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 shrink-0">${escapeHtml(c.bloc)}</span>
           </div>
           <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${escapeHtml(c.bio)}</p>
-          <div class="flex items-center justify-between pt-2 border-t border-slate-200 dark:border-slate-800">
-            <span class="text-[10px] font-semibold text-slate-500">Éco ${c.x > 0 ? '+' : ''}${c.x} • Soc ${c.y > 0 ? '+' : ''}${c.y}</span>
-            <a href="${c.url}" target="_blank" rel="noopener" class="text-xs font-bold text-blue-700 dark:text-amber-400 hover:underline">Source officielle ↗</a>
+          <div class="pt-1 flex items-center justify-between text-[11px]">
+            <span class="text-slate-500">Éco: <strong class="text-slate-900 dark:text-white">${c.x > 0 ? '+' : ''}${c.x}</strong> • Soc: <strong class="text-slate-900 dark:text-white">${c.y > 0 ? '+' : ''}${c.y}</strong></span>
+            <a href="${escapeHtml(c.url)}" target="_blank" rel="noopener" class="font-bold text-blue-700 dark:text-amber-400 hover:underline">${escapeHtml(c.sourceLabel)} ↗</a>
           </div>
         </div>
       `).join('');
-    }
-
-    function downloadJson(filename, obj) {
-      const blob = new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = filename;
-      a.click();
-      URL.revokeObjectURL(url);
-    }
-
-    function handleImportJson(file) {
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const parsed = JSON.parse(reader.result);
-          if (parsed.votes) {
-            state.votes = parsed.votes;
-            state.weights = parsed.weights || state.weights;
-            saveLocalState();
-            showToast('Votes importés !');
-          } else if (parsed.candidates && parsed.questions) {
-            CANDIDATES = parsed.candidates;
-            QUESTIONS = parsed.questions;
-            if (Array.isArray(parsed.agenda)) AGENDA = parsed.agenda;
-            populateAgendaFilter();
-            renderCandidates();
-            updateProgressUI();
-            showToast('data.json importé !');
-          } else {
-            throw new Error('Format non reconnu');
-          }
-        } catch (err) {
-          showToast('Fichier JSON invalide.');
-        }
-      };
-      reader.readAsText(file);
-    }
-
-    async function syncRemoteData() {
-      const urlInput = document.getElementById('remote-data-url').value.trim();
-      if (!urlInput) { showToast('Saisis une URL vers un fichier data.json.'); return; }
-      try {
-        showToast('Synchronisation...');
-        const res = await fetch(urlInput, { cache: 'no-store' });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const parsed = await res.json();
-        if (!parsed.candidates || !parsed.questions) throw new Error('Structure incomplète');
-        CANDIDATES = parsed.candidates;
-        QUESTIONS = parsed.questions;
-        if (Array.isArray(parsed.agenda)) AGENDA = parsed.agenda;
-        localStorage.setItem(STORAGE_DATA_URL_KEY, urlInput);
-        populateAgendaFilter();
-        renderCandidates();
-        updateProgressUI();
-        showToast('Données synchronisées !');
-      } catch (e) {
-        showToast('Échec de la synchronisation (vérifie l’URL / CORS).');
-      }
     }
 
     // =========================================================================
@@ -1873,19 +1814,79 @@
       const filtered = LEXICON.filter(item =>
         !q || item.term.toLowerCase().includes(q) || item.cat.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q)
       );
-      document.getElementById('glossary-list').innerHTML = filtered.map(item => `
-        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm space-y-1.5">
-          <div class="flex items-center justify-between gap-2">
-            <h3 class="text-sm font-bold text-slate-900 dark:text-white">${escapeHtml(item.term)}</h3>
-            <span class="shrink-0 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-blue-700 dark:text-amber-300">${escapeHtml(item.cat)}</span>
+      document.getElementById('glossary-list').innerHTML = filtered.map(item => {
+        const termId = slugifyTerm(item.term);
+        const isHighlighted = state.highlightedTermId === termId;
+        return `
+          <div id="${termId}" class="bg-white dark:bg-slate-900 rounded-2xl p-4 border transition-all duration-500 shadow-sm space-y-1.5 ${isHighlighted ? 'border-blue-600 dark:border-amber-400 ring-2 ring-blue-500/30 dark:ring-amber-400/30' : 'border-slate-200 dark:border-slate-800'}">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-sm font-bold text-slate-900 dark:text-white">${escapeHtml(item.term)}</h3>
+              <span class="shrink-0 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-blue-700 dark:text-amber-300">${escapeHtml(item.cat)}</span>
+            </div>
+            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${escapeHtml(item.desc)}</p>
           </div>
-          <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${escapeHtml(item.desc)}</p>
-        </div>
-      `).join('') || `<div class="bg-white dark:bg-slate-900 rounded-2xl p-6 text-center text-xs text-slate-500 border border-slate-200 dark:border-slate-800">Aucun terme trouvé.</div>`;
+        `;
+      }).join('') || `<div class="bg-white dark:bg-slate-900 rounded-2xl p-6 text-center text-xs text-slate-500 border border-slate-200 dark:border-slate-800">Aucun terme trouvé.</div>`;
     }
 
     // =========================================================================
-    // INITIALISATION & ÉCOUTE DU THÈME SYSTÈME
+    // IMPORT / EXPORT / SYNCHRO DATA.JSON
+    // =========================================================================
+    function downloadJson(filename, obj) {
+      const blob = new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function applyImportedData(data) {
+      if (Array.isArray(data.candidates) && data.candidates.length) CANDIDATES = data.candidates;
+      if (Array.isArray(data.questions) && data.questions.length) QUESTIONS = data.questions;
+      if (Array.isArray(data.agenda)) AGENDA = data.agenda;
+      populateAgendaFilter();
+      updateProgressUI();
+      renderCandidates();
+      renderPoliticalChart();
+      renderAgenda();
+      showToast('Données mises à jour avec succès !');
+    }
+
+    function handleImportJson(file) {
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          applyImportedData(JSON.parse(reader.result));
+        } catch (e) {
+          showToast('Fichier JSON invalide.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    async function syncRemoteData() {
+      const url = document.getElementById('remote-data-url').value.trim();
+      if (!url) {
+        showToast('Saisis une URL data.json valide.');
+        return;
+      }
+      try {
+        localStorage.setItem(STORAGE_DATA_URL_KEY, url);
+        const res = await fetch(url, { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        applyImportedData(data);
+      } catch (e) {
+        showToast('Impossible de synchroniser cette URL.');
+      }
+    }
+
+    // =========================================================================
+    // INITIALISATION
     // =========================================================================
     window.onload = function() {
       loadLocalState();
@@ -1920,7 +1921,7 @@
       });
 
       document.getElementById('input-import-json').addEventListener('change', e => {
-        if (e.target.files?.[0]) handleImportJson(e.target.files[0]);
+        if (e.target.files && e.target.files[0]) handleImportJson(e.target.files[0]);
         e.target.value = '';
       });
 
