@@ -83,8 +83,6 @@
           <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span>Centre</span>
           <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-blue-700"></span>Droite</span>
           <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-indigo-700"></span>Extrême droite</span>
-          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-teal-600"></span>Souverainiste</span>
-          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-violet-600"></span>Indép.</span>
           <span class="flex items-center gap-1"><span class="text-amber-500 text-xs leading-none">★</span>Moi</span>
         </div>
       </div>
@@ -147,7 +145,7 @@
     <!-- ONGLET 4 : CANDIDATS & DONNÉES -->
     <section id="tab-candidates" class="tab-panel hidden fade-in space-y-4">
       <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm space-y-1.5">
-        <h2 class="text-base font-bold text-slate-900 dark:text-white">Les 12 candidats suivis</h2>
+        <h2 class="text-base font-bold text-slate-900 dark:text-white">Les 10 candidats suivis</h2>
         <p class="text-xs text-slate-500 dark:text-slate-400">Fiches sourcées sur les programmes et bases publiques (<a href="https://www.data.gouv.fr" target="_blank" rel="noopener" class="text-blue-700 dark:text-amber-400 hover:underline">data.gouv.fr</a>, <a href="https://www.vie-publique.fr" target="_blank" rel="noopener" class="text-blue-700 dark:text-amber-400 hover:underline">vie-publique.fr</a>).</p>
       </div>
 
@@ -262,9 +260,7 @@
       { id: 'BR', name: 'Bruno Retailleau', initials: 'BR', party: 'Les Républicains (LR)', bloc: 'Droite', color: '#1d4ed8', x: 6.4, y: -6.4, bio: 'Figure de la droite républicaine et conservatrice, axée sur la fermeté pénale, l’ordre et la baisse des prélèvements obligatoires.', url: 'https://republicains.fr', sourceLabel: 'republicains.fr' },
       { id: 'DL', name: 'David Lisnard', initials: 'DL', party: 'Nouvelle Énergie', bloc: 'Droite', color: '#1e40af', x: 8.6, y: -4.4, bio: 'Maire de Cannes et président de Nouvelle Énergie, défenseur du libéralisme économique et d’un État régalien recentré.', url: 'https://www.nouvelleenergie.org', sourceLabel: 'nouvelleenergie.org' },
       { id: 'ML', name: 'Marine Le Pen', initials: 'ML', party: 'Rassemblement national (RN)', bloc: 'Extrême droite', color: '#4f46e5', x: -1.4, y: -7.4, bio: 'Cheffe de file du RN, portant une ligne souverainiste nationale mêlant protection sociale ciblée et contrôle strict des frontières.', url: 'https://rassemblementnational.fr', sourceLabel: 'rassemblementnational.fr' },
-      { id: 'EZ', name: 'Éric Zemmour', initials: 'EZ', party: 'Reconquête !', bloc: 'Extrême droite', color: '#3730a3', x: 7.0, y: -9.2, bio: 'Fondateur de Reconquête !, incarnant une droite identitaire et libéral-conservatrice axée sur l’assimilation culturelle.', url: 'https://www.parti-reconquete.fr', sourceLabel: 'parti-reconquete.fr' },
-      { id: 'NP', name: 'Natacha Polony', initials: 'NP', party: 'Nous sommes la France', bloc: 'Souverainiste', color: '#0f766e', x: -3.5, y: 1.5, bio: 'Journaliste et essayiste, fondatrice du mouvement Nous sommes la France. Ligne souverainiste de gauche et républicaine : État stratège, pacte productif, reprise des autoroutes, RIC et universalisme républicain.', url: 'https://monvote2027.fr/candidat/polony', sourceLabel: 'monvote2027.fr' },
-      { id: 'SD', name: 'Sylvain Durif', initials: 'SD', party: 'Sans étiquette / ELVITA', bloc: 'Indépendant', color: '#7c3aed', x: 0.0, y: 0.0, bio: 'Vidéaste et fondateur d’ELVITA, profil atypique sans programme chiffré exhaustif ; évoque notamment la suppression de la TVA et de la CSG.', url: 'https://votons-2027.fr/candidats/durif', sourceLabel: 'votons-2027.fr' }
+      { id: 'EZ', name: 'Éric Zemmour', initials: 'EZ', party: 'Reconquête !', bloc: 'Extrême droite', color: '#3730a3', x: 7.0, y: -9.2, bio: 'Fondateur de Reconquête !, incarnant une droite identitaire et libéral-conservatrice axée sur l’assimilation culturelle.', url: 'https://www.parti-reconquete.fr', sourceLabel: 'parti-reconquete.fr' }
     ];
 
     let AGENDA = [
@@ -1468,7 +1464,7 @@
 
             <div class="pt-2 border-t border-slate-200 dark:border-slate-800">
               <button onclick="toggleCandidatesPanel('${q.id}')" class="w-full flex items-center justify-between text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-blue-700 dark:hover:text-amber-400">
-                <span>Placement des 12 candidats (cliquer sur les initiales pour la source)</span>
+                <span>Placement des 10 candidats (cliquer sur les initiales pour la source)</span>
                 <span class="text-[10px]">${isOpen ? '▲' : '▼'}</span>
               </button>
 
@@ -1633,7 +1629,7 @@
 
         <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
           <div>
-            <h3 class="text-sm font-bold text-slate-900 dark:text-white">Affinité pondérée avec les 12 candidats</h3>
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white">Affinité pondérée avec les 10 candidats</h3>
             <p class="text-[11px] text-slate-500 dark:text-slate-400">Clique sur un candidat pour détailler vos accords, désaccords et ses propositions question par question.</p>
           </div>
           <div class="space-y-2.5">
