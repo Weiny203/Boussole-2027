@@ -52,11 +52,11 @@
           <p class="text-[11px] font-medium text-slate-500 dark:text-slate-400 truncate">Présidentielle 2027 • 100 % local & privé</p>
         </div>
       </div>
-      <span id="header-progress" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-300 dark:bg-amber-500/15 dark:text-amber-400 dark:border-amber-500/30 shrink-0">0/50</span>
+      <span id="header-progress" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-300 dark:bg-amber-500/15 dark:text-amber-400 dark:border-amber-500/30 shrink-0">0/60</span>
     </div>
   </header>
 
-  <!-- Toast -->
+  <!-- Toast de notification -->
   <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 text-white dark:bg-amber-500 dark:text-slate-950 text-xs font-bold shadow-xl max-w-[90vw] text-center"></div>
 
   <!-- Contenu principal -->
@@ -114,16 +114,16 @@
     </section>
 
     <!-- ========================================================= -->
-    <!-- ONGLET 2 : AVIS (50 QUESTIONS EN 10 CATÉGORIES)           -->
+    <!-- ONGLET 2 : AVIS (60 QUESTIONS EN 10 CATÉGORIES)           -->
     <!-- ========================================================= -->
     <section id="tab-vote" class="tab-panel hidden fade-in space-y-4">
       <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
         <div class="flex items-center justify-between gap-2">
           <div>
             <h2 class="text-base font-bold text-slate-900 dark:text-white">Avis & Pondération</h2>
-            <p class="text-xs text-slate-500 dark:text-slate-400">50 questions • 10 catégories • Sources cliquables.</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400">60 questions • 10 catégories • Sources cliquables.</p>
           </div>
-          <span id="vote-progress-text" class="text-xs font-extrabold text-blue-700 dark:text-amber-400 bg-blue-50 dark:bg-amber-500/15 px-2.5 py-1 rounded-full border border-blue-200 dark:border-amber-500/30">0 / 50</span>
+          <span id="vote-progress-text" class="text-xs font-extrabold text-blue-700 dark:text-amber-400 bg-blue-50 dark:bg-amber-500/15 px-2.5 py-1 rounded-full border border-blue-200 dark:border-amber-500/30">0 / 60</span>
         </div>
 
         <div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
@@ -165,7 +165,7 @@
           <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Synchronise un flux <code class="bg-slate-100 dark:bg-slate-950 px-1 py-0.5 rounded text-blue-700 dark:text-amber-300">data.json</code> distant ou gère tes sauvegardes locales.</p>
         </div>
         <div class="flex flex-col sm:flex-row gap-2">
-          <input id="remote-data-url" type="url" placeholder="https://ton-pseudo.github.io/boussole-2027/data.json" class="flex-1 px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-600" />
+          <input id="remote-data-url" type="url" placeholder="https://weiny203.github.io/Boussole-2027/data.json" class="flex-1 px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-600" />
           <button id="btn-sync-remote" class="px-4 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 dark:bg-amber-500 dark:hover:bg-amber-400 text-white dark:text-slate-950 text-xs font-bold shadow-sm shrink-0">Synchroniser</button>
         </div>
         <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-200 dark:border-slate-800">
@@ -180,13 +180,13 @@
     </section>
 
     <!-- ========================================================= -->
-    <!-- ONGLET 5 : LEXIQUE                                        -->
+    <!-- ONGLET 5 : LEXIQUE (18 FICHES)                            -->
     <!-- ========================================================= -->
     <section id="tab-glossary" class="tab-panel hidden fade-in space-y-4">
       <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
         <div>
           <h2 class="text-base font-bold text-slate-900 dark:text-white">Lexique politique</h2>
-          <p class="text-xs text-slate-500 dark:text-slate-400">16 fiches pédagogiques neutres sur les courants et notions clés.</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400">18 fiches pédagogiques neutres sur les courants et notions clés.</p>
         </div>
         <div class="relative">
           <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -226,9 +226,14 @@
     </div>
   </nav>
 
-  <!-- Modale popover : Détail & source d'un candidat -->
+  <!-- Modale popover : Détail & source d'un candidat sur une question -->
   <div id="modal-candidate-source" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeCandidateSourceModal()">
     <div id="modal-candidate-source-content" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl max-w-sm w-full p-5 shadow-2xl space-y-3 fade-in"></div>
+  </div>
+
+  <!-- Modale détaillée : Comparaison complète avec un candidat dans Analyse -->
+  <div id="modal-candidate-detail" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4" onclick="if(event.target===this) closeCandidateDetailModal()">
+    <div id="modal-candidate-detail-content" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-t-3xl sm:rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden fade-in"></div>
   </div>
 
   <!-- Modale confirmation réinitialisation -->
@@ -245,11 +250,12 @@
 
   <script>
     // =========================================================================
-    // CONFIGURATION & DONNÉES
+    // CONFIGURATION & STOCKAGE LOCAL (CONSERVE LES CLÉS q1..q50)
     // =========================================================================
     const STORAGE_VOTES_KEY = 'boussole_2027_votes_v6';
     const STORAGE_WEIGHTS_KEY = 'boussole_2027_weights_v6';
     const STORAGE_DATA_URL_KEY = 'boussole_2027_remote_url_v6';
+    const NSP_VALUE = 'nsp'; // Ne se prononce pas
 
     let CANDIDATES = [
       { id: 'JM', name: 'Jean-Luc Mélenchon', initials: 'JM', party: 'La France insoumise (LFI)', bloc: 'Gauche', color: '#e11d48', x: -8.6, y: 7.2, bio: 'Figure de la gauche radicale et écosocialiste, défenseur d’une rupture institutionnelle (VIe République) et d’une planification écologique.', url: 'https://lafranceinsoumise.fr', sourceLabel: 'lafranceinsoumise.fr' },
@@ -290,9 +296,9 @@
       'Société & Services publics'
     ];
 
-    // 50 questions enrichies avec contexte, situationActuelle (fin 2026), pour & contre développés.
+    // 60 questions (6 par catégorie). IDs q1 à q50 conservés ; q17 séparée en q17 + q54.
     let QUESTIONS = [
-      // 1. Économie & Fiscalité
+      // 1. Économie & Fiscalité (6)
       { id: 'q1', category: 'Économie & Fiscalité', text: 'Il faut rétablir un impôt sur la fortune (ISF) renforcé incluant le patrimoine financier.',
         contexte: 'La fiscalité du patrimoine est l’un des principaux marqueurs entre gauche et droite en France. Elle pose la question de l’équilibre entre justice fiscale et attractivité économique.',
         situationActuelle: 'L’ISF a été supprimé en 2018 et remplacé par l’IFI (Impôt sur la Fortune Immobilière), qui ne taxe que les biens immobiliers nets supérieurs à 1,3 M€ en excluant les actions et placements financiers.',
@@ -337,8 +343,16 @@
         ecoW: -0.8, socW: 0.15,
         positions: { JM: 5, FR: 5, RG: 4, DB: 4, GA: 2, EP: 1, BR: 1, DL: 1, ML: 3, EZ: 1 }
       },
+      { id: 'q51', category: 'Économie & Fiscalité', text: 'Il faut réduire fortement les niches fiscales accordées aux entreprises (CIR, exonérations) sans contrepartie sociale ou écologique.',
+        contexte: 'Les aides publiques aux entreprises représentent plusieurs dizaines de milliards d’euros chaque année via des exonérations de cotisations et des crédits d’impôt.',
+        situationActuelle: 'Le Crédit d’impôt recherche (CIR) et les allègements généraux de cotisations sur les bas salaires s’appliquent automatiquement, avec peu de conditions liées à l’emploi local ou au climat.',
+        pour: 'Conditionner ou réduire ces niches permet de dégager d’importantes recettes budgétaires et d’orienter les aides uniquement vers les entreprises qui créent des emplois durables en France.',
+        contre: 'Revenir sur ces dispositifs alourdirait brutalement le coût du travail et fragiliserait l’attractivité industrielle et la recherche privée.',
+        ecoW: -0.85, socW: 0.2,
+        positions: { JM: 5, FR: 5, RG: 4, DB: 5, GA: 1, EP: 1, BR: 2, DL: 2, ML: 3, EZ: 2 }
+      },
 
-      // 2. Travail & Retraites
+      // 2. Travail & Retraites (6)
       { id: 'q6', category: 'Travail & Retraites', text: 'Il faut abaisser l’âge légal de départ à la retraite à 60 ans.',
         contexte: 'Le financement des retraites par répartition est soumis au vieillissement démographique et à la diminution du nombre d’actifs par retraité.',
         situationActuelle: 'Suite à la réforme de 2023, l’âge légal de départ augmente progressivement pour atteindre 64 ans pour les générations nées à partir de 1968, avec 43 annuités requises.',
@@ -381,8 +395,16 @@
         ecoW: 0.9, socW: -0.2,
         positions: { JM: 1, FR: 1, RG: 1, DB: 1, GA: 3, EP: 4, BR: 4, DL: 5, ML: null, EZ: 4 }
       },
+      { id: 'q52', category: 'Travail & Retraites', text: 'Il faut instaurer un véritable droit à la déconnexion sanctionné financièrement pour les entreprises qui le violent.',
+        contexte: 'Avec le télétravail et la généralisation des smartphones professionnels, la frontière entre vie privée et vie professionnelle s’est fortement brouillée.',
+        situationActuelle: 'Le droit à la déconnexion figure dans le Code du travail depuis 2017 pour les entreprises de plus de 50 salariés, mais sans sanction financière directe en cas de non-respect.',
+        pour: 'Des sanctions dissuasives protégeraient efficacement la santé mentale des salariés et préviendraient l’épuisement professionnel (burn-out).',
+        contre: 'Imposer des règles rigides pourrait nuire à la flexibilité appréciée par certains cadres et compliquer les échanges dans les équipes internationales.',
+        ecoW: -0.5, socW: 0.45,
+        positions: { JM: 5, FR: 5, RG: 4, DB: 5, GA: 2, EP: 2, BR: 1, DL: 1, ML: 3, EZ: 1 }
+      },
 
-      // 3. Santé & Protection sociale
+      // 3. Santé & Protection sociale (6)
       { id: 'q11', category: 'Santé & Protection sociale', text: 'Il faut réguler strictement l’installation des médecins pour lutter contre les déserts médicaux.',
         contexte: 'Près de 6 millions de Français n’ont pas de médecin traitant, opposant le principe de liberté d’installation à l’égalité territoriale d’accès aux soins.',
         situationActuelle: 'Les médecins libéraux choisissent encore librement leur lieu d’installation en France, malgré des aides financières incitatives et des créations de maisons de santé en zone rurale.',
@@ -424,8 +446,16 @@
         positions: { JM: 1, FR: 1, RG: 1, DB: 1, GA: 1, EP: 1, BR: 3, DL: 2, ML: 5, EZ: 5 },
         notes: { ML: 'Défend la priorité nationale sur les prestations familiales et le logement social.', EZ: 'Souhaite réserver strictement les aides non contributives aux citoyens français.' }
       },
+      { id: 'q53', category: 'Santé & Protection sociale', text: 'Il faut créer une cinquième branche de la Sécurité sociale entièrement dédiée et largement financée pour la dépendance et le grand âge.',
+        contexte: 'Avec le vieillissement démographique, le coût des EHPAD et du maintien à domicile pèse lourdement sur les familles et les départements.',
+        situationActuelle: 'Une branche autonomie existe depuis 2020 mais reste sous-financée face à la hausse rapide du nombre de personnes âgées dépendantes.',
+        pour: 'Un financement public massif garantirait des soins dignes en EHPAD, revaloriserait les aides à domicile et soulagerait financièrement les familles.',
+        contre: 'Cette mesure nécessiterait de trouver plusieurs milliards d’euros de recettes nouvelles via une hausse des cotisations ou une contribution sociale.',
+        ecoW: -0.7, socW: 0.3,
+        positions: { JM: 5, FR: 5, RG: 4, DB: 4, GA: 3, EP: 2, BR: 2, DL: 1, ML: 4, EZ: 2 }
+      },
 
-      // 4. Éducation & Jeunesse
+      // 4. Éducation & Jeunesse (6) — Q17 séparée en q17 + q54
       { id: 'q16', category: 'Éducation & Jeunesse', text: 'Il faut généraliser le port de l’uniforme dans les écoles et collèges publics.',
         contexte: 'La tenue unique est évoquée comme moyen de renforcer l’égalité visible entre élèves et d’apaiser le climat scolaire.',
         situationActuelle: 'Environ une centaine de collectivités volontaires expérimentent la « tenue unique » depuis 2024, sans obligation nationale décidée pour la rentrée.',
@@ -434,11 +464,19 @@
         ecoW: 0.2, socW: -0.75,
         positions: { JM: 1, FR: 2, RG: 1, DB: 1, GA: 4, EP: 4, BR: 5, DL: 4, ML: 5, EZ: 5 }
       },
-      { id: 'q17', category: 'Éducation & Jeunesse', text: 'Il faut supprimer Parcoursup et rétablir un accès libre et non sélectif à l’université.',
-        contexte: 'L’orientation post-bac cristallise l’angoisse des lycéens face aux capacités d’accueil limitées dans certaines filières universitaires.',
-        situationActuelle: 'Parcoursup demeure la plateforme nationale unique d’admission dans l’enseignement supérieur et applique une sélection de fait dans les filières en tension.',
-        pour: 'Un accès libre garantit à chaque bachelier le droit d’étudier la discipline de son choix sans tri social caché. Il met fin au stress de l’algorithme national.',
-        contre: 'L’absence totale de régulation provoque un engorgement des amphithéâtres et un fort taux d’échec en première année. Sans prérequis, les universités manquent de moyens pour accompagner tous les inscrits.',
+      { id: 'q17', category: 'Éducation & Jeunesse', text: 'Il faut supprimer la plateforme nationale Parcoursup.',
+        contexte: 'L’algorithme national d’affectation post-bac cristallise l’angoisse des lycéens et des familles face à l’opacité de certains classements locaux.',
+        situationActuelle: 'Parcoursup demeure depuis 2018 la plateforme unique d’inscription dans l’enseignement supérieur en France.',
+        pour: 'Supprimer Parcoursup mettrait fin au stress généré par la plateforme et à l’opacité perçue des critères de classement appliqués par chaque établissement.',
+        contre: 'Sans plateforme nationale unifiée, les étudiants devraient multiplier les dossiers papier ou locaux sans visibilité globale sur les places restantes.',
+        ecoW: -0.5, socW: 0.4,
+        positions: { JM: 5, FR: 5, RG: 3, DB: 4, GA: 1, EP: 1, BR: 1, DL: 1, ML: 3, EZ: 1 }
+      },
+      { id: 'q54', category: 'Éducation & Jeunesse', text: 'Il faut rétablir un accès libre et non sélectif à l’université pour tous les bacheliers.',
+        contexte: 'Indépendamment de l’outil Parcoursup, la question de fond est celle de la sélection (ou non) à l’entrée des licences universitaires.',
+        situationActuelle: 'Si les filières générales restent en principe ouvertes, les filières dites « en tension » (STAPS, psychologie, droit) pratiquent une sélection de fait via les capacités d’accueil.',
+        pour: 'Un accès libre garantit à chaque bachelier le droit d’étudier la discipline de son choix sans tri social caché dès 18 ans.',
+        contre: 'L’absence totale de prérequis provoque un fort taux d’échec en première année et sature les amphithéâtres déjà sous-dotés.',
         ecoW: -0.65, socW: 0.5,
         positions: { JM: 5, FR: 5, RG: 3, DB: 4, GA: 1, EP: 1, BR: 1, DL: 1, ML: 2, EZ: 1 }
       },
@@ -467,7 +505,7 @@
         positions: { JM: 1, FR: 1, RG: 1, DB: 1, GA: 5, EP: 4, BR: 5, DL: 5, ML: 4, EZ: 5 }
       },
 
-      // 5. Écologie & Énergie
+      // 5. Écologie & Énergie (6)
       { id: 'q21', category: 'Écologie & Énergie', text: 'La France doit miser prioritairement sur la construction de nouveaux réacteurs nucléaires.',
         contexte: 'Pour atteindre la neutralité carbone en 2050 tout en électrifiant l’économie, la place du nucléaire divise fortement les partis politiques.',
         situationActuelle: 'La loi d’accélération du nucléaire a validé la relance de 6 nouveaux réacteurs EPR2 (avec 8 autres à l’étude) et la prolongation de la durée de vie des centrales existantes.',
@@ -510,8 +548,16 @@
         ecoW: 0.4, socW: -0.45,
         positions: { JM: 2, FR: 3, RG: 1, DB: 1, GA: 1, EP: 1, BR: 3, DL: 4, ML: 5, EZ: 5 }
       },
+      { id: 'q55', category: 'Écologie & Énergie', text: 'Il faut interdire définitivement l’usage du glyphosate et des pesticides de synthèse les plus controversés.',
+        contexte: 'La préservation de la biodiversité et de la santé publique se heurte aux besoins de rendement et à la concurrence agricole européenne.',
+        situationActuelle: 'L’Union européenne a renouvelé l’autorisation du glyphosate jusqu’en 2033 malgré des restrictions locales et des débats vifs en France.',
+        pour: 'Interdire ces produits protège les nappes phréatiques, les insectes pollinisateurs et la santé des agriculteurs et riverains.',
+        contre: 'Sans solution alternative économiquement viable, une interdiction unilatérale en France risquerait d’accélérer les importations de produits traités à l’étranger.',
+        ecoW: -0.55, socW: 0.65,
+        positions: { JM: 5, FR: 4, RG: 5, DB: 5, GA: 2, EP: 2, BR: 1, DL: 1, ML: 1, EZ: 1 }
+      },
 
-      // 6. Sécurité & Justice
+      // 6. Sécurité & Justice (6)
       { id: 'q26', category: 'Sécurité & Justice', text: 'Il faut instaurer des peines planchers automatiques pour les multirécidivistes.',
         contexte: 'Ce dispositif vise à limiter les marges d’appréciation des juges pour garantir une sanction minimale automatique en cas de récidive.',
         situationActuelle: 'Les peines planchers ont été supprimées en 2014 au profit du principe d’individualisation de la peine par le tribunal.',
@@ -552,8 +598,16 @@
         ecoW: -0.45, socW: 0.45,
         positions: { JM: 5, FR: 5, RG: 4, DB: 4, GA: 3, EP: 3, BR: 2, DL: 2, ML: 2, EZ: 1 }
       },
+      { id: 'q56', category: 'Sécurité & Justice', text: 'Il faut généraliser la vidéosurveillance algorithmique dans l’espace public pour détecter les comportements suspects.',
+        contexte: 'Après son expérimentation lors des Jeux olympiques de Paris 2024, la question de la pérennisation de ces outils de sécurité divise fortement.',
+        situationActuelle: 'La vidéosurveillance algorithmique reste interdite en temps normal et strictement encadrée à titre expérimental pour les grands événements.',
+        pour: 'Ces outils aident les forces de l’ordre à repérer plus rapidement des bagages abandonnés, des mouvements de foule ou des violences dans les gares et rues.',
+        contre: 'Les défenseurs des libertés craignent une dérive vers une surveillance de masse permanente et un affaiblissement de la vie privée.',
+        ecoW: 0.3, socW: -0.75,
+        positions: { JM: 1, FR: 1, RG: 1, DB: 1, GA: 4, EP: 4, BR: 5, DL: 4, ML: 5, EZ: 5 }
+      },
 
-      // 7. Immigration & Nationalité
+      // 7. Immigration & Nationalité (6)
       { id: 'q31', category: 'Immigration & Nationalité', text: 'Il faut supprimer le droit du sol automatique pour l’acquisition de la nationalité française.',
         contexte: 'Le droit du sol est au cœur du modèle républicain français d’intégration depuis le XIXe siècle mais est contesté pour son caractère automatique.',
         situationActuelle: 'Un enfant né en France de parents étrangers acquiert automatiquement la nationalité à 18 ans s’il réside en France depuis au moins 5 ans (avec un régime restreint spécifique à Mayotte).',
@@ -594,8 +648,16 @@
         ecoW: 0.15, socW: -0.85,
         positions: { JM: 1, FR: 1, RG: 1, DB: 1, GA: 2, EP: 3, BR: 5, DL: 4, ML: 5, EZ: 5 }
       },
+      { id: 'q57', category: 'Immigration & Nationalité', text: 'Il faut conditionner l’aide au développement versée par la France à la coopération des pays tiers sur les expulsions (OQTF).',
+        contexte: 'Moins de 10 % des obligations de quitter le territoire français (OQTF) sont exécutées, souvent faute de laissez-passer consulaires.',
+        situationActuelle: 'L’aide publique au développement est attribuée selon des critères humanitaires et stratégiques, sans automaticité stricte liée aux retours.',
+        pour: 'Conditionner les aides et les visas crée un levier diplomatique concret pour obliger les pays d’origine à reprendre leurs ressortissants.',
+        contre: 'Couper l’aide humanitaire ou éducative pénalise des populations pauvres et peut aggraver les crises économiques qui poussent à l’émigration.',
+        ecoW: 0.25, socW: -0.8,
+        positions: { JM: 1, FR: 1, RG: 1, DB: 1, GA: 4, EP: 4, BR: 5, DL: 5, ML: 5, EZ: 5 }
+      },
 
-      // 8. Europe & International
+      // 8. Europe & International (6)
       { id: 'q36', category: 'Europe & International', text: 'Il faut affirmer la primauté du droit français sur les traités et décisions européens.',
         contexte: 'L’articulation entre lois nationales et droit européen est au cœur du débat entre souverainistes et fédéralistes.',
         situationActuelle: 'Selon l’article 55 de la Constitution, les traités européens régulièrement ratifiés ont une autorité supérieure à celle des lois ordinaires françaises.',
@@ -636,8 +698,16 @@
         ecoW: 0.0, socW: 0.55,
         positions: { JM: 2, FR: 2, RG: 5, DB: 4, GA: 5, EP: 5, BR: 4, DL: 4, ML: 2, EZ: 2 }
       },
+      { id: 'q58', category: 'Europe & International', text: 'Il faut mettre en place des droits de douane européens stricts (taxe carbone aux frontières élargie) contre les produits extra-européens.',
+        contexte: 'La concurrence industrielle de la Chine et des États-Unis fragilise les usines européennes soumises à des normes sociales et climatiques plus strictes.',
+        situationActuelle: 'Un mécanisme d’ajustement carbone aux frontières (MACF) entre progressivement en vigueur pour quelques secteurs (acier, ciment, aluminium).',
+        pour: 'Des droits de douane rééquilibrent la concurrence internationale, protègent l’emploi industriel et incitent à produire plus proprement.',
+        contre: 'Des mesures protectionnistes risquent de déclencher des guerres commerciales et de faire monter le prix des produits importés pour les consommateurs.',
+        ecoW: -0.45, socW: 0.0,
+        positions: { JM: 4, FR: 5, RG: 5, DB: 5, GA: 4, EP: 3, BR: 4, DL: 2, ML: 5, EZ: 4 }
+      },
 
-      // 9. Démocratie & Institutions
+      // 9. Démocratie & Institutions (6)
       { id: 'q41', category: 'Démocratie & Institutions', text: 'Il faut instaurer le Référendum d’Initiative Citoyenne (RIC) permettant d’abroger ou proposer des lois.',
         contexte: 'La défiance envers les représentants élus relance la demande d’outils directs de participation citoyenne entre deux élections.',
         situationActuelle: 'Le RIC n’existe pas en France ; seul le Référendum d’Initiative Partagée (RIP) est prévu, mais avec des seuils si élevés qu’il n’a jamais abouti.',
@@ -678,8 +748,16 @@
         ecoW: 0.55, socW: -0.3,
         positions: { JM: 1, FR: 1, RG: 1, DB: 1, GA: 4, EP: 4, BR: 4, DL: 5, ML: 4, EZ: 5 }
       },
+      { id: 'q59', category: 'Démocratie & Institutions', text: 'Il faut limiter strictement l’usage de l’article 49.3 à un seul texte budgétaire par an.',
+        contexte: 'L’usage répété du 49.3 permet à l’exécutif de faire adopter des lois sans vote lorsqu’il ne dispose pas de majorité absolue à l’Assemblée.',
+        situationActuelle: 'La révision constitutionnelle de 2008 limite déjà le 49.3 à un texte par session ordinaire, mais pas pour les projets de loi de finances et de financement de la Sécurité sociale.',
+        pour: 'Restreindre le 49.3 obligerait le gouvernement à négocier de véritables compromis parlementaires et restaurerait la confiance démocratique.',
+        contre: 'Sans cet outil de rationalisation, le risque de blocage budgétaire prolongé (type « shutdown ») augmenterait fortement en l’absence de majorité absolue.',
+        ecoW: -0.35, socW: 0.35,
+        positions: { JM: 5, FR: 5, RG: 5, DB: 5, GA: 2, EP: 2, BR: 3, DL: 2, ML: 5, EZ: 3 }
+      },
 
-      // 10. Société & Services publics
+      // 10. Société & Services publics (6)
       { id: 'q46', category: 'Société & Services publics', text: 'Il faut légaliser l’euthanasie ou le suicide assisté pour les malades incurables en fin de vie.',
         contexte: 'La question de l’aide active à mourir oppose autonomie individuelle du patient et éthique médicale de protection de la vie.',
         situationActuelle: 'La loi Claeys-Leonetti autorise la sédation profonde et continue jusqu’au décès mais interdit encore l’euthanasie et le suicide assisté.',
@@ -716,9 +794,17 @@
         contexte: 'La conception française de la laïcité oppose neutralité stricte de la sphère publique et liberté d’expression religieuse dans la rue.',
         situationActuelle: 'Les signes religieux ostentatoires sont interdits à l’école publique (loi de 2004) et pour les agents publics ; seul le voile intégral est interdit dans la rue (loi de 2010).',
         pour: 'Une interdiction élargie est défendue par certains comme le moyen d’affirmer l’égalité républicaine et de lutter contre les pressions communautaires.',
-        contre: 'Dans une démocratie libérale, la laïcité garantit la liberté de conscience des citoyens dans la rue ; seule l’État et ses agents doivent être neutres.',
+        contre: 'Dans une démocratie libérale, la laïcité garantit la liberté de conscience des citoyens dans la rue ; seul l’État et ses agents doivent être neutres.',
         ecoW: 0.1, socW: -0.9,
         positions: { JM: 1, FR: 2, RG: 1, DB: 1, GA: 2, EP: 2, BR: 4, DL: 3, ML: 4, EZ: 5 }
+      },
+      { id: 'q60', category: 'Société & Services publics', text: 'Il faut garantir un accès direct à un guichet physique de service public à moins de 20 minutes de chaque commune.',
+        contexte: 'La dématérialisation accélérée des démarches administratives isole de nombreux citoyens éloignés du numérique, notamment en zone rurale.',
+        situationActuelle: 'Plus de 2 700 espaces France Services existent sur le territoire, mais de nombreuses sous-préfectures, trésoreries et bureaux de poste ont fermé.',
+        pour: 'Réimplanter des agents humains maintient la cohésion territoriale, lutte contre la fracture numérique et garantit l’égalité d’accès aux droits.',
+        contre: 'Ouvrir et maintenir des guichets physiques dans toutes les zones peu denses engendre des coûts de fonctionnement très élevés pour les collectivités et l’État.',
+        ecoW: -0.65, socW: 0.15,
+        positions: { JM: 5, FR: 5, RG: 4, DB: 4, GA: 3, EP: 2, BR: 2, DL: 1, ML: 4, EZ: 2 }
       }
     ];
 
@@ -738,7 +824,9 @@
       { term: 'Radicalisme', cat: 'Courant historique', desc: 'Courant défendant des réformes profondes des structures politiques ou sociales, aujourd’hui associé à la gauche ou à la droite de rupture.' },
       { term: 'Populisme', cat: 'Notion clé', desc: 'Style politique opposant « le peuple » à « l’élite » et appelant fréquemment au recours direct au référendum.' },
       { term: 'Fédéralisme européen', cat: 'Courant européen', desc: 'Prône une intégration politique accrue de l’Union européenne avec une défense, un budget et un gouvernement communs plus puissants.' },
-      { term: 'Laïcité', cat: 'Principe républicain', desc: 'Séparation de l’État et des religions garantissant à la fois la neutralité des services publics et la liberté de conscience de chacun.' }
+      { term: 'Laïcité', cat: 'Principe républicain', desc: 'Séparation de l’État et des religions garantissant à la fois la neutralité des services publics et la liberté de conscience de chacun.' },
+      { term: 'Interventionnisme étatique', cat: 'Notion économique', desc: 'Doctrine selon laquelle l’État doit réguler les marchés, planifier les secteurs stratégiques et garantir des services publics forts.' },
+      { term: 'Écosocialisme', cat: 'Sous-catégorie politique', desc: 'Courant associant critique du capitalisme, redistribution sociale forte et planification écologique contraignante.' }
     ];
 
     const WEIGHT_OPTIONS = [
@@ -764,6 +852,8 @@
       statusFilter: 'all',
       agendaCandidateId: 'all',
       selectedMapCandId: null,
+      detailCandId: null,
+      detailFilter: 'all', // all | agree | disagree
       chartInstance: null
     };
 
@@ -816,12 +906,20 @@
       return [0.5, 1, 2, 3].includes(w) ? w : 1;
     }
 
-    function getAnsweredCount() {
-      return QUESTIONS.filter(q => state.votes[q.id] >= 1 && state.votes[q.id] <= 5).length;
+    function isNumericVote(v) {
+      return typeof v === 'number' && v >= 1 && v <= 5;
+    }
+
+    function isHandledVote(v) {
+      return isNumericVote(v) || v === NSP_VALUE;
+    }
+
+    function getHandledCount() {
+      return QUESTIONS.filter(q => isHandledVote(state.votes[q.id])).length;
     }
 
     function updateProgressUI() {
-      const done = getAnsweredCount();
+      const done = getHandledCount();
       const total = QUESTIONS.length;
       document.getElementById('header-progress').textContent = `${done}/${total}`;
       const vt = document.getElementById('vote-progress-text');
@@ -831,17 +929,17 @@
     }
 
     // =========================================================================
-    // CALCULS PONDÉRÉS (CARTE -10/+10 & AFFINITÉS EXCLUANT NULL)
+    // CALCULS PONDÉRÉS (EXCLUANT NSP ET POSITIONS NULL)
     // =========================================================================
     function computeUserPosition() {
       let ecoNum = 0, ecoDen = 0;
       let socNum = 0, socDen = 0;
-      let count = 0;
+      let numericCount = 0;
 
       QUESTIONS.forEach(q => {
         const vote = state.votes[q.id];
-        if (vote >= 1 && vote <= 5) {
-          count++;
+        if (isNumericVote(vote)) {
+          numericCount++;
           const weight = getWeight(q.id);
           const dir = (vote - 3) / 2;
           ecoNum += dir * q.ecoW * weight;
@@ -851,22 +949,22 @@
         }
       });
 
-      if (count === 0) return null;
+      if (numericCount === 0) return null;
       const x = ecoDen > 0 ? Number(((ecoNum / ecoDen) * 10).toFixed(1)) : 0;
       const y = socDen > 0 ? Number(((socNum / socDen) * 10).toFixed(1)) : 0;
-      return { x, y, count };
+      return { x, y, count: numericCount };
     }
 
     function computeWeightedAffinities() {
-      const answered = QUESTIONS.filter(q => state.votes[q.id] >= 1 && state.votes[q.id] <= 5);
-      if (answered.length === 0) return null;
+      const numericAnswered = QUESTIONS.filter(q => isNumericVote(state.votes[q.id]));
+      if (numericAnswered.length === 0) return null;
 
       return CANDIDATES.map(c => {
         let matchScore = 0;
         let maxScore = 0;
         let comparedCount = 0;
 
-        answered.forEach(q => {
+        numericAnswered.forEach(q => {
           const candVal = q.positions ? q.positions[c.id] : null;
           if (candVal === null || candVal === undefined) return;
           comparedCount++;
@@ -938,7 +1036,7 @@
     }
 
     // =========================================================================
-    // ONGLET 1 : CARTE CHART.JS ADAPTATIVE (CLAIR / SOMBRE)
+    // ONGLET 1 : CARTE CHART.JS ADAPTATIVE
     // =========================================================================
     function renderPoliticalChart() {
       const ctx = document.getElementById('politicalMapCanvas').getContext('2d');
@@ -1134,7 +1232,7 @@
     }
 
     // =========================================================================
-    // ONGLET 2 : AVIS (50 QUESTIONS ENRICHIES & BULLES CONCISES)
+    // ONGLET 2 : AVIS (60 QUESTIONS + BOUTON NE SE PRONONCE PAS)
     // =========================================================================
     window.setStatusFilter = function(status) {
       state.statusFilter = status;
@@ -1164,7 +1262,6 @@
       });
     }
 
-    // Popover concis : JAMAIS "synthèse documentaire...", soit une phrase factuelle précise, soit juste le lien.
     window.openCandidateSourceModal = function(qId, candId) {
       const q = QUESTIONS.find(x => x.id === qId);
       const c = CANDIDATES.find(x => x.id === candId);
@@ -1257,7 +1354,7 @@
       const list = document.getElementById('questions-list');
       const filtered = QUESTIONS.filter(q => {
         const matchCat = state.activeCategory === 'Toutes' || q.category === state.activeCategory;
-        const matchStatus = state.statusFilter === 'all' || !(state.votes[q.id] >= 1 && state.votes[q.id] <= 5);
+        const matchStatus = state.statusFilter === 'all' || !isHandledVote(state.votes[q.id]);
         return matchCat && matchStatus;
       });
 
@@ -1269,6 +1366,7 @@
 
       list.innerHTML = filtered.map(q => {
         const userVal = state.votes[q.id];
+        const isNsp = userVal === NSP_VALUE;
         const weight = getWeight(q.id);
         const isExpanded = !!state.expanded[q.id];
 
@@ -1281,7 +1379,7 @@
 
             <h3 class="text-sm font-bold text-slate-900 dark:text-white leading-snug">${escapeHtml(q.text)}</h3>
 
-            <!-- Encadré ambre Situation actuelle (fin 2026) -->
+            <!-- Situation actuelle (fin 2026) -->
             <div class="bg-amber-50 dark:bg-amber-950/40 rounded-xl p-3 border border-amber-200 dark:border-amber-500/30 space-y-1">
               <div class="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-amber-800 dark:text-amber-400">
                 <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
@@ -1296,7 +1394,7 @@
               <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">${escapeHtml(q.contexte)}</p>
             </div>
 
-            <!-- Arguments Pour / Contre développés -->
+            <!-- Arguments Pour / Contre -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <div class="bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-500/20 rounded-xl p-3">
                 <div class="text-[10px] font-bold uppercase text-emerald-800 dark:text-emerald-400 mb-1">Arguments Pour</div>
@@ -1319,11 +1417,11 @@
               </div>
             </div>
 
-            <!-- Échelle de vote -->
-            <div class="space-y-1.5">
-              <div class="flex items-center justify-between">
+            <!-- Échelle de vote + Ne se prononce pas -->
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
                 <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Mon avis (1 → 5)</span>
-                ${userVal ? `<button data-clear-q="${q.id}" class="text-[10px] font-bold text-rose-600 dark:text-rose-400 hover:underline">Effacer</button>` : ''}
+                ${userVal !== undefined ? `<button data-clear-q="${q.id}" class="text-[10px] font-bold text-rose-600 dark:text-rose-400 hover:underline">Effacer</button>` : ''}
               </div>
               <div class="grid grid-cols-5 gap-1.5">
                 ${SCALE_OPTIONS.map(opt => {
@@ -1334,6 +1432,9 @@
                   </button>`;
                 }).join('')}
               </div>
+              <button data-nsp-q="${q.id}" class="w-full py-1.5 rounded-xl border text-[11px] font-bold transition ${isNsp ? 'bg-slate-700 text-white border-slate-700 dark:bg-slate-200 dark:text-slate-950 dark:border-slate-200' : 'bg-slate-50 dark:bg-slate-950 border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'}">
+                ${isNsp ? '✓ Ne se prononce pas (exclue du calcul)' : 'Ne se prononce pas'}
+              </button>
             </div>
 
             <!-- Accordéon placement -->
@@ -1367,6 +1468,16 @@
         });
       });
 
+      list.querySelectorAll('[data-nsp-q]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const qId = btn.dataset.nspQ;
+          if (state.votes[qId] === NSP_VALUE) delete state.votes[qId];
+          else { state.votes[qId] = NSP_VALUE; state.expanded[qId] = true; }
+          saveLocalState();
+          renderQuestions();
+        });
+      });
+
       list.querySelectorAll('[data-clear-q]').forEach(btn => {
         btn.addEventListener('click', () => {
           delete state.votes[btn.dataset.clearQ];
@@ -1387,18 +1498,19 @@
     }
 
     // =========================================================================
-    // ONGLET 3 : ANALYSE PONDÉRÉE
+    // ONGLET 3 : ANALYSE + SUJETS PRIORITAIRES + DÉTAIL CANDIDAT CLIQUABLE
     // =========================================================================
     function renderAnalysis() {
       const container = document.getElementById('analysis-container');
       const userPos = computeUserPosition();
       const ranked = computeWeightedAffinities();
+      const handledCount = getHandledCount();
 
       if (!userPos || !ranked) {
         container.innerHTML = `
           <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 text-center border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
             <h2 class="text-base font-bold text-slate-900 dark:text-white">Aucune analyse disponible</h2>
-            <p class="text-xs text-slate-500 dark:text-slate-400 max-w-sm mx-auto">Réponds à au moins une question dans l'onglet <strong class="text-blue-700 dark:text-amber-400">Avis</strong> pour afficher ton profil expliqué et ton classement pondéré.</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 max-w-sm mx-auto">Réponds à au moins une question (hors « Ne se prononce pas ») dans l'onglet <strong class="text-blue-700 dark:text-amber-400">Avis</strong> pour afficher ton profil expliqué et ton classement pondéré.</p>
             <button onclick="switchTab('vote')" class="px-4 py-2 rounded-xl bg-blue-700 dark:bg-amber-500 text-white dark:text-slate-950 text-xs font-bold">Répondre aux questions</button>
           </div>
         `;
@@ -1409,10 +1521,56 @@
       const ecoPct = Math.round(((userPos.x + 10) / 20) * 100);
       const socPct = Math.round(((userPos.y + 10) / 20) * 100);
 
+      // Calcul du bloc "Mes sujets prioritaires" (pondération ×2 et ×3)
+      const priorityQuestions = QUESTIONS.filter(q => isNumericVote(state.votes[q.id]) && getWeight(q.id) >= 2);
+      const priorityByCat = {};
+      priorityQuestions.forEach(q => {
+        if (!priorityByCat[q.category]) priorityByCat[q.category] = [];
+        priorityByCat[q.category].push({ q, vote: state.votes[q.id], w: getWeight(q.id) });
+      });
+
+      const prioritiesHTML = priorityQuestions.length ? `
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-amber-300 dark:border-amber-500/30 shadow-sm space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">Pondération ×2 et ×3</span>
+              <h3 class="text-sm font-bold text-slate-900 dark:text-white">Mes sujets prioritaires (${priorityQuestions.length})</h3>
+            </div>
+          </div>
+          <div class="space-y-2">
+            ${Object.entries(priorityByCat).map(([cat, items]) => {
+              const avgDir = items.reduce((s, it) => s + ((it.vote - 3) / 2) * it.w, 0) / items.reduce((s, it) => s + it.w, 0);
+              const badge = avgDir > 0.25 ? 'Globalement favorable' : avgDir < -0.25 ? 'Globalement défavorable' : 'Position nuancée';
+              return `
+                <div class="p-3 rounded-xl bg-amber-50/70 dark:bg-amber-950/25 border border-amber-200/80 dark:border-amber-500/20 space-y-1.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-bold text-slate-900 dark:text-white">${escapeHtml(cat)}</span>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-200/80 text-amber-900 dark:bg-amber-500/20 dark:text-amber-300">${badge}</span>
+                  </div>
+                  <ul class="space-y-1">
+                    ${items.map(it => {
+                      const lbl = {1:'Pas du tout',2:'Plutôt pas',3:'Neutre',4:'Plutôt oui',5:'Tout à fait'}[it.vote];
+                      return `<li class="text-[11px] text-slate-700 dark:text-slate-300 flex items-start justify-between gap-2">
+                        <span class="truncate">• ${escapeHtml(it.q.text)}</span>
+                        <span class="shrink-0 font-bold text-amber-800 dark:text-amber-400">${lbl} (×${it.w})</span>
+                      </li>`;
+                    }).join('')}
+                  </ul>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      ` : `
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm text-xs text-slate-500 dark:text-slate-400">
+          Astuce : utilise les boutons <strong class="text-amber-600 dark:text-amber-400">Important (×2)</strong> ou <strong class="text-amber-600 dark:text-amber-400">Prioritaire (×3)</strong> dans l’onglet <strong>Avis</strong> pour voir ici la synthèse de tes sujets clés.
+        </div>
+      `;
+
       container.innerHTML = `
         <div class="bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/30 rounded-2xl p-3 flex items-center gap-2.5 text-xs text-emerald-900 dark:text-emerald-200">
           <svg class="w-4 h-4 shrink-0 text-emerald-600 dark:text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
-          <span><strong>Confidentialité :</strong> tes réponses et scores restent stockés uniquement sur ton appareil (<code class="font-semibold">localStorage</code>) et ne sont jamais partagés si tu envoies le lien.</span>
+          <span><strong>Confidentialité :</strong> tes réponses et scores restent stockés uniquement sur ton appareil (<code class="font-semibold">localStorage</code>).</span>
         </div>
 
         <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
@@ -1421,7 +1579,7 @@
               <span class="text-[10px] font-bold uppercase tracking-wider text-blue-700 dark:text-amber-400">Ton profil politique pondéré</span>
               <h2 class="text-base font-extrabold text-slate-900 dark:text-white mt-0.5">${escapeHtml(exp.label)}</h2>
             </div>
-            <span class="shrink-0 text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">${userPos.count}/50 avis</span>
+            <span class="shrink-0 text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">${handledCount}/${QUESTIONS.length} traitées</span>
           </div>
 
           <div class="space-y-1.5 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
@@ -1455,27 +1613,168 @@
           </div>
         </div>
 
+        ${prioritiesHTML}
+
         <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
           <div>
             <h3 class="text-sm font-bold text-slate-900 dark:text-white">Affinité pondérée avec les 10 candidats</h3>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400">Les positions non précisées sont automatiquement exclues du calcul.</p>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">Clique sur un candidat pour détailler vos accords, désaccords et ses propositions question par question.</p>
           </div>
-          <div class="space-y-3">
+          <div class="space-y-2.5">
             ${ranked.map((c, idx) => `
-              <div class="space-y-1">
-                <div class="flex items-center justify-between text-xs">
+              <button type="button" onclick="openCandidateDetailModal('${c.id}')" class="w-full text-left p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 hover:border-blue-600 dark:hover:border-amber-400 transition space-y-1.5">
+                <div class="flex items-center justify-between text-xs gap-2">
                   <div class="flex items-center gap-2 min-w-0">
-                    <span class="w-5 h-5 rounded-full text-[10px] font-bold text-white flex items-center justify-center shrink-0" style="background:${c.color}">${idx + 1}</span>
+                    <span class="w-6 h-6 rounded-full text-[10px] font-bold text-white flex items-center justify-center shrink-0" style="background:${c.color}">${idx + 1}</span>
                     <span class="font-bold text-slate-900 dark:text-white truncate">${escapeHtml(c.name)}</span>
-                    <span class="text-slate-500 dark:text-slate-400 text-[10px] truncate">(${c.comparedCount} pos.)</span>
+                    <span class="text-slate-500 dark:text-slate-400 text-[10px] shrink-0">(${c.comparedCount} pos.)</span>
                   </div>
-                  <span class="font-extrabold text-blue-700 dark:text-amber-400 shrink-0">${c.affinity}%</span>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <span class="font-extrabold text-blue-700 dark:text-amber-400">${c.affinity}%</span>
+                    <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                  </div>
                 </div>
                 <div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
                   <div class="h-full rounded-full transition-all duration-300" style="width:${c.affinity}%; background:${c.color}"></div>
                 </div>
-              </div>
+              </button>
             `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    window.openCandidateDetailModal = function(candId) {
+      state.detailCandId = candId;
+      state.detailFilter = 'all';
+      renderCandidateDetailModal();
+      document.getElementById('modal-candidate-detail').classList.remove('hidden');
+    };
+
+    window.closeCandidateDetailModal = function() {
+      document.getElementById('modal-candidate-detail').classList.add('hidden');
+    };
+
+    window.setDetailFilter = function(f) {
+      state.detailFilter = f;
+      renderCandidateDetailModal();
+    };
+
+    function renderCandidateDetailModal() {
+      const c = CANDIDATES.find(x => x.id === state.detailCandId);
+      if (!c) return;
+
+      const numericAnswered = QUESTIONS.filter(q => isNumericVote(state.votes[q.id]));
+      const catStats = {};
+
+      numericAnswered.forEach(q => {
+        const cScore = q.positions ? q.positions[c.id] : null;
+        if (cScore === null || cScore === undefined) return;
+        const uScore = state.votes[q.id];
+        const w = getWeight(q.id);
+        if (!catStats[q.category]) catStats[q.category] = { match: 0, max: 0, count: 0 };
+        catStats[q.category].match += (4 - Math.abs(uScore - cScore)) * w;
+        catStats[q.category].max += 4 * w;
+        catStats[q.category].count++;
+      });
+
+      const catList = Object.entries(catStats).map(([cat, st]) => ({
+        cat,
+        pct: Math.round((st.match / st.max) * 100),
+        count: st.count
+      })).sort((a, b) => b.pct - a.pct);
+
+      const bestCats = catList.filter(x => x.pct >= 65).slice(0, 3);
+      const worstCats = [...catList].reverse().filter(x => x.pct < 50).slice(0, 3);
+
+      const filteredQs = QUESTIONS.filter(q => {
+        const uScore = state.votes[q.id];
+        if (!isNumericVote(uScore)) return false;
+        const cScore = q.positions ? q.positions[c.id] : null;
+        if (cScore === null || cScore === undefined) return state.detailFilter === 'all';
+        const diff = Math.abs(uScore - cScore);
+        if (state.detailFilter === 'agree') return diff <= 1;
+        if (state.detailFilter === 'disagree') return diff >= 2;
+        return true;
+      });
+
+      const shortLbl = v => v === null || v === undefined ? 'Non précisé' : ({1:'1/5 Pas du tout',2:'2/5 Plutôt pas',3:'3/5 Neutre',4:'4/5 Plutôt oui',5:'5/5 Tout à fait'}[v]);
+
+      const container = document.getElementById('modal-candidate-detail-content');
+      container.innerHTML = `
+        <div class="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3 shrink-0">
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="w-10 h-10 rounded-full flex items-center justify-center text-white text-xs font-extrabold shrink-0" style="background:${c.color}">${c.initials}</span>
+            <div class="min-w-0">
+              <h3 class="text-sm font-bold text-slate-900 dark:text-white truncate">${escapeHtml(c.name)}</h3>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${escapeHtml(c.party)} — Comparaison détaillée</p>
+            </div>
+          </div>
+          <button onclick="closeCandidateDetailModal()" class="text-slate-400 hover:text-slate-700 dark:hover:text-white text-2xl leading-none px-1">×</button>
+        </div>
+
+        <div class="overflow-y-auto p-4 space-y-4">
+          <!-- Thématiques fortes / Accords & Désaccords -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-500/20 space-y-1.5">
+              <div class="text-[10px] font-bold uppercase text-emerald-800 dark:text-emerald-400">Domaines d’accord forts</div>
+              ${bestCats.length ? bestCats.map(x => `<div class="flex justify-between text-xs"><span class="truncate text-slate-800 dark:text-slate-200">${escapeHtml(x.cat)}</span><span class="font-bold text-emerald-700 dark:text-emerald-400 ml-2">${x.pct}%</span></div>`).join('') : '<p class="text-[11px] text-slate-500">Aucun thème ≥ 65 % pour le moment.</p>'}
+            </div>
+            <div class="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-500/20 space-y-1.5">
+              <div class="text-[10px] font-bold uppercase text-rose-800 dark:text-rose-400">Principaux désaccords</div>
+              ${worstCats.length ? worstCats.map(x => `<div class="flex justify-between text-xs"><span class="truncate text-slate-800 dark:text-slate-200">${escapeHtml(x.cat)}</span><span class="font-bold text-rose-700 dark:text-rose-400 ml-2">${x.pct}%</span></div>`).join('') : '<p class="text-[11px] text-slate-500">Aucun désaccord marqué (< 50 %).</p>'}
+            </div>
+          </div>
+
+          <!-- Scores par catégorie -->
+          <div class="space-y-2">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Affinité par thématique</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              ${catList.map(x => `
+                <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-1">
+                  <div class="flex justify-between text-[11px] font-bold">
+                    <span class="truncate text-slate-800 dark:text-slate-200">${escapeHtml(x.cat)}</span>
+                    <span class="text-blue-700 dark:text-amber-400 ml-2">${x.pct}%</span>
+                  </div>
+                  <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                    <div class="h-full rounded-full" style="width:${x.pct}%; background:${x.pct >= 65 ? '#059669' : x.pct < 45 ? '#e11d48' : '#d97706'}"></div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Filtres question par question -->
+          <div class="space-y-2.5 pt-2 border-t border-slate-200 dark:border-slate-800">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Question par question (${filteredQs.length})</div>
+              <div class="flex gap-1.5">
+                <button onclick="setDetailFilter('all')" class="px-2.5 py-1 rounded-lg text-[10px] font-bold ${state.detailFilter==='all' ? 'bg-blue-700 text-white dark:bg-amber-500 dark:text-slate-950' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}">Toutes</button>
+                <button onclick="setDetailFilter('agree')" class="px-2.5 py-1 rounded-lg text-[10px] font-bold ${state.detailFilter==='agree' ? 'bg-emerald-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}">Accords</button>
+                <button onclick="setDetailFilter('disagree')" class="px-2.5 py-1 rounded-lg text-[10px] font-bold ${state.detailFilter==='disagree' ? 'bg-rose-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}">Désaccords</button>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              ${filteredQs.length ? filteredQs.map(q => {
+                const uScore = state.votes[q.id];
+                const cScore = q.positions ? q.positions[c.id] : null;
+                const note = q.notes && q.notes[c.id] ? q.notes[c.id] : null;
+                const isAgree = cScore !== null && cScore !== undefined && Math.abs(uScore - cScore) <= 1;
+                const isDisagree = cScore !== null && cScore !== undefined && Math.abs(uScore - cScore) >= 2;
+                return `
+                  <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border ${isAgree ? 'border-emerald-200 dark:border-emerald-500/30' : isDisagree ? 'border-rose-200 dark:border-rose-500/30' : 'border-slate-200 dark:border-slate-800'} space-y-1.5">
+                    <div class="text-xs font-bold text-slate-900 dark:text-white leading-snug">${escapeHtml(q.text)}</div>
+                    <div class="flex flex-wrap gap-2 text-[10px] font-bold">
+                      <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 dark:bg-amber-500/20 dark:text-amber-300">Moi : ${shortLbl(uScore)}</span>
+                      <span class="px-2 py-0.5 rounded-full bg-blue-100 text-blue-900 dark:bg-slate-800 dark:text-slate-200">${escapeHtml(c.initials)} : ${shortLbl(cScore)}</span>
+                    </div>
+                    ${note ? `<p class="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">${escapeHtml(note)}</p>` : ''}
+                    <a href="${c.url}" target="_blank" rel="noopener" class="inline-block text-[10px] font-bold text-blue-700 dark:text-amber-400 hover:underline">Source : ${escapeHtml(c.sourceLabel || 'Site officiel')} ↗</a>
+                  </div>
+                `;
+              }).join('') : `<div class="p-4 text-center text-xs text-slate-500">Aucune question dans ce filtre.</div>`}
+            </div>
           </div>
         </div>
       `;
@@ -1532,6 +1831,7 @@
             if (Array.isArray(parsed.agenda)) AGENDA = parsed.agenda;
             populateAgendaFilter();
             renderCandidates();
+            updateProgressUI();
             showToast('data.json importé !');
           } else {
             throw new Error('Format non reconnu');
@@ -1566,7 +1866,7 @@
     }
 
     // =========================================================================
-    // ONGLET 5 : LEXIQUE (16 FICHES)
+    // ONGLET 5 : LEXIQUE (18 FICHES)
     // =========================================================================
     function renderGlossary() {
       const q = (document.getElementById('glossary-search').value || '').toLowerCase().trim();
