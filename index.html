@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Boussole 2027 — Comparateur & Analyse Politique</title>
+  <title>Boussole 2027 — Comparateur & Pédagogie Politique</title>
   <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -33,7 +33,9 @@
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     .fade-in { animation: fadeIn 0.2s ease-out; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-    .chart-wrapper { position: relative; width: 100%; aspect-ratio: 1 / 1; max-height: 410px; }
+    .chart-wrapper { position: relative; width: 100%; height: 460px; }
+    @media (min-width: 640px) { .chart-wrapper { height: 540px; } }
+    details > summary::-webkit-details-marker { display: none; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors">
@@ -64,20 +66,24 @@
 
     <!-- ONGLET 1 : CARTE POLITIQUE & AGENDA -->
     <section id="tab-map" class="tab-panel fade-in space-y-4">
-      <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm">
-        <div class="flex items-start justify-between gap-2 mb-3">
-          <div>
-            <h2 class="text-sm font-bold text-slate-900 dark:text-white">Carte politique (-10 à +10)</h2>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Appuie sur un point pour voir la fiche du candidat.</p>
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-3 sm:p-4 border border-slate-200 dark:border-slate-800 shadow-sm space-y-2.5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <h2 class="text-sm font-bold text-slate-900 dark:text-white shrink-0">Carte politique</h2>
+            <button type="button" onclick="openMapInfoModal()" title="Comment sont calculées les positions ?" class="w-5 h-5 rounded-full bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 border border-slate-300 dark:border-slate-600 flex items-center justify-center text-[11px] font-bold shrink-0 transition" aria-label="Méthode de calcul de la carte">i</button>
+            <span id="map-subtitle" class="text-[11px] text-slate-500 dark:text-slate-400 truncate">(-10 à +10)</span>
+            <span id="map-user-badge" class="hidden shrink-0 text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300 dark:bg-amber-500/20 dark:text-amber-300 dark:border-amber-400/40">★ MOI</span>
           </div>
-          <span id="map-user-badge" class="hidden shrink-0 text-[11px] font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-300 dark:bg-amber-500/20 dark:text-amber-300 dark:border-amber-400/40">★ MOI</span>
+          <select id="map-theme-select" class="w-full sm:w-64 px-2.5 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-600">
+            <option value="global">Placement global moyen (60 questions)</option>
+          </select>
         </div>
 
-        <div class="chart-wrapper mx-auto">
+        <div class="chart-wrapper w-full mx-auto">
           <canvas id="politicalMapCanvas"></canvas>
         </div>
 
-        <div class="mt-3 pt-3 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 text-[10px] font-semibold text-slate-600 dark:text-slate-300">
+        <div class="pt-2 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[10px] font-semibold text-slate-600 dark:text-slate-300">
           <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-rose-600"></span>Gauche</span>
           <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>Écologie</span>
           <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span>Centre</span>
@@ -93,7 +99,7 @@
       <!-- CTA si aucun vote -->
       <div id="map-cta-vote" class="bg-blue-50 dark:bg-slate-900 border border-blue-200 dark:border-amber-500/30 rounded-2xl p-3.5 flex items-center justify-between gap-3">
         <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">Réponds aux questions de l'onglet <strong class="text-blue-700 dark:text-amber-400">Avis</strong> pour afficher ton étoile dorée <strong class="text-amber-600 dark:text-amber-400">★ MOI</strong> selon tes priorités.</p>
-        <button onclick="switchTab('vote')" class="shrink-0 px-3.5 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 dark:bg-amber-500 dark:hover:bg-amber-400 text-white dark:text-slate-950 text-xs font-bold shadow-sm transition">Voter</button>
+        <button type="button" onclick="switchTab('vote')" class="shrink-0 px-3.5 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 dark:bg-amber-500 dark:hover:bg-amber-400 text-white dark:text-slate-950 text-xs font-bold shadow-sm transition">Voter</button>
       </div>
 
       <!-- Agenda & Interventions médias -->
@@ -115,10 +121,7 @@
     <section id="tab-vote" class="tab-panel hidden fade-in space-y-4">
       <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
         <div class="flex items-center justify-between gap-2">
-          <div>
-            <h2 class="text-base font-bold text-slate-900 dark:text-white">Avis & Pondération</h2>
-            <p class="text-xs text-slate-500 dark:text-slate-400">60 questions • 10 catégories • Sources cliquables.</p>
-          </div>
+          <h2 class="text-base font-bold text-slate-900 dark:text-white">Avis & Pondération</h2>
           <span id="vote-progress-text" class="text-xs font-extrabold text-blue-700 dark:text-amber-400 bg-blue-50 dark:bg-amber-500/15 px-2.5 py-1 rounded-full border border-blue-200 dark:border-amber-500/30">0 / 60</span>
         </div>
 
@@ -127,8 +130,8 @@
         </div>
 
         <div class="flex items-center gap-2">
-          <button id="filter-status-all" onclick="setStatusFilter('all')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-blue-700 text-white dark:bg-amber-500 dark:text-slate-950 transition">Toutes</button>
-          <button id="filter-status-unanswered" onclick="setStatusFilter('unanswered')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">Non répondues</button>
+          <button type="button" id="filter-status-all" onclick="setStatusFilter('all')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-blue-700 text-white dark:bg-amber-500 dark:text-slate-950 transition">Toutes</button>
+          <button type="button" id="filter-status-unanswered" onclick="setStatusFilter('unanswered')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">Non répondues</button>
         </div>
 
         <div id="category-filters" class="flex gap-2 overflow-x-auto no-scrollbar pt-1 pb-1"></div>
@@ -158,34 +161,34 @@
         </div>
         <div class="flex flex-col sm:flex-row gap-2">
           <input id="remote-data-url" type="url" placeholder="https://weiny203.github.io/Boussole-2027/data.json" class="flex-1 px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-xs text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-600" />
-          <button id="btn-sync-remote" class="px-4 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 dark:bg-amber-500 dark:hover:bg-amber-400 text-white dark:text-slate-950 text-xs font-bold shadow-sm shrink-0">Synchroniser</button>
+          <button type="button" id="btn-sync-remote" class="px-4 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 dark:bg-amber-500 dark:hover:bg-amber-400 text-white dark:text-slate-950 text-xs font-bold shadow-sm shrink-0">Synchroniser</button>
         </div>
         <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-200 dark:border-slate-800">
-          <button id="btn-export-dataset" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition">Exporter data.json</button>
+          <button type="button" id="btn-export-dataset" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition">Exporter data.json</button>
           <label class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer transition">
             Importer JSON
             <input type="file" id="input-import-json" accept="application/json" class="hidden" />
           </label>
-          <button id="btn-reset-votes" class="px-3.5 py-2 rounded-xl bg-rose-50 dark:bg-rose-500/15 border border-rose-200 dark:border-rose-500/30 text-xs font-semibold text-rose-700 dark:text-rose-300 hover:bg-rose-100 dark:hover:bg-rose-500/25 transition">Réinitialiser mes réponses</button>
+          <button type="button" id="btn-reset-votes" class="px-3.5 py-2 rounded-xl bg-rose-50 dark:bg-rose-500/15 border border-rose-200 dark:border-rose-500/30 text-xs font-semibold text-rose-700 dark:text-rose-300 hover:bg-rose-100 dark:hover:bg-rose-500/25 transition">Réinitialiser mes réponses</button>
         </div>
       </div>
     </section>
 
-    <!-- ONGLET 5 : LEXIQUE (18 FICHES) -->
+    <!-- ONGLET 5 : LEXIQUE (18 FICHES + BOUSSOLE HISTORIQUE) -->
     <section id="tab-glossary" class="tab-panel hidden fade-in space-y-4">
       <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
         <div class="flex items-start justify-between gap-2">
           <div>
             <h2 class="text-base font-bold text-slate-900 dark:text-white">Lexique politique</h2>
-            <p class="text-xs text-slate-500 dark:text-slate-400">18 fiches pédagogiques neutres sur les courants et notions clés.</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400">18 fiches pédagogiques avec repères et boussole historique.</p>
           </div>
-          <button id="btn-back-to-analysis" onclick="returnToAnalysis()" class="hidden shrink-0 px-3 py-1.5 rounded-xl bg-blue-700 hover:bg-blue-800 dark:bg-amber-500 dark:hover:bg-amber-400 text-white dark:text-slate-950 text-[11px] font-bold shadow-sm transition">← Retour à l'analyse</button>
+          <button type="button" id="btn-back-to-analysis" onclick="returnToAnalysis()" class="hidden shrink-0 px-3 py-1.5 rounded-xl bg-blue-700 hover:bg-blue-800 dark:bg-amber-500 dark:hover:bg-amber-400 text-white dark:text-slate-950 text-[11px] font-bold shadow-sm transition">← Retour à l'analyse</button>
         </div>
         <div class="relative">
           <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z"/>
           </svg>
-          <input id="glossary-search" type="text" placeholder="Rechercher (ex: ESS, libéralisme, souverainisme...)" class="w-full pl-9 pr-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-600" />
+          <input id="glossary-search" type="text" placeholder="Rechercher (ex: Libéralisme, Souverainisme, 1958...)" class="w-full pl-9 pr-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-600" />
         </div>
       </div>
       <div id="glossary-list" class="space-y-3"></div>
@@ -196,47 +199,73 @@
   <!-- Barre de navigation fixe inférieure -->
   <nav class="fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-slate-950/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 safe-bottom">
     <div class="max-w-3xl mx-auto grid grid-cols-5 px-1 pt-1.5 pb-1">
-      <button data-tab="map" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-blue-700 dark:text-amber-400 transition">
+      <button type="button" data-tab="map" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-blue-700 dark:text-amber-400 transition">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2a10 10 0 100 20 10 10 0 000-20zm4.24 5.76l-2.12 6.36-6.36 2.12 2.12-6.36 6.36-2.12z"/></svg>
         <span class="text-[10px] font-bold mt-0.5">Carte</span>
       </button>
-      <button data-tab="vote" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 dark:text-slate-400 transition">
+      <button type="button" data-tab="vote" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 dark:text-slate-400 transition">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
         <span class="text-[10px] font-bold mt-0.5">Avis</span>
       </button>
-      <button data-tab="analysis" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 dark:text-slate-400 transition">
+      <button type="button" data-tab="analysis" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 dark:text-slate-400 transition">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 3v18M17 9v12M5 13v8"/></svg>
         <span class="text-[10px] font-bold mt-0.5">Analyse</span>
       </button>
-      <button data-tab="candidates" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 dark:text-slate-400 transition">
+      <button type="button" data-tab="candidates" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 dark:text-slate-400 transition">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a4 4 0 00-4-4h-1m-4 6H3v-2a4 4 0 014-4h4a4 4 0 014 4v2zm-5-10a4 4 0 100-8 4 4 0 000 8zm8 2a3 3 0 100-6 3 3 0 000 6z"/></svg>
         <span class="text-[10px] font-bold mt-0.5">Candidats</span>
       </button>
-      <button data-tab="glossary" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 dark:text-slate-400 transition">
+      <button type="button" data-tab="glossary" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 dark:text-slate-400 transition">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
         <span class="text-[10px] font-bold mt-0.5">Lexique</span>
       </button>
     </div>
   </nav>
 
+  <!-- Modale confirmation de réinitialisation -->
+  <div id="modal-confirm" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) this.classList.add('hidden')">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl max-w-sm w-full p-5 shadow-2xl space-y-3 fade-in">
+      <h3 class="text-sm font-bold text-slate-900 dark:text-white">Réinitialiser mes réponses ?</h3>
+      <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Toutes tes réponses et pondérations enregistrées sur cet appareil seront effacées. Cette action est irréversible.</p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" id="confirm-cancel" class="px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200">Annuler</button>
+        <button type="button" id="confirm-ok" class="px-3.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">Effacer tout</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modale détail complet d'un candidat (onglet Analyse) -->
+  <div id="modal-candidate-detail" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4" onclick="if(event.target===this) closeCandidateDetailModal()">
+    <div id="modal-candidate-detail-content" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-t-2xl sm:rounded-2xl max-w-xl w-full max-h-[88vh] flex flex-col overflow-hidden shadow-2xl fade-in"></div>
+  </div>
+
   <!-- Modale popover : Détail & source d'un candidat sur une question -->
   <div id="modal-candidate-source" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeCandidateSourceModal()">
     <div id="modal-candidate-source-content" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl max-w-sm w-full p-5 shadow-2xl space-y-3 fade-in"></div>
   </div>
 
-  <!-- Modale détaillée : Comparaison complète avec un candidat dans Analyse -->
-  <div id="modal-candidate-detail" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4" onclick="if(event.target===this) closeCandidateDetailModal()">
-    <div id="modal-candidate-detail-content" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-t-3xl sm:rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden fade-in"></div>
+  <!-- Modale popover pédagogique : Qui décide quoi / Ordre de grandeur -->
+  <div id="modal-info-popover" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeInfoPopover()">
+    <div id="modal-info-popover-content" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl max-w-sm w-full p-5 shadow-2xl space-y-3 fade-in"></div>
   </div>
 
-  <!-- Modale confirmation réinitialisation -->
-  <div id="modal-confirm" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl max-w-sm w-full p-5 shadow-2xl space-y-4 fade-in">
-      <h3 class="text-base font-bold text-slate-900 dark:text-white">Réinitialiser mes réponses ?</h3>
-      <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Toutes tes réponses et pondérations enregistrées sur cet appareil seront effacées. Cette action est irréversible.</p>
-      <div class="flex justify-end gap-2">
-        <button id="confirm-cancel" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-semibold hover:bg-slate-200 dark:hover:bg-slate-700">Annuler</button>
-        <button id="confirm-ok" class="px-3.5 py-2 rounded-xl bg-rose-600 text-white text-xs font-semibold hover:bg-rose-700">Confirmer</button>
+  <!-- Modale information : Méthode de calcul de la carte politique -->
+  <div id="modal-map-info" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeMapInfoModal()">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-3 fade-in">
+      <div class="flex items-start justify-between gap-2">
+        <div class="space-y-0.5">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-blue-700 dark:text-amber-400">Méthodologie</span>
+          <h3 class="text-sm font-bold text-slate-900 dark:text-white leading-snug">Comment sont calculées les positions ?</h3>
+        </div>
+        <button type="button" onclick="closeMapInfoModal()" class="text-slate-400 hover:text-slate-700 dark:hover:text-white text-xl leading-none px-1">&times;</button>
+      </div>
+      <div class="space-y-2.5 text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+        <p><strong class="text-slate-900 dark:text-white">Pour ton étoile (★ MOI) :</strong> chaque réponse (1 à 5) est convertie sur l'axe économique (<em>Intervention</em> à <em>Libéralisme</em>) et sociétal (<em>Conservatisme</em> à <em>Progressisme</em>), puis <strong>pondérée par l'importance</strong> choisie (<span class="font-semibold">×0.5, ×1, ×2 ou ×3</span>).</p>
+        <p><strong class="text-slate-900 dark:text-white">Pour les 10 candidats :</strong> en vue thématique, le placement correspond à la <strong>moyenne simple</strong> de leurs positions documentées sur les questions de la catégorie. En vue globale, les repères synthétisent l'ensemble de leurs positions officielles.</p>
+        <p><strong class="text-slate-900 dark:text-white">Exclusions & échelle :</strong> les réponses <em>« Ne se prononce pas »</em> et les positions non précisées (<em>null</em>) sont exclues des moyennes. En vue par thématique, l'échelle des axes X et Y s'adapte automatiquement avec une marge pour éviter la superposition des points.</p>
+      </div>
+      <div class="pt-2 border-t border-slate-200 dark:border-slate-800 flex justify-end">
+        <button type="button" onclick="closeMapInfoModal()" class="px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200">Compris</button>
       </div>
     </div>
   </div>
@@ -298,8 +327,11 @@
         pour: 'Un ISF financier permet de réduire les inégalités de patrimoine qui se sont fortement accrues ces dernières années. Il dégage aussi plusieurs milliards d’euros de recettes annuelles pour financer les services publics et la transition écologique.',
         contre: 'Cet impôt peut inciter les contribuables les plus fortunés et les créateurs d’entreprises à s’installer à l’étranger. Il risque également de pénaliser l’investissement dans le capital des PME françaises.',
         ecoW: -0.95, socW: 0.2,
-        positions: { JM: 5, FR: 5, RG: 4, DB: 4, GA: 1, EP: 1, BR: 1, DL: 1, ML: 3, EZ: 1, NP: 4, SD: null },
-        notes: { JM: 'Propose un ISF renforcé et climatique pour financer les services publics.', RG: 'Soutient un ISF européen et climatique sur les plus hauts patrimoines.', ML: 'Propose un impôt sur la fortune financière excluant la résidence principale.', GA: 'S’oppose au retour de l’ISF pour préserver l’attractivité économique.', NP: 'Défend une fiscalité plus juste sur les grands patrimoines et le capital.' }
+        subCurrent: 'État-providence / Interventionnisme',
+        whoDecides: { level: 'Parlement français', text: 'La création ou la modification d’un impôt national relève d’une loi de finances votée par l’Assemblée nationale et le Sénat.' },
+        scale: { label: '≈ 4 à 15 Md€/an', text: 'L’ancien ISF rapportait environ 4,5 Md€ par an (contre ≈ 2 Md€ pour l’IFI actuel) ; une version renforcée pourrait dépasser 10 Md€ selon les seuils.' },
+        positions: { JM: 5, FR: 5, RG: 4, DB: 4, GA: 1, EP: 1, BR: 1, DL: 1, ML: 3, EZ: 1 },
+        notes: { JM: 'Propose un ISF renforcé et climatique pour financer les services publics.', RG: 'Soutient un ISF européen et climatique sur les plus hauts patrimoines.', ML: 'Propose un impôt sur la fortune financière excluant la résidence principale.', GA: 'S’oppose au retour de l’ISF pour préserver l’attractivité économique.' }
       },
       { id: 'q2', category: 'Économie & Fiscalité', text: 'Il faut baisser fortement les impôts de production qui pèsent sur les entreprises françaises.',
         contexte: 'Les impôts de production sont prélevés sur l’outil de travail avant même qu’une entreprise réalise des bénéfices. Leur niveau est souvent jugé supérieur en France à celui de nos voisins européens.',
@@ -307,8 +339,11 @@
         pour: 'Alléger ces charges améliore directement la compétitivité des usines françaises et encourage la réindustrialisation. Cela laisse davantage de trésorerie aux entreprises pour investir et embaucher.',
         contre: 'Cette baisse prive l’État et surtout les collectivités locales de ressources fiscales stables pour financer les infrastructures et les transports. Elle profite parfois à de grands groupes déjà très bénéficiaires.',
         ecoW: 0.9, socW: -0.1,
-        positions: { JM: 1, FR: 1, RG: 2, DB: 1, GA: 4, EP: 5, BR: 5, DL: 5, ML: 3, EZ: 5, NP: null, SD: 5 },
-        notes: { EP: 'Demande de poursuivre la baisse des impôts de production pour soutenir l’industrie.', DL: 'Plaide pour la suppression totale de la CVAE et de la fiscalité sur le travail.', SD: 'Évoque une suppression radicale de la fiscalité indirecte et sociale (TVA et CSG).' }
+        subCurrent: 'Libéralisme',
+        whoDecides: { level: 'Parlement français', text: 'Le taux et la suppression des impôts de production (comme la CVAE ou la CFE) sont fixés dans la loi de finances nationale.' },
+        scale: { label: '≈ 80 Md€/an au total', text: 'Les impôts de production représentent environ 80 Md€ par an en France, soit près de 3 % du PIB.' },
+        positions: { JM: 1, FR: 1, RG: 2, DB: 1, GA: 4, EP: 5, BR: 5, DL: 5, ML: 3, EZ: 5 },
+        notes: { EP: 'Demande de poursuivre la baisse des impôts de production pour soutenir l’industrie.', DL: 'Plaide pour la suppression totale de la CVAE et de la fiscalité sur le travail.' }
       },
       { id: 'q3', category: 'Économie & Fiscalité', text: 'Il faut bloquer ou encadrer les prix des produits de première nécessité en cas d’inflation.',
         contexte: 'Face aux crises énergétiques ou alimentaires, le débat oppose l’intervention directe de l’État sur les prix et le soutien ciblé au pouvoir d’achat via des chèques ou baisses de taxes.',
@@ -316,7 +351,10 @@
         pour: 'Le blocage des prix offre une protection immédiate et lisible pour les ménages modestes face aux hausses spéculatives. Il garantit l’accès aux biens essentiels sans attendre la revalorisation des salaires.',
         contre: 'Un plafonnement artificiel peut entraîner des pénuries si les prix fixés ne couvrent plus les coûts de fabrication. Il risque aussi de fragiliser les agriculteurs et les petits commerçants.',
         ecoW: -0.85, socW: 0.1,
-        positions: { JM: 5, FR: 5, RG: 3, DB: null, GA: 1, EP: 1, BR: 1, DL: 1, ML: 4, EZ: 1, NP: null, SD: null },
+        subCurrent: 'État-providence / Interventionnisme',
+        whoDecides: { level: 'Gouvernement & UE', text: 'Le Code de commerce permet à l’État d’encadrer les prix en cas de crise grave, mais dans le respect des règles du marché unique européen.' },
+        scale: { label: '≈ 15 % du budget', text: 'L’alimentation représente en moyenne 15 % à 20 % des dépenses des ménages, davantage pour les revenus modestes.' },
+        positions: { JM: 5, FR: 5, RG: 3, DB: null, GA: 1, EP: 1, BR: 1, DL: 1, ML: 4, EZ: 1 },
         notes: { JM: 'Propose de bloquer par décret les prix de l’alimentation et de l’énergie.', ML: 'Prône la baisse de la TVA sur l’énergie et les produits de première nécessité.' }
       },
       { id: 'q4', category: 'Économie & Fiscalité', text: 'La réduction rapide de la dette publique doit être la priorité budgétaire numéro un.',
@@ -325,7 +363,10 @@
         pour: 'Réduire rapidement la dette redonne à la France une souveraineté budgétaire face aux marchés financiers. Cela évite de faire peser une charge fiscale toujours plus lourde sur les jeunes générations.',
         contre: 'Une politique d’austérité trop brutale risque de casser la croissance économique et d’aggraver le chômage. Elle conduit souvent à des coupes dans l’hôpital, l’école et la transition écologique.',
         ecoW: 0.85, socW: -0.25,
-        positions: { JM: 1, FR: 1, RG: 2, DB: 2, GA: 4, EP: 5, BR: 5, DL: 5, ML: 2, EZ: 4, NP: null, SD: null },
+        subCurrent: 'Libéralisme',
+        whoDecides: { level: 'France & Union européenne', text: 'Le budget est voté par le Parlement français, mais s’inscrit dans le Pacte de stabilité européen (règle des 3 % de déficit).' },
+        scale: { label: '> 3 200 Md€ (112 % PIB)', text: 'La charge des seuls intérêts de la dette approche 60 Md€ par an, soit un montant comparable au budget de l’Éducation nationale.' },
+        positions: { JM: 1, FR: 1, RG: 2, DB: 2, GA: 4, EP: 5, BR: 5, DL: 5, ML: 2, EZ: 4 },
         notes: { EP: 'Fait du redressement des comptes publics et du désendettement sa priorité centrale.', BR: 'Réclame des économies structurelles massives sur la dépense publique.' }
       },
       { id: 'q5', category: 'Économie & Fiscalité', text: 'Il faut taxer exceptionnellement les superprofits des grandes multinationales.',
@@ -334,7 +375,10 @@
         pour: 'Cette taxe fait contribuer davantage les acteurs économiques qui ont le plus profité des crises mondiales. Elle renforce le sentiment de justice fiscale au moment où des efforts sont demandés aux ménages.',
         contre: 'La notion de « superprofit » est difficile à définir juridiquement sans créer d’instabilité fiscale. Elle peut dissuader les entreprises d’investir en France ou être répercutée sur les prix de vente.',
         ecoW: -0.8, socW: 0.15,
-        positions: { JM: 5, FR: 5, RG: 4, DB: 4, GA: 2, EP: 1, BR: 1, DL: 1, ML: 3, EZ: 1, NP: null, SD: null }
+        subCurrent: 'Social-démocratie',
+        whoDecides: { level: 'Parlement & UE', text: 'La France peut voter une surtaxe nationale temporaire, mais une règle coordonnée contre l’optimisation se négocie au niveau européen.' },
+        scale: { label: '≈ 5 à 10 Md€/an', text: 'Une contribution ciblée sur les plus grands groupes dépasse rarement 1 à 2 % des recettes fiscales totales de l’État.' },
+        positions: { JM: 5, FR: 5, RG: 4, DB: 4, GA: 2, EP: 1, BR: 1, DL: 1, ML: 3, EZ: 1 }
       },
       { id: 'q51', category: 'Économie & Fiscalité', text: 'Il faut réduire fortement les niches fiscales accordées aux entreprises (CIR, exonérations) sans contrepartie sociale ou écologique.',
         contexte: 'Les aides publiques aux entreprises représentent plusieurs dizaines de milliards d’euros chaque année via des exonérations de cotisations et des crédits d’impôt.',
@@ -342,7 +386,10 @@
         pour: 'Conditionner ou réduire ces niches permet de dégager d’importantes recettes budgétaires et d’orienter les aides uniquement vers les entreprises qui créent des emplois durables en France.',
         contre: 'Revenir sur ces dispositifs alourdirait brutalement le coût du travail et fragiliserait l’attractivité industrielle et la recherche privée.',
         ecoW: -0.85, socW: 0.2,
-        positions: { JM: 5, FR: 5, RG: 4, DB: 5, GA: 1, EP: 1, BR: 2, DL: 2, ML: 3, EZ: 2, NP: null, SD: null }
+        subCurrent: 'Social-démocratie',
+        whoDecides: { level: 'Parlement français', text: 'L’assiette et les conditions des crédits d’impôt (CIR) et exonérations sont décidées chaque année dans la loi de finances.' },
+        scale: { label: '≈ 7,5 Md€ (CIR seul)', text: 'Le Crédit d’impôt recherche pèse environ 7,5 Md€/an ; l’ensemble des allègements généraux de cotisations dépasse 70 Md€/an.' },
+        positions: { JM: 5, FR: 5, RG: 4, DB: 5, GA: 1, EP: 1, BR: 2, DL: 2, ML: 3, EZ: 2 }
       },
 
       // 2. Travail & Retraites (6)
@@ -352,7 +399,10 @@
         pour: 'Revenir à 60 ans reconnaît la pénibilité des métiers physiques et permet de profiter d’une retraite en bonne santé. Cela favorise également le renouvellement générationnel et l’emploi des jeunes.',
         contre: 'Cet abaissement creuserait fortement le déficit du système de retraites et obligerait à augmenter les cotisations sociales ou les impôts. Il réduirait aussi le volume global de travail dans le pays.',
         ecoW: -0.95, socW: 0.1,
-        positions: { JM: 5, FR: 5, RG: 3, DB: 4, GA: 1, EP: 1, BR: 1, DL: 1, ML: 4, EZ: 1, NP: null, SD: null },
+        subCurrent: 'État-providence / Interventionnisme',
+        whoDecides: { level: 'Parlement français', text: 'L’âge légal et la durée de cotisation relèvent de la loi de financement de la Sécurité sociale (LFSS).' },
+        scale: { label: '≈ 380 Md€/an', text: 'Les pensions de retraite représentent près de 14 % du PIB français ; revenir à 60 ans coûterait entre 30 et 40 Md€ par an à terme.' },
+        positions: { JM: 5, FR: 5, RG: 3, DB: 4, GA: 1, EP: 1, BR: 1, DL: 1, ML: 4, EZ: 1 },
         notes: { JM: 'Veut rétablir la retraite à 60 ans avec 40 annuités de cotisation.', ML: 'Propose un départ à 60 ans pour les carrières longues et 62 ans en règle générale.', EP: 'Défend un allongement progressif de la durée d’activité pour équilibrer le système.' }
       },
       { id: 'q7', category: 'Travail & Retraites', text: 'Il faut augmenter significativement le SMIC par décision gouvernementale.',
@@ -361,8 +411,11 @@
         pour: 'Une hausse nette du SMIC améliore immédiatement le pouvoir d’achat des travailleurs les plus modestes et stimule la consommation locale. Elle valorise enfin les métiers essentiels souvent mal rémunérés.',
         contre: 'L’augmentation rapide du salaire minimum alourdit les charges des TPE-PME et peut détruire des emplois peu qualifiés. Elle risque également d’alimenter la spirale prix-salaires.',
         ecoW: -0.85, socW: 0.1,
-        positions: { JM: 5, FR: 5, RG: 4, DB: 4, GA: 2, EP: 1, BR: 1, DL: 1, ML: 3, EZ: 1, NP: 4, SD: null },
-        notes: { FR: 'Demande une revalorisation immédiate des salaires et une échelle mobile indexée sur l’inflation.', NP: 'Prône une hausse des salaires inscrite dans un pacte productif national.' }
+        subCurrent: 'État-providence / Interventionnisme',
+        whoDecides: { level: 'Gouvernement (décret)', text: 'L’exécutif peut décider d’un « coup de pouce » au SMIC par décret en Conseil des ministres, sans nouveau vote du Parlement.' },
+        scale: { label: '≈ 17 % des salariés', text: 'Plus de 3 millions de salariés du privé sont rémunérés au niveau du SMIC en France.' },
+        positions: { JM: 5, FR: 5, RG: 4, DB: 4, GA: 2, EP: 1, BR: 1, DL: 1, ML: 3, EZ: 1 },
+        notes: { FR: 'Demande une revalorisation immédiate des salaires et une échelle mobile indexée sur l’inflation.' }
       },
       { id: 'q8', category: 'Travail & Retraites', text: 'Il faut réduire le temps de travail hebdomadaire (semaine de 4 jours ou 32 heures).',
         contexte: 'Les gains de productivité liés à l’intelligence artificielle et à l’automatisation relancent le débat sur le partage du travail et le temps libre.',
@@ -370,7 +423,10 @@
         pour: 'Travailler moins améliore la santé mentale, la vie familiale et favorise une meilleure répartition de l’emploi entre actifs. De nombreuses études montrent une baisse de l’absentéisme et une motivation accrue.',
         contre: 'Une réduction générale sans baisse de salaire risque d’augmenter fortement le coût horaire et de faire perdre des parts de marché aux entreprises. Elle est très difficile à appliquer dans les services en tension.',
         ecoW: -0.75, socW: 0.3,
-        positions: { JM: 5, FR: 5, RG: 3, DB: 4, GA: 1, EP: 1, BR: 1, DL: 1, ML: null, EZ: 1, NP: null, SD: null }
+        subCurrent: 'Social-démocratie',
+        whoDecides: { level: 'Parlement & accords', text: 'La durée légale du travail est fixée par le Code du travail, mais sa mise en œuvre concrète passe par des accords de branche ou d’entreprise.' },
+        scale: { label: '35h légales / 1 607h/an', text: 'Un passage aux 32h correspond à une baisse de 8,6 % du temps de travail hebdomadaire.' },
+        positions: { JM: 5, FR: 5, RG: 3, DB: 4, GA: 1, EP: 1, BR: 1, DL: 1, ML: null, EZ: 1 }
       },
       { id: 'q9', category: 'Travail & Retraites', text: 'Il faut durcir les conditions d’indemnisation du chômage pour inciter à la reprise d’emploi.',
         contexte: 'Les réformes de l’assurance chômage visent à réduire les difficultés de recrutement dans certains secteurs et à dégager des économies budgétaires.',
@@ -378,7 +434,10 @@
         pour: 'Des règles plus strictes encouragent les demandeurs d’emploi à accepter plus rapidement les offres disponibles. Elles permettent aussi d’équilibrer les comptes de l’assurance chômage.',
         contre: 'Réduire les allocations précarise les travailleurs entre deux contrats et les oblige parfois à accepter des emplois sous-qualifiés. Cela ne règle pas le manque de formation ou les bas salaires.',
         ecoW: 0.85, socW: -0.3,
-        positions: { JM: 1, FR: 1, RG: 1, DB: 1, GA: 4, EP: 5, BR: 5, DL: 5, ML: 2, EZ: 4, NP: null, SD: null }
+        subCurrent: 'Libéralisme',
+        whoDecides: { level: 'Partenaires sociaux & État', text: 'L’Unédic est normalement gérée par syndicats et patronat, mais l’État peut fixer les règles par décret en cas de désaccord.' },
+        scale: { label: '≈ 45 Md€/an', text: 'L’assurance chômage indemnise environ 2,5 millions de demandeurs d’emploi chaque mois.' },
+        positions: { JM: 1, FR: 1, RG: 1, DB: 1, GA: 4, EP: 5, BR: 5, DL: 5, ML: 2, EZ: 4 }
       },
       { id: 'q10', category: 'Travail & Retraites', text: 'Il faut introduire une part de capitalisation individuelle dans le système de retraites.',
         contexte: 'Face aux limites démographiques de la répartition, certains économistes proposent d’adosser une fraction des cotisations à l’épargne financière.',
@@ -386,7 +445,10 @@
         pour: 'La capitalisation diversifie les sources de financement des pensions et prépare mieux le vieillissement de la population. Elle permet aussi d’orienter l’épargne longue vers le financement de l’économie française.',
         contre: 'Ce système expose directement les futurs retraités aux crises boursières et à l’inflation. Il creuse les inégalités entre les ménages capables d’épargner et les travailleurs modestes.',
         ecoW: 0.9, socW: -0.2,
-        positions: { JM: 1, FR: 1, RG: 1, DB: 1, GA: 3, EP: 4, BR: 4, DL: 5, ML: null, EZ: 4, NP: null, SD: null }
+        subCurrent: 'Libéralisme',
+        whoDecides: { level: 'Parlement français', text: 'Une réforme structurelle du mode de financement des retraites nécessite une loi organique ou ordinaire votée au Parlement.' },
+        scale: { label: '1,6 actif / 1 retraité', text: 'On comptait 4 cotisants pour 1 retraité en 1960, contre environ 1,6 aujourd’hui.' },
+        positions: { JM: 1, FR: 1, RG: 1, DB: 1, GA: 3, EP: 4, BR: 4, DL: 5, ML: null, EZ: 4 }
       },
       { id: 'q52', category: 'Travail & Retraites', text: 'Il faut instaurer un véritable droit à la déconnexion sanctionné financièrement pour les entreprises qui le violent.',
         contexte: 'Avec le télétravail et la généralisation des smartphones professionnels, la frontière entre vie privée et vie professionnelle s’est fortement brouillée.',
@@ -394,7 +456,10 @@
         pour: 'Des sanctions dissuasives protégeraient efficacement la santé mentale des salariés et préviendraient l’épuisement professionnel (burn-out).',
         contre: 'Imposer des règles rigides pourrait nuire à la flexibilité appréciée par certains cadres et compliquer les échanges dans les équipes internationales.',
         ecoW: -0.5, socW: 0.45,
-        positions: { JM: 5, FR: 5, RG: 4, DB: 5, GA: 2, EP: 2, BR: 1, DL: 1, ML: 3, EZ: 1, NP: null, SD: null }
+        subCurrent: 'Progressisme',
+        whoDecides: { level: 'Parlement français', text: 'Le renforcement du Code du travail et des amendes administratives relève d’une loi nationale.' },
+        scale: { label: '≈ 3,2 M de salariés', text: 'Plus de 3 millions de salariés français déclarent être exposés à un risque d’épuisement professionnel élevé.' },
+        positions: { JM: 5, FR: 5, RG: 4, DB: 5, GA: 2, EP: 2, BR: 1, DL: 1, ML: 3, EZ: 1 }
       },
 
       // 3. Santé & Protection sociale (6)
@@ -404,7 +469,10 @@
         pour: 'Réguler l’installation permettrait de réorienter les nouveaux médecins vers les départements sous-dotés. C’est jugé indispensable par de nombreux élus pour garantir l’égalité républicaine face à la santé.',
         contre: 'La contrainte risque de décourager les jeunes étudiants en médecine et d’aggraver la pénurie globale. Les syndicats médicaux préfèrent augmenter le nombre de places en fac et déléguer des tâches.',
         ecoW: -0.65, socW: 0.1,
-        positions: { JM: 5, FR: 5, RG: 4, DB: 4, GA: 2, EP: 2, BR: 2, DL: 1, ML: 4, EZ: 2, NP: null, SD: null }
+        subCurrent: 'État-providence / Interventionnisme',
+        whoDecides: { level: 'Parlement français', text: 'Le principe de liberté d’installation des médecins libéraux peut être encadré par la loi (Code de la santé publique).' },
+        scale: { label: '≈ 6 millions sans médecin', text: 'Près de 9 % de la population française n’a plus de médecin traitant déclaré.' },
+        positions: { JM: 5, FR: 5, RG: 4, DB: 4, GA: 2, EP: 2, BR: 2, DL: 1, ML: 4, EZ: 2 }
       },
       { id: 'q12', category: 'Santé & Protection sociale', text: 'Il faut supprimer les mutuelles privées pour tout rembourser à 100 % par la Sécurité sociale.',
         contexte: 'La France dispose d’un modèle mixte associant Sécurité sociale et complémentaires santé privées, souvent critiqué pour ses frais de gestion.',
@@ -412,7 +480,10 @@
         pour: 'Une « Grande Sécu » supprimerait les milliards d’euros de frais de gestion et de publicité des mutuelles privées. Elle mettrait fin aux inégalités de couverture entre salariés et retraités.',
         contre: 'La suppression des mutuelles détruirait des dizaines de milliers d’emplois dans le secteur mutualiste. Elle obligerait à relever fortement les cotisations sociales pour financer le remboursement intégral.',
         ecoW: -0.9, socW: 0.2,
-        positions: { JM: 5, FR: 5, RG: 3, DB: 3, GA: 1, EP: 1, BR: 1, DL: 1, ML: 2, EZ: 1, NP: null, SD: null }
+        subCurrent: 'État-providence / Interventionnisme',
+        whoDecides: { level: 'Parlement français', text: 'L’intégration du remboursement intégral dans l’Assurance maladie relève d’une loi de financement de la Sécurité sociale.' },
+        scale: { label: '≈ 7 Md€ frais de gestion', text: 'Les complémentaires santé absorbent environ 7 Md€ de frais de gestion par an sur 35 Md€ de cotisations.' },
+        positions: { JM: 5, FR: 5, RG: 3, DB: 3, GA: 1, EP: 1, BR: 1, DL: 1, ML: 2, EZ: 1 }
       },
       { id: 'q13', category: 'Santé & Protection sociale', text: 'Il faut augmenter le reste à charge (franchises médicales) sur les médicaments et consultations.',
         contexte: 'Les dépenses de l’Assurance maladie progressent plus vite que les recettes avec le vieillissement de la population et le coût des innovations médicales.',
@@ -420,7 +491,10 @@
         pour: 'Une participation directe responsabilise les patients et limite les surconsommations médicales inutiles. Elle aide à contenir le déficit de la branche maladie sans augmenter les impôts.',
         contre: 'Cette mesure pénalise d’abord les malades chroniques et les ménages modestes qui risquent de renoncer à des soins. Elle agit comme un impôt indirect peu juste socialement.',
         ecoW: 0.85, socW: -0.2,
-        positions: { JM: 1, FR: 1, RG: 1, DB: 1, GA: 4, EP: 4, BR: 4, DL: 4, ML: 1, EZ: 3, NP: null, SD: null }
+        subCurrent: 'Libéralisme',
+        whoDecides: { level: 'Gouvernement (décret)', text: 'Le montant et le plafond des franchises médicales peuvent être modifiés par simple décret gouvernemental.' },
+        scale: { label: '≈ 800 M€/an', text: 'Le doublement des franchises décidé en 2024 représente environ 800 M€ d’économies annuelles pour la Sécurité sociale.' },
+        positions: { JM: 1, FR: 1, RG: 1, DB: 1, GA: 4, EP: 4, BR: 4, DL: 4, ML: 1, EZ: 3 }
       },
       { id: 'q14', category: 'Santé & Protection sociale', text: 'Il faut instaurer un revenu minimum universel sans condition d’activité pour tous les majeurs.',
         contexte: 'La complexité des prestations sociales et le taux élevé de non-recours au RSA alimentent l’idée d’un socle de revenu automatique.',
@@ -428,7 +502,10 @@
         pour: 'Un revenu universel éradiquerait la grande pauvreté et supprimerait la bureaucratie liée au contrôle des aides. Il offrirait une sécurité de base permettant de se former ou de créer une activité.',
         contre: 'Son coût budgétaire annuel serait colossal et exigerait une refonte totale de l’impôt sur le revenu. Certains craignent qu’il ne désincite à reprendre des emplois peu qualifiés.',
         ecoW: -0.7, socW: 0.4,
-        positions: { JM: 4, FR: 2, RG: 3, DB: 4, GA: 1, EP: 1, BR: 1, DL: 1, ML: 1, EZ: 1, NP: null, SD: null }
+        subCurrent: 'Progressisme',
+        whoDecides: { level: 'Parlement français', text: 'La création d’un revenu universel implique une loi ordinaire de refonte fiscale et sociale.' },
+        scale: { label: '≈ 150 à 400 Md€/an', text: 'Selon son montant (500 € à 1 000 €/mois) et le public visé, le coût brut varie de plusieurs dizaines à plusieurs centaines de milliards d’euros.' },
+        positions: { JM: 4, FR: 2, RG: 3, DB: 4, GA: 1, EP: 1, BR: 1, DL: 1, ML: 1, EZ: 1 }
       },
       { id: 'q15', category: 'Santé & Protection sociale', text: 'Il faut réserver certaines aides sociales non contributives aux seuls citoyens français.',
         contexte: 'Le débat sur la « préférence » ou « priorité » nationale oppose égalité de résidence et recentrage de la solidarité sur la nationalité.',
@@ -436,7 +513,10 @@
         pour: 'Réserver ces aides aux citoyens français valorise la nationalité et limite la pression financière sur la protection sociale. Cela répond à une demande de réciprocité exprimée par une partie de l’électorat.',
         contre: 'Les résidents étrangers en situation régulière travaillent et paient des impôts et cotisations en France. Les exclure des aides serait contraire aux principes constitutionnels d’égalité.',
         ecoW: 0.25, socW: -0.95,
-        positions: { JM: 1, FR: 1, RG: 1, DB: 1, GA: 1, EP: 1, BR: 3, DL: 2, ML: 5, EZ: 5, NP: null, SD: null },
+        subCurrent: 'Souverainisme',
+        whoDecides: { level: 'Constitution / Référendum', text: 'Le Conseil constitutionnel censure toute rupture d’égalité fondée sur la seule nationalité : il faudrait une révision constitutionnelle.' },
+        scale: { label: '≈ 2 % des prestations', text: 'Les aides sociales non contributives versées aux étrangers extra-européens représentent une faible part du total de la protection sociale.' },
+        positions: { JM: 1, FR: 1, RG: 1, DB: 1, GA: 1, EP: 1, BR: 3, DL: 2, ML: 5, EZ: 5 },
         notes: { ML: 'Défend la priorité nationale sur les prestations familiales et le logement social.', EZ: 'Souhaite réserver strictement les aides non contributives aux citoyens français.' }
       },
       { id: 'q53', category: 'Santé & Protection sociale', text: 'Il faut créer une cinquième branche de la Sécurité sociale entièrement dédiée et largement financée pour la dépendance et le grand âge.',
@@ -445,7 +525,10 @@
         pour: 'Un financement public massif garantirait des soins dignes en EHPAD, revaloriserait les aides à domicile et soulagerait financièrement les familles.',
         contre: 'Cette mesure nécessiterait de trouver plusieurs milliards d’euros de recettes nouvelles via une hausse des cotisations ou une contribution sociale.',
         ecoW: -0.7, socW: 0.3,
-        positions: { JM: 5, FR: 5, RG: 4, DB: 4, GA: 3, EP: 2, BR: 2, DL: 1, ML: 4, EZ: 2, NP: null, SD: null }
+        subCurrent: 'État-providence / Interventionnisme',
+        whoDecides: { level: 'Parlement français', text: 'Le financement de la branche autonomie est voté chaque année dans la loi de financement de la Sécurité sociale.' },
+        scale: { label: '≈ +10 Md€/an d’ici 2030', text: 'La France compte environ 1,3 million de personnes âgées dépendantes, un chiffre en forte hausse jusqu’en 2040.' },
+        positions: { JM: 5, FR: 5, RG: 4, DB: 4, GA: 3, EP: 2, BR: 2, DL: 1, ML: 4, EZ: 2 }
       },
 
       // 4. Éducation & Jeunesse (6) — Q17 séparée en q17 + q54
@@ -455,8 +538,10 @@
         pour: 'L’uniforme gomme les marques extérieures de richesse et limite les moqueries liées aux vêtements de marque. Il renforce aussi le sentiment d’appartenance à une même communauté républicaine.',
         contre: 'Financer plusieurs tenues par élève représenterait un coût important qui pourrait être mieux investi dans le bâti scolaire ou l’embauche d’enseignants. Son efficacité réelle sur la réussite scolaire reste non démontrée.',
         ecoW: 0.2, socW: -0.75,
-        positions: { JM: 1, FR: 2, RG: 1, DB: 1, GA: 4, EP: 4, BR: 5, DL: 4, ML: 5, EZ: 5, NP: 4, SD: null },
-        notes: { NP: 'Favorable au renforcement de l’exigence et des cadres républicains à l’école.' }
+        subCurrent: 'Conservatisme',
+        whoDecides: { level: 'Parlement / Collectivités', text: 'Une généralisation nationale exigerait une loi ou un décret national ; aujourd’hui cela repose sur le volontariat des mairies et départements.' },
+        scale: { label: '≈ 200 €/élève/an', text: 'Équiper les 6,7 millions d’écoliers et collégiens publics coûterait plus d’un milliard d’euros lors de la mise en place.' },
+        positions: { JM: 1, FR: 2, RG: 1, DB: 1, GA: 4, EP: 4, BR: 5, DL: 4, ML: 5, EZ: 5 }
       },
       { id: 'q17', category: 'Éducation & Jeunesse', text: 'Il faut supprimer la plateforme nationale Parcoursup.',
         contexte: 'L’algorithme national d’affectation post-bac cristallise l’angoisse des lycéens et des familles face à l’opacité de certains classements locaux.',
@@ -464,7 +549,10 @@
         pour: 'Supprimer Parcoursup mettrait fin au stress généré par la plateforme et à l’opacité perçue des critères de classement appliqués par chaque établissement.',
         contre: 'Sans plateforme nationale unifiée, les étudiants devraient multiplier les dossiers papier ou locaux sans visibilité globale sur les places restantes.',
         ecoW: -0.5, socW: 0.4,
-        positions: { JM: 5, FR: 5, RG: 3, DB: 4, GA: 1, EP: 1, BR: 1, DL: 1, ML: 3, EZ: 1, NP: null, SD: null }
+        subCurrent: 'Progressisme',
+        whoDecides: { level: 'Parlement français', text: 'La loi ORE de 2018 a instauré Parcoursup ; sa suppression nécessiterait une nouvelle loi sur l’enseignement supérieur.' },
+        scale: { label: '≈ 945 000 candidats/an', text: 'Près d’un million de lycéens et étudiants formulent chaque année leurs vœux via Parcoursup.' },
+        positions: { JM: 5, FR: 5, RG: 3, DB: 4, GA: 1, EP: 1, BR: 1, DL: 1, ML: 3, EZ: 1 }
       },
       { id: 'q54', category: 'Éducation & Jeunesse', text: 'Il faut rétablir un accès libre et non sélectif à l’université pour tous les bacheliers.',
         contexte: 'Indépendamment de l’outil Parcoursup, la question de fond est celle de la sélection (ou non) à l’entrée des licences universitaires.',
@@ -472,7 +560,10 @@
         pour: 'Un accès libre garantit à chaque bachelier le droit d’étudier la discipline de son choix sans tri social caché dès 18 ans.',
         contre: 'L’absence totale de prérequis provoque un fort taux d’échec en première année et sature les amphithéâtres déjà sous-dotés.',
         ecoW: -0.65, socW: 0.5,
-        positions: { JM: 5, FR: 5, RG: 3, DB: 4, GA: 1, EP: 1, BR: 1, DL: 1, ML: 2, EZ: 1, NP: null, SD: null }
+        subCurrent: 'Progressisme',
+        whoDecides: { level: 'Parlement français', text: 'Les conditions d’accès aux licences universitaires sont définies dans le Code de l’éducation.' },
+        scale: { label: '≈ 33 % d’échec en L1', text: 'Environ un tiers des étudiants inscrits en première année de licence ne passent pas en deuxième année.' },
+        positions: { JM: 5, FR: 5, RG: 3, DB: 4, GA: 1, EP: 1, BR: 1, DL: 1, ML: 2, EZ: 1 }
       },
       { id: 'q18', category: 'Éducation & Jeunesse', text: 'Il faut accorder beaucoup plus d’autonomie financière et de recrutement aux chefs d’établissement.',
         contexte: 'Le système éducatif français est l’un des plus centralisés d’Europe, laissant peu de marges de manœuvre locales aux proviseurs et principaux.',
@@ -480,7 +571,10 @@
         pour: 'Une plus grande autonomie permettrait de bâtir des projets pédagogiques adaptés aux besoins précis de chaque quartier et de stabiliser les équipes enseignantes.',
         contre: 'Le risque est de creuser les inégalités entre établissements favorisés et défavorisés et de favoriser le clientélisme dans le recrutement local des professeurs.',
         ecoW: 0.75, socW: -0.1,
-        positions: { JM: 1, FR: 1, RG: 2, DB: 1, GA: 4, EP: 4, BR: 5, DL: 5, ML: 2, EZ: 4, NP: null, SD: null }
+        subCurrent: 'Libéralisme',
+        whoDecides: { level: 'Parlement & Ministère', text: 'Modifier le statut de recrutement des professeurs exige une réforme du statut de la fonction publique d’État.' },
+        scale: { label: '≈ 60 000 écoles/collèges/lycées', text: 'L’Éducation nationale est le premier employeur de France avec plus de 1,1 million d’agents.' },
+        positions: { JM: 1, FR: 1, RG: 2, DB: 1, GA: 4, EP: 4, BR: 5, DL: 5, ML: 2, EZ: 4 }
       },
       { id: 'q19', category: 'Éducation & Jeunesse', text: 'Il faut augmenter massivement le salaire des enseignants sans condition d’heures supplémentaires.',
         contexte: 'L’Éducation nationale traverse une crise d’attractivité durable, liée notamment à des salaires inférieurs à la moyenne des pays comparables de l’OCDE.',
@@ -488,7 +582,10 @@
         pour: 'Une revalorisation sans condition est indispensable pour attirer de nouveau les jeunes diplômés et retenir les enseignants expérimentés. Elle améliore la qualité de l’enseignement sur le long terme.',
         contre: 'Revaloriser uniformément près de 850 000 fonctionnaires crée une dépense publique permanente très lourde. Certains préfèrent rémunérer prioritairement le mérite ou l’exercice en zone difficile.',
         ecoW: -0.75, socW: 0.35,
-        positions: { JM: 5, FR: 5, RG: 4, DB: 4, GA: 2, EP: 2, BR: 1, DL: 1, ML: 3, EZ: 2, NP: null, SD: null }
+        subCurrent: 'Social-démocratie',
+        whoDecides: { level: 'Parlement français', text: 'Le point d’indice et la grille salariale des enseignants sont financés par le budget annuel de l’État.' },
+        scale: { label: '≈ 850 000 professeurs', text: 'Une hausse moyenne de 10 % des salaires enseignants représente environ 4 à 5 Md€ supplémentaires par an.' },
+        positions: { JM: 5, FR: 5, RG: 4, DB: 4, GA: 2, EP: 2, BR: 1, DL: 1, ML: 3, EZ: 2 }
       },
       { id: 'q20', category: 'Éducation & Jeunesse', text: 'Il faut rétablir des groupes de niveau stricts au collège en français et en mathématiques.',
         contexte: 'La baisse des scores français dans les enquêtes internationales (PISA) relance le débat sur le modèle du collège unique hétérogène.',
@@ -496,7 +593,10 @@
         pour: 'Regrouper les élèves selon leur niveau réel permet un enseignement plus efficace : les élèves en difficulté bénéficient d’un rythme adapté sans freiner les plus avancés.',
         contre: 'De nombreuses études pédagogiques alertent sur l’effet de stigmatisation des groupes faibles et la perte d’émulation collective offerte par la mixité scolaire.',
         ecoW: 0.25, socW: -0.7,
-        positions: { JM: 1, FR: 1, RG: 1, DB: 1, GA: 5, EP: 4, BR: 5, DL: 5, ML: 4, EZ: 5, NP: null, SD: null }
+        subCurrent: 'Conservatisme',
+        whoDecides: { level: 'Ministère (arrêté)', text: 'L’organisation interne des classes et des groupes au collège se décide par arrêté du ministre de l’Éducation nationale.' },
+        scale: { label: '≈ 3,4 M de collégiens', text: 'La réforme concerne près de 7 000 collèges publics et privés sous contrat en France.' },
+        positions: { JM: 1, FR: 1, RG: 1, DB: 1, GA: 5, EP: 4, BR: 5, DL: 5, ML: 4, EZ: 5 }
       },
 
       // 5. Écologie & Énergie (6)
@@ -506,7 +606,10 @@
         pour: 'Le nucléaire fournit une électricité abondante, pilotable et très faiblement émettrice de CO2. Il assure la souveraineté énergétique française face au gaz et au pétrole importés.',
         contre: 'La construction de nouveaux réacteurs exige des investissements colossaux, des délais très longs et laisse ouverte la question de la gestion des déchets radioactifs sur des millénaires.',
         ecoW: 0.35, socW: -0.45,
-        positions: { JM: 1, FR: 5, RG: 3, DB: 1, GA: 5, EP: 5, BR: 5, DL: 5, ML: 5, EZ: 5, NP: null, SD: null },
+        subCurrent: 'Souverainisme',
+        whoDecides: { level: 'Parlement & Gouvernement', text: 'Le mix énergétique français est fixé par la Programmation pluriannuelle de l’énergie (PPE) votée ou validée au niveau national.' },
+        scale: { label: '≈ 65 % de l’électricité', text: 'Le parc nucléaire produit près des deux tiers de l’électricité française ; 6 EPR2 représentent un investissement estimé à plus de 65 Md€.' },
+        positions: { JM: 1, FR: 5, RG: 3, DB: 1, GA: 5, EP: 5, BR: 5, DL: 5, ML: 5, EZ: 5 },
         notes: { DB: 'Défend une sortie progressive du nucléaire au profit de la sobriété et des renouvelables.', FR: 'Soutient pleinement la filière nucléaire publique et les emplois industriels associés.' }
       },
       { id: 'q22', category: 'Écologie & Énergie', text: 'Il faut accélérer le déploiement des éoliennes et des panneaux solaires partout en France.',
@@ -515,7 +618,10 @@
         pour: 'Le solaire et l’éolien se déploient beaucoup plus rapidement que de nouvelles centrales nucléaires et leur coût de production a chuté. Ils diversifient le mix énergétique national.',
         contre: 'Leur production est intermittente et oblige à maintenir des centrales à gaz de secours ou des réseaux électriques coûteux. Les éoliennes sont vivement contestées dans certains territoires ruraux.',
         ecoW: -0.4, socW: 0.65,
-        positions: { JM: 5, FR: 4, RG: 5, DB: 5, GA: 4, EP: 3, BR: 2, DL: 2, ML: 1, EZ: 1, NP: null, SD: null },
+        subCurrent: 'Écologie politique',
+        whoDecides: { level: 'État & Communes', text: 'Les objectifs généraux sont européens et nationaux, mais l’implantation précise dépend de l’avis des maires et des préfectures.' },
+        scale: { label: '≈ 15 % de l’électricité', text: 'L’éolien et le solaire réunis couvrent environ 15 % de la production électrique française (auxquels s’ajoute l’hydraulique ≈ 12 %).' },
+        positions: { JM: 5, FR: 4, RG: 5, DB: 5, GA: 4, EP: 3, BR: 2, DL: 2, ML: 1, EZ: 1 },
         notes: { ML: 'S’oppose au déploiement massif des éoliennes terrestres au nom de la protection des paysages.' }
       },
       { id: 'q23', category: 'Écologie & Énergie', text: 'Il faut interdire la vente de voitures neuves à moteur thermique dès 2035.',
@@ -524,7 +630,10 @@
         pour: 'Cette date butoir donne de la visibilité aux constructeurs pour investir massivement dans les batteries et l’électrique. Elle réduit durablement la pollution de l’air et notre dépendance au pétrole.',
         contre: 'Le prix élevé des véhicules électriques pénalise les ménages modestes et ruraux qui dépendent de leur voiture. La transition risque aussi de détruire des emplois dans la sous-traitance automobile.',
         ecoW: -0.45, socW: 0.6,
-        positions: { JM: 4, FR: 2, RG: 4, DB: 5, GA: 3, EP: 3, BR: 1, DL: 1, ML: 1, EZ: 1, NP: null, SD: null }
+        subCurrent: 'Écologie politique',
+        whoDecides: { level: 'Union européenne', text: 'L’interdiction des moteurs thermiques neufs en 2035 est un règlement européen adopté à la majorité qualifiée par les 27 États.' },
+        scale: { label: '≈ 32 % des émissions CO₂', text: 'Les transports sont le premier secteur émetteur de gaz à effet de serre en France, loin devant l’agriculture et l’industrie.' },
+        positions: { JM: 4, FR: 2, RG: 4, DB: 5, GA: 3, EP: 3, BR: 1, DL: 1, ML: 1, EZ: 1 }
       },
       { id: 'q24', category: 'Écologie & Énergie', text: 'Il faut maintenir et étendre les zones à faibles émissions (ZFE) dans les grandes villes.',
         contexte: 'La pollution aux particules fines cause des dizaines de milliers de décès prématurés chaque année, mais restreindre l’accès aux métropoles crée de vives tensions.',
@@ -532,7 +641,10 @@
         pour: 'Les ZFE améliorent concrètement la qualité de l’air respiré par des millions d’urbains et réduisent les maladies respiratoires. Elles incitent au développement des transports en commun.',
         contre: 'Elles sont perçues comme une mesure socialement injuste qui interdit aux travailleurs modestes de se rendre en ville avec leur ancien véhicule faute de moyens pour en changer.',
         ecoW: -0.35, socW: 0.55,
-        positions: { JM: 2, FR: 1, RG: 3, DB: 5, GA: 3, EP: 3, BR: 1, DL: 1, ML: 1, EZ: 1, NP: null, SD: null }
+        subCurrent: 'Écologie politique',
+        whoDecides: { level: 'État & Métropoles', text: 'La loi nationale impose le principe des ZFE, mais les métropoles locales décident des dérogations et du calendrier.' },
+        scale: { label: '≈ 40 000 décès/an', text: 'Santé publique France estime à environ 40 000 le nombre de décès prématurés liés aux particules fines chaque année.' },
+        positions: { JM: 2, FR: 1, RG: 3, DB: 5, GA: 3, EP: 3, BR: 1, DL: 1, ML: 1, EZ: 1 }
       },
       { id: 'q25', category: 'Écologie & Énergie', text: 'Il faut réduire fortement les taxes sur les carburants pour soulager les automobilistes.',
         contexte: 'Le prix à la pompe est un sujet social très sensible qui oppose soutien immédiat aux ménages ruraux et objectifs climatiques.',
@@ -540,8 +652,10 @@
         pour: 'Baisser la fiscalité redonne immédiatement du pouvoir d’achat aux millions de Français obligés d’utiliser leur voiture pour travailler. Cela soutient aussi les artisans et transporteurs.',
         contre: 'Une baisse générale coûte plus de 10 Md€ par an au budget de l’État et bénéficie surtout aux plus gros rouleurs. Elle freine l’incitation financière à passer à des mobilités décarbonées.',
         ecoW: 0.4, socW: -0.45,
-        positions: { JM: 2, FR: 3, RG: 1, DB: 1, GA: 1, EP: 1, BR: 3, DL: 4, ML: 5, EZ: 5, NP: 4, SD: null },
-        notes: { NP: 'Propose la mise en place d’une TICPE flottante pour amortir les hausses de prix.' }
+        subCurrent: 'Libéralisme',
+        whoDecides: { level: 'Parlement & UE', text: 'La France fixe sa fiscalité carburant au Parlement, dans le respect d’un taux plancher européen sur la TVA et les accises.' },
+        scale: { label: '≈ 40 Md€/an de recettes', text: 'La TICPE et la TVA sur les carburants rapportent environ 40 Md€ par an à l’État et aux collectivités.' },
+        positions: { JM: 2, FR: 3, RG: 1, DB: 1, GA: 1, EP: 1, BR: 3, DL: 4, ML: 5, EZ: 5 }
       },
       { id: 'q55', category: 'Écologie & Énergie', text: 'Il faut interdire définitivement l’usage du glyphosate et des pesticides de synthèse les plus controversés.',
         contexte: 'La préservation de la biodiversité et de la santé publique se heurte aux besoins de rendement et à la concurrence agricole européenne.',
@@ -549,7 +663,10 @@
         pour: 'Interdire ces produits protège les nappes phréatiques, les insectes pollinisateurs et la santé des agriculteurs et riverains.',
         contre: 'Sans solution alternative économiquement viable, une interdiction unilatérale en France risquerait d’accélérer les importations de produits traités à l’étranger.',
         ecoW: -0.55, socW: 0.65,
-        positions: { JM: 5, FR: 4, RG: 5, DB: 5, GA: 2, EP: 2, BR: 1, DL: 1, ML: 1, EZ: 1, NP: null, SD: null }
+        subCurrent: 'Écologie politique',
+        whoDecides: { level: 'Union européenne & ANSES', text: 'L’autorisation des substances actives se décide au niveau européen ; chaque État peut ensuite restreindre certains usages.' },
+        scale: { label: '≈ 65 000 tonnes/an', text: 'La France reste l’un des principaux utilisateurs européens de produits phytosanitaires agricoles.' },
+        positions: { JM: 5, FR: 4, RG: 5, DB: 5, GA: 2, EP: 2, BR: 1, DL: 1, ML: 1, EZ: 1 }
       },
 
       // 6. Sécurité & Justice (6)
@@ -559,7 +676,10 @@
         pour: 'Elles renforcent la dissuasion pénale et envoient un signal ferme face au sentiment d’impunité ressenti par une partie de la population et des victimes.',
         contre: 'Elles portent atteinte à l’indépendance du juge qui ne peut plus adapter la peine à la gravité précise des faits. Elles aggravent aussi la surpopulation carcérale.',
         ecoW: 0.25, socW: -0.9,
-        positions: { JM: 1, FR: 1, RG: 1, DB: 1, GA: 3, EP: 3, BR: 5, DL: 5, ML: 5, EZ: 5, NP: null, SD: null }
+        subCurrent: 'Conservatisme',
+        whoDecides: { level: 'Parlement français', text: 'Le Code pénal relève de la loi nationale, mais le Conseil constitutionnel veille au principe d’individualisation des peines.' },
+        scale: { label: '≈ 125 % occupation', text: 'La France compte plus de 78 000 détenus pour environ 62 000 places opérationnelles.' },
+        positions: { JM: 1, FR: 1, RG: 1, DB: 1, GA: 3, EP: 3, BR: 5, DL: 5, ML: 5, EZ: 5 }
       },
       { id: 'q27', category: 'Sécurité & Justice', text: 'Il faut construire au moins 15 000 nouvelles places de prison rapidement.',
         contexte: 'Les établissements pénitentiaires français connaissent une surpopulation chronique qui dégrade les conditions de détention et de travail des surveillants.',
@@ -567,7 +687,10 @@
         pour: 'Construire de nouvelles places permet d’exécuter réellement les peines prononcées par la justice et d’offrir une cellule individuelle digne à chaque détenu.',
         contre: 'La construction et l’exploitation de prisons coûtent extrêmement cher. De nombreux criminologues privilégient le développement des peines alternatives pour mieux prévenir la récidive.',
         ecoW: 0.25, socW: -0.8,
-        positions: { JM: 1, FR: 2, RG: 2, DB: 1, GA: 4, EP: 4, BR: 5, DL: 5, ML: 5, EZ: 5, NP: null, SD: null }
+        subCurrent: 'Conservatisme',
+        whoDecides: { level: 'Parlement & Gouvernement', text: 'La programmation immobilière pénitentiaire dépend des lois de programmation de la justice et du budget de l’État.' },
+        scale: { label: '≈ 4 à 5 Md€', text: 'Une place de prison coûte environ 250 000 à 350 000 € à construire, hors coûts de fonctionnement annuels.' },
+        positions: { JM: 1, FR: 2, RG: 2, DB: 1, GA: 4, EP: 4, BR: 5, DL: 5, ML: 5, EZ: 5 }
       },
       { id: 'q28', category: 'Sécurité & Justice', text: 'Il faut légaliser et encadrer le cannabis pour les adultes.',
         contexte: 'La France applique l’une des législations les plus répressives d’Europe tout en enregistrant l’un des taux de consommation les plus élevés.',
@@ -575,7 +698,10 @@
         pour: 'Un monopole public encadré permettrait d’assécher financièrement les réseaux de trafiquants, de contrôler la qualité du produit et de dégager des recettes fiscales pour la prévention.',
         contre: 'La légalisation risque de banaliser un produit nocif pour le cerveau des jeunes et d’augmenter le nombre de consommateurs réguliers et d’accidents de la route.',
         ecoW: -0.25, socW: 0.85,
-        positions: { JM: 5, FR: 2, RG: 4, DB: 5, GA: 1, EP: 2, BR: 1, DL: 1, ML: 1, EZ: 1, NP: null, SD: null }
+        subCurrent: 'Progressisme',
+        whoDecides: { level: 'Parlement français', text: 'La légalisation ou dépénalisation du cannabis relève d’une loi votée par le Parlement (comme l’a fait l’Allemagne en 2024).' },
+        scale: { label: '≈ 2 à 3 Md€/an potentiels', text: 'Selon le Conseil d’analyse économique, un monopole encadré pourrait générer près de 2,5 Md€ de recettes fiscales par an.' },
+        positions: { JM: 5, FR: 2, RG: 4, DB: 5, GA: 1, EP: 2, BR: 1, DL: 1, ML: 1, EZ: 1 }
       },
       { id: 'q29', category: 'Sécurité & Justice', text: 'Il faut supprimer la majorité pénale différenciée et juger les mineurs de 16 ans comme des adultes.',
         contexte: 'La question de la réponse pénale face aux violences commises par des adolescents revient régulièrement dans le débat public.',
@@ -583,7 +709,10 @@
         pour: 'Appliquer des sanctions d’adulte permet une réponse plus dissuasive et responsabilise davantage les auteurs de délits graves ou répétés.',
         contre: 'La justice des mineurs repose sur la primauté de l’éducatif sur le répressif afin d’éviter l’enfermement précoce qui favorise la récidive durable.',
         ecoW: 0.2, socW: -0.9,
-        positions: { JM: 1, FR: 1, RG: 1, DB: 1, GA: 2, EP: 2, BR: 4, DL: 4, ML: 5, EZ: 5, NP: null, SD: null }
+        subCurrent: 'Conservatisme',
+        whoDecides: { level: 'Parlement & Constitution', text: 'Le Conseil constitutionnel reconnaît l’atténuation de la responsabilité pénale des mineurs comme un principe fondamental.' },
+        scale: { label: '≈ 800 mineurs détenus', text: 'Les mineurs représentent environ 1 % de la population carcérale totale en France.' },
+        positions: { JM: 1, FR: 1, RG: 1, DB: 1, GA: 2, EP: 2, BR: 4, DL: 4, ML: 5, EZ: 5 }
       },
       { id: 'q30', category: 'Sécurité & Justice', text: 'Il faut rétablir une police de proximité présente au quotidien dans tous les quartiers.',
         contexte: 'Les liens entre forces de l’ordre et habitants se sont tendus dans plusieurs quartiers, posant la question des méthodes de sécurisation.',
@@ -591,7 +720,10 @@
         pour: 'Des policiers connus et présents à pied améliorent la confiance des citoyens, désamorcent les tensions avant qu’elles n’éclatent et facilitent le renseignement local.',
         contre: 'Ce modèle exige des effectifs importants et dédiés ; ses détracteurs estiment que la priorité doit aller à l’interpellation ferme et aux enquêtes judiciaires.',
         ecoW: -0.45, socW: 0.45,
-        positions: { JM: 5, FR: 5, RG: 4, DB: 4, GA: 3, EP: 3, BR: 2, DL: 2, ML: 2, EZ: 1, NP: null, SD: null }
+        subCurrent: 'Social-démocratie',
+        whoDecides: { level: 'Gouvernement (Intérieur)', text: 'La doctrine d’emploi et l’organisation territoriale de la police nationale relèvent du ministère de l’Intérieur.' },
+        scale: { label: '≈ 150 000 policiers', text: 'La police nationale compte environ 150 000 agents (hors gendarmerie et polices municipales).' },
+        positions: { JM: 5, FR: 5, RG: 4, DB: 4, GA: 3, EP: 3, BR: 2, DL: 2, ML: 2, EZ: 1 }
       },
       { id: 'q56', category: 'Sécurité & Justice', text: 'Il faut généraliser la vidéosurveillance algorithmique dans l’espace public pour détecter les comportements suspects.',
         contexte: 'Après son expérimentation lors des Jeux olympiques de Paris 2024, la question de la pérennisation de ces outils de sécurité divise fortement.',
@@ -599,7 +731,10 @@
         pour: 'Ces outils aident les forces de l’ordre à repérer plus rapidement des bagages abandonnés, des mouvements de foule ou des violences dans les gares et rues.',
         contre: 'Les défenseurs des libertés craignent une dérive vers une surveillance de masse permanente et un affaiblissement de la vie privée.',
         ecoW: 0.3, socW: -0.75,
-        positions: { JM: 1, FR: 1, RG: 1, DB: 1, GA: 4, EP: 4, BR: 5, DL: 4, ML: 5, EZ: 5, NP: null, SD: null }
+        subCurrent: 'Conservatisme',
+        whoDecides: { level: 'Parlement & UE (AI Act)', text: 'La pérennisation relève d’une loi nationale, mais doit respecter le règlement européen sur l’IA (AI Act).' },
+        scale: { label: '> 85 000 caméras publiques', text: 'Les communes françaises exploitent déjà plus de 85 000 caméras de vidéoprotection.' },
+        positions: { JM: 1, FR: 1, RG: 1, DB: 1, GA: 4, EP: 4, BR: 5, DL: 4, ML: 5, EZ: 5 }
       },
 
       // 7. Immigration & Nationalité (6)
@@ -609,7 +744,10 @@
         pour: 'Passer au droit du sang exclusif ou à la demande volontaire fait de la nationalité française un engagement conscient et limite l’attractivité migratoire.',
         contre: 'Supprimer le droit du sol rompt avec l’histoire républicaine d’intégration et risque de créer des générations d’enfants nés et éduqués en France sans droits citoyens.',
         ecoW: 0.2, socW: -0.95,
-        positions: { JM: 1, FR: 1, RG: 1, DB: 1, GA: 1, EP: 2, BR: 4, DL: 4, ML: 5, EZ: 5, NP: null, SD: null }
+        subCurrent: 'Souverainisme',
+        whoDecides: { level: 'Parlement / Référendum', text: 'Le droit de la nationalité figure dans le Code civil, mais une suppression totale est débattue au regard des principes constitutionnels.' },
+        scale: { label: '≈ 25 000 acquisitions/an', text: 'Le droit du sol automatique concerne une minorité des quelque 100 000 acquisitions de la nationalité française par an.' },
+        positions: { JM: 1, FR: 1, RG: 1, DB: 1, GA: 1, EP: 2, BR: 4, DL: 4, ML: 5, EZ: 5 }
       },
       { id: 'q32', category: 'Immigration & Nationalité', text: 'Il faut fixer des quotas annuels stricts d’immigration légale votés par le Parlement.',
         contexte: 'L’idée d’un plafond chiffré annuel vise à associer directement les députés et sénateurs à la politique d’accueil.',
@@ -617,7 +755,10 @@
         pour: 'Des quotas annuels permettent d’adapter précisément le nombre de titres de séjour aux capacités locales d’accueil, de logement et d’emploi.',
         contre: 'Les flux familiaux, étudiants ou liés au droit d’asile relèvent de droits fondamentaux qui ne peuvent être plafonnés arbitrairement par la loi.',
         ecoW: 0.2, socW: -0.85,
-        positions: { JM: 1, FR: 1, RG: 1, DB: 1, GA: 3, EP: 3, BR: 5, DL: 5, ML: 5, EZ: 5, NP: null, SD: null }
+        subCurrent: 'Souverainisme',
+        whoDecides: { level: 'Parlement & Constitution', text: 'Les quotas sur l’immigration économique sont possibles, mais pas sur le droit d’asile ni la vie familiale sans révision constitutionnelle.' },
+        scale: { label: '≈ 320 000 premiers titres/an', text: 'La France délivre environ 320 000 premiers titres de séjour par an (étudiants, travail, famille, humanitaire).' },
+        positions: { JM: 1, FR: 1, RG: 1, DB: 1, GA: 3, EP: 3, BR: 5, DL: 5, ML: 5, EZ: 5 }
       },
       { id: 'q33', category: 'Immigration & Nationalité', text: 'Il faut régulariser largement les travailleurs sans-papiers occupant des emplois en tension.',
         contexte: 'Des secteurs clés comme la restauration, le bâtiment ou l’aide à la personne font face à une pénurie persistante de main-d’œuvre.',
@@ -625,7 +766,10 @@
         pour: 'Régulariser ces travailleurs répond aux besoins immédiats des entreprises, augmente les cotisations sociales et protège ces salariés contre l’exploitation illégale.',
         contre: 'Certains responsables redoutent un « appel d’air » qui encouragerait de nouvelles entrées irrégulières sur le territoire français.',
         ecoW: -0.45, socW: 0.85,
-        positions: { JM: 5, FR: 4, RG: 4, DB: 4, GA: 2, EP: 2, BR: 1, DL: 1, ML: 1, EZ: 1, NP: null, SD: null }
+        subCurrent: 'Progressisme',
+        whoDecides: { level: 'Parlement & Préfets', text: 'Les critères de régularisation par le travail sont définis par la loi nationale et appliqués au cas par cas par les préfectures.' },
+        scale: { label: '≈ 300 000 postes vacants', text: 'Des centaines de milliers d’offres d’emploi restent non pourvues dans le BTP, la santé, l’hôtellerie et les services.' },
+        positions: { JM: 5, FR: 4, RG: 4, DB: 4, GA: 2, EP: 2, BR: 1, DL: 1, ML: 1, EZ: 1 }
       },
       { id: 'q34', category: 'Immigration & Nationalité', text: 'Il faut supprimer l’Aide médicale d’État (AME) et la limiter aux seules urgences vitales.',
         contexte: 'L’AME finance les soins des étrangers en situation irrégulière présents en France de manière continue.',
@@ -633,7 +777,10 @@
         pour: 'Limiter la prise en charge aux urgences vitales réduit les dépenses publiques et envoie un signal de fermeté contre l’immigration irrégulière.',
         contre: 'Les professionnels de santé alertent sur le risque de propagation d’épidémies et sur la saturation coûteuse des services d’urgences hospitalières.',
         ecoW: 0.35, socW: -0.9,
-        positions: { JM: 1, FR: 1, RG: 1, DB: 1, GA: 2, EP: 2, BR: 5, DL: 4, ML: 5, EZ: 5, NP: null, SD: null }
+        subCurrent: 'Conservatisme',
+        whoDecides: { level: 'Parlement français', text: 'L’existence et le périmètre de l’AME sont fixés chaque année dans le projet de loi de finances (PLF).' },
+        scale: { label: '≈ 1,2 Md€/an', text: 'L’AME représente environ 0,5 % des dépenses totales de l’Assurance maladie en France.' },
+        positions: { JM: 1, FR: 1, RG: 1, DB: 1, GA: 2, EP: 2, BR: 5, DL: 4, ML: 5, EZ: 5 }
       },
       { id: 'q35', category: 'Immigration & Nationalité', text: 'Il faut organiser un référendum national pour durcir la politique migratoire.',
         contexte: 'Le recours au référendum permettrait de consulter directement les Français mais soulève des débats constitutionnels.',
@@ -641,7 +788,10 @@
         pour: 'Consulter directement les citoyens permettrait de trancher démocratiquement un sujet majeur et de légitimer les réformes adoptées.',
         contre: 'Un référendum binaire (oui/non) risque de polariser le débat public sans résoudre les contraintes juridiques européennes et internationales.',
         ecoW: 0.15, socW: -0.85,
-        positions: { JM: 1, FR: 1, RG: 1, DB: 1, GA: 2, EP: 3, BR: 5, DL: 4, ML: 5, EZ: 5, NP: null, SD: null }
+        subCurrent: 'Souverainisme',
+        whoDecides: { level: 'Révision constitutionnelle', text: 'Pour soumettre l’immigration à référendum, il faut d’abord réviser l’article 11 de la Constitution (Congrès ou référendum).' },
+        scale: { label: '9 référendums sous la Ve', text: 'Aucun référendum national n’a eu lieu en France depuis 2005 (traité constitutionnel européen).' },
+        positions: { JM: 1, FR: 1, RG: 1, DB: 1, GA: 2, EP: 3, BR: 5, DL: 4, ML: 5, EZ: 5 }
       },
       { id: 'q57', category: 'Immigration & Nationalité', text: 'Il faut conditionner l’aide au développement versée par la France à la coopération des pays tiers sur les expulsions (OQTF).',
         contexte: 'Moins de 10 % des obligations de quitter le territoire français (OQTF) sont exécutées, souvent faute de laissez-passer consulaires.',
@@ -649,7 +799,10 @@
         pour: 'Conditionner les aides et les visas crée un levier diplomatique concret pour obliger les pays d’origine à reprendre leurs ressortissants.',
         contre: 'Couper l’aide humanitaire ou éducative pénalise des populations pauvres et peut aggraver les crises économiques qui poussent à l’émigration.',
         ecoW: 0.25, socW: -0.8,
-        positions: { JM: 1, FR: 1, RG: 1, DB: 1, GA: 4, EP: 4, BR: 5, DL: 5, ML: 5, EZ: 5, NP: null, SD: null }
+        subCurrent: 'Souverainisme',
+        whoDecides: { level: 'Gouvernement & Diplomatie', text: 'La France gère ses accords bilatéraux de visas et son aide publique au développement (APD) via le ministère des Affaires étrangères.' },
+        scale: { label: '≈ 15 Md€/an d’APD', text: 'L’aide publique au développement française représente environ 0,5 % du revenu national brut.' },
+        positions: { JM: 1, FR: 1, RG: 1, DB: 1, GA: 4, EP: 4, BR: 5, DL: 5, ML: 5, EZ: 5 }
       },
 
       // 8. Europe & International (6)
@@ -659,8 +812,10 @@
         pour: 'Affirmer la primauté nationale garantit que le dernier mot appartient toujours au Parlement élu par les citoyens français.',
         contre: 'Remettre en cause la primauté du droit européen fragiliserait le marché unique, la libre circulation et la crédibilité internationale de la France.',
         ecoW: 0.1, socW: -0.8,
-        positions: { JM: 4, FR: 4, RG: 1, DB: 1, GA: 1, EP: 1, BR: 3, DL: 3, ML: 5, EZ: 5, NP: 4, SD: null },
-        notes: { NP: 'Défend la souveraineté énergétique, alimentaire, militaire et monétaire sans prôner une sortie immédiate de l’UE.' }
+        subCurrent: 'Souverainisme',
+        whoDecides: { level: 'Révision constitutionnelle', text: 'Revenir sur l’article 55 et l’article 88-1 de la Constitution exigerait une révision constitutionnelle ou une sortie des traités européens.' },
+        scale: { label: '27 États membres', text: 'La primauté du droit européen est reconnue depuis les arrêts de la Cour de justice européenne de 1964.' },
+        positions: { JM: 4, FR: 4, RG: 1, DB: 1, GA: 1, EP: 1, BR: 3, DL: 3, ML: 5, EZ: 5 }
       },
       { id: 'q37', category: 'Europe & International', text: 'Il faut créer une véritable défense européenne commune avec un commandement intégré.',
         contexte: 'Les tensions géopolitiques en Europe de l’Est relancent l’idée d’une autonomie stratégique européenne complémentaire ou distincte de l’OTAN.',
@@ -668,7 +823,10 @@
         pour: 'Mutualiser les industries de défense et les budgets permettrait à l’Europe de peser militairement face aux grandes puissances.',
         contre: 'La France risque de perdre la maîtrise souveraine de son armée et de sa dissuasion nucléaire au profit d’intérêts divergents entre États membres.',
         ecoW: 0.1, socW: 0.65,
-        positions: { JM: 1, FR: 1, RG: 5, DB: 3, GA: 5, EP: 4, BR: 2, DL: 2, ML: 1, EZ: 1, NP: null, SD: null }
+        subCurrent: 'Progressisme',
+        whoDecides: { level: 'Union européenne (unanimité)', text: 'La politique de défense commune relève de l’unanimité des 27 États membres de l’Union européenne.' },
+        scale: { label: '≈ 2 % du PIB français', text: 'Le budget français de la Défense dépasse 50 Md€ par an, et la France reste la seule puissance nucléaire de l’UE.' },
+        positions: { JM: 1, FR: 1, RG: 5, DB: 3, GA: 5, EP: 4, BR: 2, DL: 2, ML: 1, EZ: 1 }
       },
       { id: 'q38', category: 'Europe & International', text: 'Il faut sortir du marché européen de l’électricité pour revenir à des tarifs nationaux.',
         contexte: 'Le mécanisme européen d’indexation marginale fait fortement monter les prix de l’électricité lorsque le gaz est cher.',
@@ -676,7 +834,10 @@
         pour: 'Sortir de ce marché permettrait aux ménages et usines français de payer directement le coût réel, beaucoup plus bas, de l’électricité nucléaire nationale.',
         contre: 'Les interconnexions européennes sont vitales pour éviter les coupures lors des vagues de froid hivernales ou des maintenances du parc nucléaire.',
         ecoW: -0.4, socW: -0.35,
-        positions: { JM: 5, FR: 5, RG: 3, DB: 3, GA: 2, EP: 2, BR: 4, DL: 3, ML: 5, EZ: 5, NP: null, SD: null }
+        subCurrent: 'Souverainisme',
+        whoDecides: { level: 'Union européenne & État', text: 'La sortie du marché unique de l’électricité nécessiterait une renégociation des directives européennes ou un bras de fer juridique.' },
+        scale: { label: '1er exportateur européen', text: 'La France est redevenue en 2024-2025 le premier pays exportateur net d’électricité en Europe.' },
+        positions: { JM: 5, FR: 5, RG: 3, DB: 3, GA: 2, EP: 2, BR: 4, DL: 3, ML: 5, EZ: 5 }
       },
       { id: 'q39', category: 'Europe & International', text: 'Il faut stopper tout nouvel accord de libre-échange européen (comme le Mercosur).',
         contexte: 'La concurrence de produits agricoles importés ne respectant pas les mêmes normes environnementales alimente la colère du monde agricole.',
@@ -684,7 +845,10 @@
         pour: 'Stopper ces accords protège la souveraineté alimentaire française, les revenus des agriculteurs et réduit l’empreinte carbone liée aux transports.',
         contre: 'Les accords commerciaux ouvrent aussi des débouchés majeurs à l’exportation pour l’industrie aéronautique, le luxe et les vins et spiritueux français.',
         ecoW: -0.5, socW: -0.25,
-        positions: { JM: 5, FR: 5, RG: 4, DB: 5, GA: 3, EP: 2, BR: 4, DL: 3, ML: 5, EZ: 5, NP: null, SD: null }
+        subCurrent: 'Souverainisme',
+        whoDecides: { level: 'Union européenne', text: 'La politique commerciale est une compétence exclusive de l’UE ; la France peut tenter de bâtir une minorité de blocage au Conseil.' },
+        scale: { label: '≈ 40 accords UE actifs', text: 'L’Union européenne dispose de plus de 40 accords commerciaux couvrant plus de 70 pays dans le monde.' },
+        positions: { JM: 5, FR: 5, RG: 4, DB: 5, GA: 3, EP: 2, BR: 4, DL: 3, ML: 5, EZ: 5 }
       },
       { id: 'q40', category: 'Europe & International', text: 'La France doit maintenir un soutien militaire et financier massif à l’Ukraine dans la durée.',
         contexte: 'Le soutien européen face à l’invasion russe pose la question des ressources budgétaires et de la stratégie de paix sur le continent.',
@@ -692,7 +856,10 @@
         pour: 'Soutenir l’Ukraine défend le droit international, l’intangibilité des frontières et empêche une déstabilisation plus large de l’Union européenne.',
         contre: 'Certains estiment que l’aide militaire prolongée comporte un risque d’escalade et qu’il faut concentrer l’effort diplomatique sur un cessez-le-feu négocié.',
         ecoW: 0.0, socW: 0.55,
-        positions: { JM: 2, FR: 2, RG: 5, DB: 4, GA: 5, EP: 5, BR: 4, DL: 4, ML: 2, EZ: 2, NP: null, SD: null }
+        subCurrent: 'Progressisme',
+        whoDecides: { level: 'Président de la République', text: 'En vertu de l’article 15 de la Constitution, le Président est le chef des armées et dirige la politique étrangère.' },
+        scale: { label: '> 3 Md€/an engagés', text: 'La France engage plusieurs milliards d’euros par an en aide militaire bilatérale et via sa contribution à la Facilité européenne.' },
+        positions: { JM: 2, FR: 2, RG: 5, DB: 4, GA: 5, EP: 5, BR: 4, DL: 4, ML: 2, EZ: 2 }
       },
       { id: 'q58', category: 'Europe & International', text: 'Il faut mettre en place des droits de douane européens stricts (taxe carbone aux frontières élargie) contre les produits extra-européens.',
         contexte: 'La concurrence industrielle de la Chine et des États-Unis fragilise les usines européennes soumises à des normes sociales et climatiques plus strictes.',
@@ -700,7 +867,10 @@
         pour: 'Des droits de douane rééquilibrent la concurrence internationale, protègent l’emploi industriel et incitent à produire plus proprement.',
         contre: 'Des mesures protectionnistes risquent de déclencher des guerres commerciales et de faire monter le prix des produits importés pour les consommateurs.',
         ecoW: -0.45, socW: 0.0,
-        positions: { JM: 4, FR: 5, RG: 5, DB: 5, GA: 4, EP: 3, BR: 4, DL: 2, ML: 5, EZ: 4, NP: null, SD: null }
+        subCurrent: 'Écologie politique',
+        whoDecides: { level: 'Union européenne', text: 'Les tarifs douaniers communs aux frontières extérieures relèvent de la compétence exclusive de l’Union européenne.' },
+        scale: { label: '≈ 10 % empreinte carbone', text: 'Plus d’un tiers des émissions liées à la consommation des Français proviennent de produits importés.' },
+        positions: { JM: 4, FR: 5, RG: 5, DB: 5, GA: 4, EP: 3, BR: 4, DL: 2, ML: 5, EZ: 4 }
       },
 
       // 9. Démocratie & Institutions (6)
@@ -710,8 +880,10 @@
         pour: 'Le RIC renforce la souveraineté populaire, apaise les crises sociales en donnant la parole aux citoyens et oblige les élus à mieux écouter le pays.',
         contre: 'Des référendums fréquents pourraient déstabiliser la cohérence des lois et remettre en cause les droits fondamentaux des minorités.',
         ecoW: -0.3, socW: 0.1,
-        positions: { JM: 5, FR: 4, RG: 3, DB: 4, GA: 1, EP: 1, BR: 1, DL: 2, ML: 5, EZ: 3, NP: 5, SD: null },
-        notes: { NP: 'Soutient le RIC et le recours fréquent au référendum citoyen direct.' }
+        subCurrent: 'Souverainisme',
+        whoDecides: { level: 'Révision constitutionnelle', text: 'Instaurer le RIC nécessite de modifier l’article 11 de la Constitution par le Congrès ou par référendum.' },
+        scale: { label: '700 000 signatures (ex. RIP)', text: 'En Suisse, 50 000 signatures suffisent pour déclencher un référendum facultatif (≈ 1 % du corps électoral).' },
+        positions: { JM: 5, FR: 4, RG: 3, DB: 4, GA: 1, EP: 1, BR: 1, DL: 2, ML: 5, EZ: 3 }
       },
       { id: 'q42', category: 'Démocratie & Institutions', text: 'Il faut passer à la proportionnelle intégrale pour les élections législatives.',
         contexte: 'Le mode de scrutin majoritaire amplifie les victoires mais sous-représente souvent certaines sensibilités politiques à l’Assemblée nationale.',
@@ -719,7 +891,10 @@
         pour: 'La proportionnelle garantit que chaque courant politique dispose d’un nombre de sièges fidèle à son poids réel dans l’électorat.',
         contre: 'Elle rend beaucoup plus difficile la formation de majorités stables et peut provoquer des blocages politiques durables.',
         ecoW: -0.25, socW: 0.2,
-        positions: { JM: 5, FR: 5, RG: 4, DB: 5, GA: 2, EP: 2, BR: 1, DL: 1, ML: 5, EZ: 4, NP: null, SD: null }
+        subCurrent: 'Social-démocratie',
+        whoDecides: { level: 'Parlement français', text: 'Le mode de scrutin législatif n’est pas dans la Constitution : il peut être changé par une simple loi ordinaire.' },
+        scale: { label: '577 députés', text: 'La proportionnelle n’a été utilisée qu’une seule fois sous la Ve République, lors des législatives de 1986.' },
+        positions: { JM: 5, FR: 5, RG: 4, DB: 5, GA: 2, EP: 2, BR: 1, DL: 1, ML: 5, EZ: 4 }
       },
       { id: 'q43', category: 'Démocratie & Institutions', text: 'Il faut convoquer une Assemblée constituante pour passer à une VIe République.',
         contexte: 'La concentration des pouvoirs entre les mains du président de la République sous la Ve République est régulièrement contestée.',
@@ -727,7 +902,10 @@
         pour: 'Une VIe République permettrait de rééquilibrer les pouvoirs en faveur du Parlement, d’abolir le 49.3 et d’inscrire de nouveaux droits sociaux et écologiques.',
         contre: 'Les institutions de la Ve République ont prouvé leur solidité face aux crises ; ouvrir un processus constituant pourrait plonger le pays dans une longue incertitude.',
         ecoW: -0.65, socW: 0.45,
-        positions: { JM: 5, FR: 4, RG: 3, DB: 4, GA: 1, EP: 1, BR: 1, DL: 1, ML: 1, EZ: 1, NP: null, SD: null }
+        subCurrent: 'Progressisme',
+        whoDecides: { level: 'Référendum constituant', text: 'Changer de Constitution implique un référendum direct approuvé par les citoyens français.' },
+        scale: { label: 'Depuis 1958 (68 ans)', text: 'La Ve République est la deuxième plus longue de l’histoire de France après la IIIe République (1870-1940).' },
+        positions: { JM: 5, FR: 4, RG: 3, DB: 4, GA: 1, EP: 1, BR: 1, DL: 1, ML: 1, EZ: 1 }
       },
       { id: 'q44', category: 'Démocratie & Institutions', text: 'Il faut rendre le vote obligatoire et reconnaître pleinement le vote blanc dans les résultats.',
         contexte: 'La progression de l’abstention lors des scrutins nationaux et locaux fragilise la légitimité démocratique des élus.',
@@ -735,7 +913,10 @@
         pour: 'Cette réforme inciterait tous les citoyens à participer au débat public et donnerait une portée politique réelle au refus de choisir entre les candidats.',
         contre: 'Contraindre les citoyens à voter porte atteinte à la liberté individuelle et peut pousser vers des votes de protestation peu réfléchis.',
         ecoW: -0.35, socW: 0.2,
-        positions: { JM: 4, FR: 4, RG: 3, DB: 4, GA: 2, EP: 2, BR: 2, DL: 1, ML: 2, EZ: 2, NP: null, SD: null }
+        subCurrent: 'Social-démocratie',
+        whoDecides: { level: 'Parlement français', text: 'L’obligation de vote et la comptabilisation du vote blanc relèvent du Code électoral (loi ordinaire).' },
+        scale: { label: '≈ 28 % abstention (2022)', text: 'Environ 13 millions d’électeurs inscrits n’ont pas voté au second tour de la présidentielle de 2022.' },
+        positions: { JM: 4, FR: 4, RG: 3, DB: 4, GA: 2, EP: 2, BR: 2, DL: 1, ML: 2, EZ: 2 }
       },
       { id: 'q45', category: 'Démocratie & Institutions', text: 'Il faut réduire fortement le nombre de députés et de sénateurs.',
         contexte: 'Le débat sur le coût et l’efficacité de la représentation nationale refait surface à chaque projet de réforme institutionnelle.',
@@ -743,7 +924,10 @@
         pour: 'Réduire le nombre d’élus permettrait d’accélérer le travail législatif et d’envoyer un signal d’exemplarité budgétaire.',
         contre: 'Les économies réalisées seraient minimes à l’échelle de l’État et la réforme éloignerait physiquement les élus des territoires ruraux.',
         ecoW: 0.55, socW: -0.3,
-        positions: { JM: 1, FR: 1, RG: 1, DB: 1, GA: 4, EP: 4, BR: 4, DL: 5, ML: 4, EZ: 5, NP: null, SD: null }
+        subCurrent: 'Libéralisme',
+        whoDecides: { level: 'Loi organique / Parlement', text: 'Le nombre maximal de parlementaires est inscrit dans la Constitution (article 24) ; sa baisse passe par une loi organique ou révision.' },
+        scale: { label: '925 parlementaires', text: 'La dotation annuelle de l’Assemblée nationale et du Sénat réunis est d’environ 950 M€ par an.' },
+        positions: { JM: 1, FR: 1, RG: 1, DB: 1, GA: 4, EP: 4, BR: 4, DL: 5, ML: 4, EZ: 5 }
       },
       { id: 'q59', category: 'Démocratie & Institutions', text: 'Il faut limiter strictement l’usage de l’article 49.3 à un seul texte budgétaire par an.',
         contexte: 'L’usage répété du 49.3 permet à l’exécutif de faire adopter des lois sans vote lorsqu’il ne dispose pas de majorité absolue à l’Assemblée.',
@@ -751,7 +935,10 @@
         pour: 'Restreindre le 49.3 obligerait le gouvernement à négocier de véritables compromis parlementaires et restaurerait la confiance démocratique.',
         contre: 'Sans cet outil de rationalisation, le risque de blocage budgétaire prolongé (type « shutdown ») augmenterait fortement en l’absence de majorité absolue.',
         ecoW: -0.35, socW: 0.35,
-        positions: { JM: 5, FR: 5, RG: 5, DB: 5, GA: 2, EP: 2, BR: 3, DL: 2, ML: 5, EZ: 3, NP: null, SD: null }
+        subCurrent: 'Progressisme',
+        whoDecides: { level: 'Révision constitutionnelle', text: 'Restreindre l’article 49.3 exige de modifier la Constitution (vote du Congrès aux 3/5e ou référendum).' },
+        scale: { label: '> 110 utilisations (1958)', text: 'L’article 49.3 a été utilisé plus de 110 fois depuis le début de la Ve République.' },
+        positions: { JM: 5, FR: 5, RG: 5, DB: 5, GA: 2, EP: 2, BR: 3, DL: 2, ML: 5, EZ: 3 }
       },
 
       // 10. Société & Services publics (6)
@@ -761,7 +948,10 @@
         pour: 'Légaliser l’aide active à mourir respecte la dignité et le choix des personnes souffrant de maladies incurables sans espoir de guérison.',
         contre: 'Certains soignants craignent des pressions implicites sur les personnes âgées ou fragiles et plaident d’abord pour un accès universel aux soins palliatifs.',
         ecoW: -0.1, socW: 0.85,
-        positions: { JM: 5, FR: 5, RG: 5, DB: 5, GA: 4, EP: 3, BR: 1, DL: 2, ML: 2, EZ: 1, NP: null, SD: null }
+        subCurrent: 'Progressisme',
+        whoDecides: { level: 'Parlement français', text: 'Le cadre de la fin de vie relève de la loi bioéthique et de santé publique votée par le Parlement.' },
+        scale: { label: '≈ 180 000 personnes/an', text: 'Environ 180 000 personnes par an en France nécessitent des soins palliatifs selon la Cour des comptes.' },
+        positions: { JM: 5, FR: 5, RG: 5, DB: 5, GA: 4, EP: 3, BR: 1, DL: 2, ML: 2, EZ: 1 }
       },
       { id: 'q47', category: 'Société & Services publics', text: 'Il faut renationaliser les autoroutes et ouvrir un grand pôle public de l’énergie.',
         contexte: 'Le niveau des péages autoroutiers et des factures énergétiques alimente les critiques contre les concessions accordées au secteur privé.',
@@ -769,8 +959,10 @@
         pour: 'Reprendre le contrôle public permettrait de maîtriser les tarifs de péage et d’orienter les bénéfices vers l’entretien du rail et la transition énergétique.',
         contre: 'Racheter les concessions de manière anticipée coûterait plusieurs dizaines de milliards d’euros en indemnités financières à l’État.',
         ecoW: -0.9, socW: 0.1,
-        positions: { JM: 5, FR: 5, RG: 4, DB: 4, GA: 1, EP: 1, BR: 1, DL: 1, ML: 4, EZ: 2, NP: 5, SD: null },
-        notes: { NP: 'Prône la reprise en main publique des autoroutes et des infrastructures essentielles.' }
+        subCurrent: 'État-providence / Interventionnisme',
+        whoDecides: { level: 'Parlement & Contrats', text: 'Une nationalisation anticipée relève de la loi mais impose le versement d’une indemnité financière aux sociétés concessionnaires.' },
+        scale: { label: '≈ 40 à 50 Md€ de rachat', text: 'La fin naturelle des principales concessions autoroutières est programmée entre 2031 et 2036.' },
+        positions: { JM: 5, FR: 5, RG: 4, DB: 4, GA: 1, EP: 1, BR: 1, DL: 1, ML: 4, EZ: 2 }
       },
       { id: 'q48', category: 'Société & Services publics', text: 'Il faut privatiser l’audiovisuel public (France Télévisions, Radio France).',
         contexte: 'Le financement et l’indépendance éditoriale des médias publics sont régulièrement débattus à l’approche des échéances électorales.',
@@ -778,7 +970,10 @@
         pour: 'La privatisation réduirait significativement les dépenses publiques et mettrait fin à une concurrence financée par l’impôt face aux médias privés.',
         contre: 'Le service public garantit une information indépendante, des programmes culturels et éducatifs accessibles à tous et un maillage territorial unique (France Bleu/régions).',
         ecoW: 0.9, socW: -0.45,
-        positions: { JM: 1, FR: 1, RG: 1, DB: 1, GA: 1, EP: 1, BR: 3, DL: 4, ML: 4, EZ: 5, NP: null, SD: null }
+        subCurrent: 'Libéralisme',
+        whoDecides: { level: 'Parlement français', text: 'Le statut public et le financement de France Télévisions et Radio France sont déterminés par la loi.' },
+        scale: { label: '≈ 4 Md€/an', text: 'Le budget global de l’audiovisuel public représente environ 0,8 % du budget général de l’État.' },
+        positions: { JM: 1, FR: 1, RG: 1, DB: 1, GA: 1, EP: 1, BR: 3, DL: 4, ML: 4, EZ: 5 }
       },
       { id: 'q49', category: 'Société & Services publics', text: 'Il faut imposer des quotas de logements sociaux plus stricts dans toutes les communes.',
         contexte: 'Plus de 2,6 millions de ménages sont en attente d’un logement social, créant de fortes tensions dans les grandes agglomérations.',
@@ -786,7 +981,10 @@
         pour: 'Renforcer les quotas favorise la mixité sociale et permet aux classes populaires et moyennes de se loger à proximité de leur lieu de travail.',
         contre: 'Des objectifs rigides heurtent l’autonomie des maires et se heurtent au manque de foncier disponible ou au coût croissant de la construction.',
         ecoW: -0.75, socW: 0.45,
-        positions: { JM: 5, FR: 5, RG: 4, DB: 5, GA: 2, EP: 2, BR: 1, DL: 1, ML: 2, EZ: 1, NP: null, SD: null }
+        subCurrent: 'Social-démocratie',
+        whoDecides: { level: 'Parlement français', text: 'Les taux obligatoires et les pénalités de la loi SRU sont fixés par la loi nationale sur le logement.' },
+        scale: { label: '≈ 2,6 M de demandes', text: 'La France compte environ 5,3 millions de logements sociaux, soit près de 17 % des résidences principales.' },
+        positions: { JM: 5, FR: 5, RG: 4, DB: 5, GA: 2, EP: 2, BR: 1, DL: 1, ML: 2, EZ: 1 }
       },
       { id: 'q50', category: 'Société & Services publics', text: 'Il faut appliquer une interdiction stricte des signes religieux visibles dans l’espace public.',
         contexte: 'La conception française de la laïcité oppose neutralité stricte de la sphère publique et liberté d’expression religieuse dans la rue.',
@@ -794,7 +992,10 @@
         pour: 'Une interdiction élargie est défendue par certains comme le moyen d’affirmer l’égalité républicaine et de lutter contre les pressions communautaires.',
         contre: 'Dans une démocratie libérale, la laïcité garantit la liberté de conscience des citoyens dans la rue ; seul l’État et ses agents doivent être neutres.',
         ecoW: 0.1, socW: -0.9,
-        positions: { JM: 1, FR: 2, RG: 1, DB: 1, GA: 2, EP: 2, BR: 4, DL: 3, ML: 4, EZ: 5, NP: null, SD: null }
+        subCurrent: 'Conservatisme',
+        whoDecides: { level: 'Constitution & CEDH', text: 'Une interdiction générale dans la rue se heurte à l’article 10 de la Déclaration de 1789 et à la Convention européenne des droits de l’homme.' },
+        scale: { label: 'Loi de 1905 / Loi de 2004', text: 'La séparation des Églises et de l’État repose historiquement sur la loi du 9 décembre 1905.' },
+        positions: { JM: 1, FR: 2, RG: 1, DB: 1, GA: 2, EP: 2, BR: 4, DL: 3, ML: 4, EZ: 5 }
       },
       { id: 'q60', category: 'Société & Services publics', text: 'Il faut garantir un accès direct à un guichet physique de service public à moins de 20 minutes de chaque commune.',
         contexte: 'La dématérialisation accélérée des démarches administratives isole de nombreux citoyens éloignés du numérique, notamment en zone rurale.',
@@ -802,29 +1003,42 @@
         pour: 'Réimplanter des agents humains maintient la cohésion territoriale, lutte contre la fracture numérique et garantit l’égalité d’accès aux droits.',
         contre: 'Ouvrir et maintenir des guichets physiques dans toutes les zones peu denses engendre des coûts de fonctionnement très élevés pour les collectivités et l’État.',
         ecoW: -0.65, socW: 0.15,
-        positions: { JM: 5, FR: 5, RG: 4, DB: 4, GA: 3, EP: 2, BR: 2, DL: 1, ML: 4, EZ: 2, NP: null, SD: null }
+        subCurrent: 'État-providence / Interventionnisme',
+        whoDecides: { level: 'Gouvernement & Collectivités', text: 'Le maillage des espaces France Services et des agences publiques est piloté conjointement par l’État et les mairies.' },
+        scale: { label: '≈ 2 750 France Services', text: 'Environ 16 % de la population française se déclare en situation d’illectronisme ou éloignée du numérique.' },
+        positions: { JM: 5, FR: 5, RG: 4, DB: 4, GA: 3, EP: 2, BR: 2, DL: 1, ML: 4, EZ: 2 }
       }
     ];
 
+    const SUB_CURRENTS = [
+      { key: 'Libéralisme', lexTerm: 'Libéralisme', color: '#0284c7', desc: 'Liberté d’entreprendre, baisse des impôts et maîtrise des dépenses publiques.' },
+      { key: 'Progressisme', lexTerm: 'Progressisme', color: '#ec4899', desc: 'Droits individuels, réformes sociétales, démocratie renouvelée et ouverture.' },
+      { key: 'Social-démocratie', lexTerm: 'Social-démocratie', color: '#e11d48', desc: 'Économie de marché régulée, justice fiscale et solidarité territoriale.' },
+      { key: 'Souverainisme', lexTerm: 'Souverainisme', color: '#4f46e5', desc: 'Primauté des lois nationales, maîtrise des frontières et indépendance énergétique.' },
+      { key: 'Conservatisme', lexTerm: 'Conservatisme', color: '#1d4ed8', desc: 'Autorité, ordre public, sécurité pénale et préservation des repères traditionnels.' },
+      { key: 'Écologie politique', lexTerm: 'Écologie politique', color: '#059669', desc: 'Transition énergétique, biodiversité et régulation environnementale.' },
+      { key: 'État-providence / Interventionnisme', lexTerm: 'État-providence', color: '#d97706', desc: 'Services publics forts, redistribution et intervention directe de l’État.' }
+    ];
+
     const LEXICON = [
-      { term: 'Libéralisme', cat: 'Courant économique', desc: 'Valorise la liberté d’entreprendre, la concurrence, la baisse des impôts et une intervention limitée de l’État dans l’économie.' },
-      { term: 'Social-démocratie', cat: 'Courant de gauche', desc: 'Accepte l’économie de marché tout en la corrigeant par la fiscalité progressive, le dialogue social et un État-providence protecteur.' },
-      { term: 'Économie sociale et solidaire', cat: 'Sous-catégorie économique', desc: 'Regroupe les coopératives, mutuelles, associations et fondations privilégiant l’utilité sociale et locale plutôt que la maximisation du profit.' },
-      { term: 'Souverainisme', cat: 'Notion clé', desc: 'Idée selon laquelle la France doit garder la maîtrise complète de ses lois, de ses frontières et de sa politique économique face aux institutions supranationales.' },
-      { term: 'Écologie politique', cat: 'Courant transversal', desc: 'Place la préservation du climat et de la biodiversité au cœur des décisions publiques, allant de la transition verte régulée à la sobriété.' },
-      { term: 'Conservatisme', cat: 'Courant sociétal', desc: 'Met l’accent sur la préservation des traditions, l’autorité, l’ordre public et la prudence face aux transformations sociétales rapides.' },
-      { term: 'Progressisme', cat: 'Courant sociétal', desc: 'Favorise l’extension des droits individuels, l’égalité sociale, l’ouverture culturelle et les réformes sociétales.' },
-      { term: 'Universalisme républicain', cat: 'Principe politique', desc: 'Considère tous les citoyens comme égaux devant la loi indépendamment de leurs origines, religions ou appartenances particulières.' },
-      { term: 'État-providence', cat: 'Modèle social', desc: 'Système dans lequel la puissance publique intervient activement pour garantir la protection sociale (santé, retraites, chômage, aides familiales).' },
-      { term: 'Protectionnisme', cat: 'Notion économique', desc: 'Politique visant à protéger les producteurs nationaux de la concurrence étrangère grâce à des droits de douane ou des normes strictes.' },
-      { term: 'Keynésianisme', cat: 'Théorie économique', desc: 'Soutient que l’État doit relancer l’activité économique par la dépense publique et le soutien à la demande en période de crise.' },
-      { term: 'Néolibéralisme', cat: 'Sous-catégorie économique', desc: 'Courant prônant la déréglementation des marchés, les privatisations et l’ouverture maximale au libre-échange international.' },
-      { term: 'Gaullisme', cat: 'Courant historique', desc: 'Insiste sur l’indépendance nationale de la France, un État stratège fort et le lien direct entre le président et le peuple.' },
-      { term: 'Populisme', cat: 'Notion clé', desc: 'Style politique opposant « le peuple » à « l’élite » et appelant fréquemment au recours direct au référendum.' },
-      { term: 'Fédéralisme européen', cat: 'Courant européen', desc: 'Prône une intégration politique accrue de l’Union européenne avec une défense, un budget et un gouvernement communs plus puissants.' },
-      { term: 'Laïcité', cat: 'Principe républicain', desc: 'Séparation de l’État et des religions garantissant à la fois la neutralité des services publics et la liberté de conscience de chacun.' },
-      { term: 'Interventionnisme étatique', cat: 'Notion économique', desc: 'Doctrine selon laquelle l’État doit réguler les marchés, planifier les secteurs stratégiques et garantir des services publics forts.' },
-      { term: 'Écosocialisme', cat: 'Sous-catégorie politique', desc: 'Courant associant critique du capitalisme, redistribution sociale forte et planification écologique contraignante.' }
+      { term: 'Libéralisme', cat: 'Courant économique', desc: 'Valorise la liberté d’entreprendre, la concurrence, la baisse des impôts et une intervention limitée de l’État dans l’économie.', history: '1776 (Adam Smith) & 1789 (Déclaration des droits). Figures : Adam Smith, Benjamin Constant.' },
+      { term: 'Social-démocratie', cat: 'Courant de gauche', desc: 'Accepte l’économie de marché tout en la corrigeant par la fiscalité progressive, le dialogue social et un État-providence protecteur.', history: '1945 (modèle social d’après-guerre) & 1981 (alternance en France). Figures : Jean Jaurès, Willy Brandt.' },
+      { term: 'Économie sociale et solidaire', cat: 'Sous-catégorie économique', desc: 'Regroupe les coopératives, mutuelles, associations et fondations privilégiant l’utilité sociale et locale plutôt que la maximisation du profit.', history: '1901 (loi sur les associations) & 2014 (loi ESS). Figures : Charles Gide, Léon Bourgeois.' },
+      { term: 'Souverainisme', cat: 'Notion clé', desc: 'Idée selon laquelle la France doit garder la maîtrise complète de ses lois, de ses frontières et de sa politique économique face aux institutions supranationales.', history: '1992 (référendum de Maastricht) & 2005 (rejet du TCE). Figures : Charles de Gaulle, Philippe Séguin.' },
+      { term: 'Écologie politique', cat: 'Courant transversal', desc: 'Place la préservation du climat et de la biodiversité au cœur des décisions publiques, allant de la transition verte régulée à la sobriété.', history: '1972 (rapport Meadows) & 2015 (Accord de Paris). Figures : René Dumont, Rachel Carson.' },
+      { term: 'Conservatisme', cat: 'Courant sociétal', desc: 'Met l’accent sur la préservation des traditions, l’autorité, l’ordre public et la prudence face aux transformations sociétales rapides.', history: '1790 (réflexions d’Edmund Burke) & 1958 (Constitution gaulliste). Figures : Edmund Burke, François-René de Chateaubriand.' },
+      { term: 'Progressisme', cat: 'Courant sociétal', desc: 'Favorise l’extension des droits individuels, l’égalité sociale, l’ouverture culturelle et les réformes sociétales.', history: '1936 (Front populaire) & 1981 (abolition de la peine de mort). Figures : Léon Blum, Simone Veil.' },
+      { term: 'Universalisme républicain', cat: 'Principe politique', desc: 'Considère tous les citoyens comme égaux devant la loi indépendamment de leurs origines, religions ou appartenances particulières.', history: '1789 (DDHC) & 1881-1882 (lois scolaires). Figures : Condorcet, Jules Ferry.' },
+      { term: 'État-providence', cat: 'Modèle social', desc: 'Système dans lequel la puissance publique intervient activement pour garantir la protection sociale (santé, retraites, chômage, aides familiales).', history: '1945 (création de la Sécurité sociale). Figures : Ambroise Croizat, William Beveridge.' },
+      { term: 'Protectionnisme', cat: 'Notion économique', desc: 'Politique visant à protéger les producteurs nationaux de la concurrence étrangère grâce à des droits de douane ou des normes strictes.', history: '1892 (tarif Méline) & 2023 (taxe carbone aux frontières). Figures : Friedrich List, Jules Méline.' },
+      { term: 'Keynésianisme', cat: 'Théorie économique', desc: 'Soutient que l’État doit relancer l’activité économique par la dépense publique et le soutien à la demande en période de crise.', history: '1936 (Théorie générale) & 2008 (plans de relance). Figures : John Maynard Keynes, Franklin D. Roosevelt.' },
+      { term: 'Néolibéralisme', cat: 'Sous-catégorie économique', desc: 'Courant prônant la déréglementation des marchés, les privatisations et l’ouverture maximale au libre-échange international.', history: '1979-1980 (tournant Thatcher-Reagan). Figures : Milton Friedman, Friedrich Hayek.' },
+      { term: 'Gaullisme', cat: 'Courant historique', desc: 'Insiste sur l’indépendance nationale de la France, un État stratège fort et le lien direct entre le président et le peuple.', history: '1940 (Appel du 18 juin) & 1958 (Ve République). Figures : Charles de Gaulle, Georges Pompidou.' },
+      { term: 'Populisme', cat: 'Notion clé', desc: 'Style politique opposant « le peuple » à « l’élite » et appelant fréquemment au recours direct au référendum.', history: '1891 (People’s Party aux États-Unis) & 2018 (mouvement des Gilets jaunes). Figures : Jean-Jacques Rousseau (souveraineté populaire).' },
+      { term: 'Fédéralisme européen', cat: 'Courant européen', desc: 'Prône une intégration politique accrue de l’Union européenne avec une défense, un budget et un gouvernement communs plus puissants.', history: '1950 (déclaration Schuman) & 1957 (traité de Rome). Figures : Jean Monnet, Robert Schuman.' },
+      { term: 'Laïcité', cat: 'Principe républicain', desc: 'Séparation de l’État et des religions garantissant à la fois la neutralité des services publics et la liberté de conscience de chacun.', history: '1905 (loi de séparation) & 2004 (signes religieux à l’école). Figures : Aristide Briand, Ferdinand Buisson.' },
+      { term: 'Interventionnisme étatique', cat: 'Notion économique', desc: 'Doctrine selon laquelle l’État doit réguler les marchés, planifier les secteurs stratégiques et garantir des services publics forts.', history: '1946 (planification d’après-guerre). Figures : Jean Monnet (Plan), Pierre Mendès France.' },
+      { term: 'Écosocialisme', cat: 'Sous-catégorie politique', desc: 'Courant associant critique du capitalisme, redistribution sociale forte et planification écologique contraignante.', history: '1970 (émergence de l’écologie sociale) & 2022 (planification écologique). Figures : André Gorz, René Dumont.' }
     ];
 
     const WEIGHT_OPTIONS = [
@@ -846,8 +1060,10 @@
       votes: {},
       weights: {},
       expanded: {},
+      openSubCurrents: {},
       activeCategory: 'Toutes',
       statusFilter: 'all',
+      mapTheme: 'global',
       agendaCandidateId: 'all',
       selectedMapCandId: null,
       detailCandId: null,
@@ -947,11 +1163,12 @@
     }
 
     // =========================================================================
-    // MOTEUR DE CALCUL (EXCLUSION DES NSP & DES POSITIONS NULL)
+    // MOTEUR DE CALCUL (GLOBAL & PAR THÉMATIQUE)
     // =========================================================================
-    function computeUserPosition() {
+    function computeUserPosition(themeCategory = 'global') {
       let ecoNum = 0, ecoDen = 0, socNum = 0, socDen = 0, count = 0;
       QUESTIONS.forEach(q => {
+        if (themeCategory !== 'global' && q.category !== themeCategory) return;
         const v = state.votes[q.id];
         if (!isNumericVote(v)) return;
         count++;
@@ -964,6 +1181,24 @@
       const x = ecoDen > 0 ? Number(((ecoNum / ecoDen) * 10).toFixed(1)) : 0;
       const y = socDen > 0 ? Number(((socNum / socDen) * 10).toFixed(1)) : 0;
       return { x, y, count };
+    }
+
+    function computeCandidatePosition(candidate, themeCategory = 'global') {
+      if (themeCategory === 'global') return { x: candidate.x, y: candidate.y };
+      let ecoNum = 0, ecoDen = 0, socNum = 0, socDen = 0, count = 0;
+      QUESTIONS.forEach(q => {
+        if (q.category !== themeCategory) return;
+        const v = q.positions ? q.positions[candidate.id] : null;
+        if (v === null || v === undefined) return;
+        count++;
+        const norm = (v - 3) / 2;
+        if (q.ecoW !== 0) { ecoNum += norm * q.ecoW; ecoDen += Math.abs(q.ecoW); }
+        if (q.socW !== 0) { socNum += norm * q.socW; socDen += Math.abs(q.socW); }
+      });
+      if (count === 0) return { x: candidate.x, y: candidate.y };
+      const x = ecoDen > 0 ? Number(((ecoNum / ecoDen) * 10).toFixed(1)) : candidate.x;
+      const y = socDen > 0 ? Number(((socNum / socDen) * 10).toFixed(1)) : candidate.y;
+      return { x, y };
     }
 
     function computeWeightedAffinities() {
@@ -984,6 +1219,61 @@
         const affinity = maxScore > 0 ? Math.round((matchScore / maxScore) * 100) : 0;
         return { ...c, affinity, comparedCount };
       }).sort((a, b) => b.affinity - a.affinity);
+    }
+
+    function detectNuances(userPos) {
+      const nuances = [];
+      const x = userPos.x;
+      const y = userPos.y;
+
+      const ecoPos = computeUserPosition('Économie & Fiscalité');
+      const ecoEcol = computeUserPosition('Écologie & Énergie');
+      const secPos = computeUserPosition('Sécurité & Justice');
+      const eurPos = computeUserPosition('Europe & International');
+
+      if (x <= -1.5 && y <= -1.5) {
+        nuances.push({
+          title: 'État fort en économie & repères conservateurs',
+          text: 'Tu soutiens la redistribution et les services publics tout en étant attaché à l’ordre, à la sécurité ou à la souveraineté. C’est une combinaison très fréquente historiquement en France, proche de la tradition du gaullisme social ou du souverainisme populaire.',
+          lex: 'Gaullisme'
+        });
+      }
+      if (x >= 1.5 && y >= 1.5) {
+        nuances.push({
+          title: 'Libéralisme économique & progressisme sociétal',
+          text: 'Tu privilégies l’initiative privée et la maîtrise des dépenses publiques tout en défendant les droits individuels et l’ouverture. Ce profil correspond au courant libéral-social ou réformiste européen.',
+          lex: 'Libéralisme'
+        });
+      }
+      if (ecoEcol && ecoEcol.y >= 2 && ecoPos && ecoPos.x >= 1.5) {
+        nuances.push({
+          title: 'Sensibilité écologique & prudence fiscale',
+          text: 'Tu es favorable à la transition écologique mais méfiant envers la hausse des impôts ou des contraintes économiques lourdes. Cette nuance est au cœur des débats entre écologie incitative (marché, innovation) et écologie de sobriété.',
+          lex: 'Écologie politique'
+        });
+      }
+      if (secPos && secPos.y <= -2 && y >= 1) {
+        nuances.push({
+          title: 'Fermeté sur la sécurité & ouverture sur la société',
+          text: 'Sur les questions de justice et de police tu exprimes une attente de fermeté, alors que sur le reste des sujets sociétaux tu adoptes une posture progressiste. De nombreux électeurs dissocient la protection quotidienne des libertés individuelles.',
+          lex: 'Conservatisme'
+        });
+      }
+      if (eurPos && eurPos.y <= -2 && y >= 0.5) {
+        nuances.push({
+          title: 'Attachement à la souveraineté européenne et nationale',
+          text: 'Tu es plutôt progressiste sur l’ensemble des thèmes tout en souhaitant préserver la maîtrise nationale face aux traités européens. Cette tension illustre la frontière entre souverainisme démocratique et fédéralisme européen.',
+          lex: 'Souverainisme'
+        });
+      }
+      if (!nuances.length) {
+        nuances.push({
+          title: 'Profil cohérent et équilibré',
+          text: 'Tes réponses sur les différents thèmes suivent une logique globalement alignée entre tes choix économiques et sociétaux. Plus tu répondras aux 60 questions, plus d’éventuelles nuances fines pourront apparaître entre les domaines.',
+          lex: 'Universalisme républicain'
+        });
+      }
+      return nuances;
     }
 
     function explainDetailedProfile(x, y, numericAnswered) {
@@ -1034,7 +1324,7 @@
         paragraphs.push(`Sur ${numericAnswered.length} réponses exprimées, tu comptes <strong>${strongCount}</strong> position(s) tranchée(s) (${strongPct}%) et <strong>${nuancedCount}</strong> position(s) nuancée(s) (${nuancedPct}%).`);
       }
 
-      return { label, ecoText, socText, paragraphs, strongCount, nuancedCount, strongPct, nuancedPct };
+      return { label, ecoText, socText, paragraphs };
     }
 
     // =========================================================================
@@ -1080,16 +1370,6 @@
       const searchEl = document.getElementById('glossary-search');
       if (searchEl) searchEl.value = termLabel || '';
       switchTab('glossary');
-      setTimeout(() => {
-        const el = document.getElementById(termId);
-        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }, 120);
-      setTimeout(() => {
-        if (state.highlightedTermId === termId) {
-          state.highlightedTermId = null;
-          renderGlossary();
-        }
-      }, 3500);
     };
 
     window.returnToAnalysis = function() {
@@ -1101,8 +1381,24 @@
     };
 
     // =========================================================================
-    // ONGLET 1 : CARTE CHART.JS & AGENDA
+    // ONGLET 1 : CARTE POLITIQUE & AGENDA
     // =========================================================================
+    function populateMapThemeSelect() {
+      const sel = document.getElementById('map-theme-select');
+      if (!sel) return;
+      sel.innerHTML = `<option value="global">Placement global moyen (${QUESTIONS.length} questions)</option>` +
+        CATEGORIES.map(cat => `<option value="${escapeHtml(cat)}">${escapeHtml(cat)}</option>`).join('');
+      sel.value = state.mapTheme;
+    }
+
+    window.openMapInfoModal = function() {
+      document.getElementById('modal-map-info').classList.remove('hidden');
+    };
+
+    window.closeMapInfoModal = function() {
+      document.getElementById('modal-map-info').classList.add('hidden');
+    };
+
     function renderPoliticalChart() {
       const canvas = document.getElementById('politicalMapCanvas');
       if (!canvas) return;
@@ -1114,9 +1410,43 @@
       const labelColor = dark ? '#e2e8f0' : '#0f172a';
       const subLabelColor = dark ? '#94a3b8' : '#64748b';
 
-      const userPos = computeUserPosition();
+      const userPos = computeUserPosition(state.mapTheme);
       const badge = document.getElementById('map-user-badge');
       const cta = document.getElementById('map-cta-vote');
+      const subtitle = document.getElementById('map-subtitle');
+
+      const candidatePoints = CANDIDATES.map(c => {
+        const pos = computeCandidatePosition(c, state.mapTheme);
+        return { x: pos.x, y: pos.y, meta: c };
+      });
+
+      // Échelle dynamique automatique sur les axes X/Y en vue thématique
+      let xMin = -10, xMax = 10, yMin = -10, yMax = 10;
+      if (state.mapTheme !== 'global') {
+        const allPts = [...candidatePoints];
+        if (userPos) allPts.push({ x: userPos.x, y: userPos.y });
+        const xs = allPts.map(p => p.x);
+        const ys = allPts.map(p => p.y);
+        const rawMinX = Math.min(...xs);
+        const rawMaxX = Math.max(...xs);
+        const rawMinY = Math.min(...ys);
+        const rawMaxY = Math.max(...ys);
+        const spanX = Math.max(rawMaxX - rawMinX, 2);
+        const spanY = Math.max(rawMaxY - rawMinY, 2);
+        const padX = Math.max(spanX * 0.18, 1.2);
+        const padY = Math.max(spanY * 0.18, 1.2);
+        xMin = Math.max(-10, Math.floor((rawMinX - padX) * 2) / 2);
+        xMax = Math.min(10, Math.ceil((rawMaxX + padX) * 2) / 2);
+        yMin = Math.max(-10, Math.floor((rawMinY - padY) * 2) / 2);
+        yMax = Math.min(10, Math.ceil((rawMaxY + padY) * 2) / 2);
+      }
+
+      if (subtitle) {
+        subtitle.textContent = state.mapTheme === 'global'
+          ? '(-10 à +10)'
+          : `• ${state.mapTheme} (échelle ajustée)`;
+      }
+
       if (userPos) {
         badge.classList.remove('hidden');
         cta.classList.add('hidden');
@@ -1127,7 +1457,7 @@
 
       const datasets = [{
         label: 'Candidats',
-        data: CANDIDATES.map(c => ({ x: c.x, y: c.y, meta: c })),
+        data: candidatePoints,
         backgroundColor: CANDIDATES.map(c => c.color),
         borderColor: dark ? '#020617' : '#ffffff',
         borderWidth: 2,
@@ -1156,12 +1486,14 @@
           ctx.font = '700 10px Inter, sans-serif';
           ctx.fillStyle = subLabelColor;
           ctx.textAlign = 'center';
-          ctx.fillText('PROGRESSISME (+10)', x.getPixelForValue(0), y.top + 12);
-          ctx.fillText('CONSERVATISME / SOUVERAINISME (-10)', x.getPixelForValue(0), y.bottom - 5);
+          const midX = (x.left + x.right) / 2;
+          const midY = (y.top + y.bottom) / 2;
+          ctx.fillText('PROGRESSISME', midX, y.top + 12);
+          ctx.fillText('CONSERVATISME / SOUVERAINISME', midX, y.bottom - 5);
           ctx.textAlign = 'left';
-          ctx.fillText('INTERVENTION', x.left + 4, y.getPixelForValue(0) - 6);
+          ctx.fillText('INTERVENTION', x.left + 4, (y.min <= 0 && y.max >= 0 ? y.getPixelForValue(0) : midY) - 6);
           ctx.textAlign = 'right';
-          ctx.fillText('LIBÉRALISME', x.right - 4, y.getPixelForValue(0) - 6);
+          ctx.fillText('LIBÉRALISME', x.right - 4, (y.min <= 0 && y.max >= 0 ? y.getPixelForValue(0) : midY) - 6);
 
           chart.data.datasets.forEach((ds, dsIdx) => {
             const meta = chart.getDatasetMeta(dsIdx);
@@ -1194,14 +1526,14 @@
           },
           scales: {
             x: {
-              min: -10, max: 10,
+              min: xMin, max: xMax,
               grid: { color: c => c.tick.value === 0 ? zeroAxisColor : gridColor, lineWidth: c => c.tick.value === 0 ? 1.5 : 1 },
-              ticks: { stepSize: 5, color: subLabelColor, font: { size: 9 } }
+              ticks: { color: subLabelColor, font: { size: 9 } }
             },
             y: {
-              min: -10, max: 10,
+              min: yMin, max: yMax,
               grid: { color: c => c.tick.value === 0 ? zeroAxisColor : gridColor, lineWidth: c => c.tick.value === 0 ? 1.5 : 1 },
-              ticks: { stepSize: 5, color: subLabelColor, font: { size: 9 } }
+              ticks: { color: subLabelColor, font: { size: 9 } }
             }
           },
           plugins: {
@@ -1222,6 +1554,7 @@
 
     function renderMapSelectedCard(c) {
       const card = document.getElementById('map-selected-card');
+      const pos = computeCandidatePosition(c, state.mapTheme);
       card.classList.remove('hidden');
       card.innerHTML = `
         <div class="flex items-start justify-between gap-3">
@@ -1232,11 +1565,11 @@
               <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${escapeHtml(c.party)}</p>
             </div>
           </div>
-          <button onclick="document.getElementById('map-selected-card').classList.add('hidden')" class="text-slate-400 hover:text-slate-700 dark:hover:text-white text-lg leading-none px-1">&times;</button>
+          <button type="button" onclick="document.getElementById('map-selected-card').classList.add('hidden')" class="text-slate-400 hover:text-slate-700 dark:hover:text-white text-lg leading-none px-1">&times;</button>
         </div>
         <p class="text-xs text-slate-600 dark:text-slate-300 mt-2.5 leading-relaxed">${escapeHtml(c.bio)}</p>
         <div class="mt-3 pt-2.5 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-[11px]">
-          <span class="text-slate-500">Éco: <strong class="text-slate-900 dark:text-white">${c.x > 0 ? '+' : ''}${c.x}</strong> • Soc: <strong class="text-slate-900 dark:text-white">${c.y > 0 ? '+' : ''}${c.y}</strong></span>
+          <span class="text-slate-500">Éco: <strong class="text-slate-900 dark:text-white">${pos.x > 0 ? '+' : ''}${pos.x}</strong> • Soc: <strong class="text-slate-900 dark:text-white">${pos.y > 0 ? '+' : ''}${pos.y}</strong></span>
           <a href="${escapeHtml(c.url)}" target="_blank" rel="noopener" class="font-bold text-blue-700 dark:text-amber-400 hover:underline">Source ↗</a>
         </div>
       `;
@@ -1280,14 +1613,14 @@
     }
 
     // =========================================================================
-    // ONGLET 2 : AVIS (60 QUESTIONS + NSP + PASTILLES CLIQUABLES)
+    // ONGLET 2 : AVIS (60 QUESTIONS + ACCORDÉONS + POPOVERS)
     // =========================================================================
     function renderCategoryFilters() {
       const wrap = document.getElementById('category-filters');
       const cats = ['Toutes', ...CATEGORIES];
       wrap.innerHTML = cats.map(cat => {
         const active = state.activeCategory === cat;
-        return `<button onclick="setCategory('${escapeHtml(cat)}')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border transition ${active ? 'bg-blue-700 text-white border-blue-700 dark:bg-amber-500 dark:text-slate-950 dark:border-amber-500' : 'bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-950 dark:text-slate-300 dark:border-slate-700'}">${escapeHtml(cat)}</button>`;
+        return `<button type="button" onclick="setCategory('${escapeHtml(cat)}')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold border transition ${active ? 'bg-blue-700 text-white border-blue-700 dark:bg-amber-500 dark:text-slate-950 dark:border-amber-500' : 'bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-950 dark:text-slate-300 dark:border-slate-700'}">${escapeHtml(cat)}</button>`;
       }).join('');
     }
 
@@ -1339,6 +1672,40 @@
       renderQuestions();
     };
 
+    window.openInfoPopover = function(qId, type) {
+      const q = QUESTIONS.find(x => x.id === qId);
+      if (!q) return;
+      const isWho = type === 'who';
+      const title = isWho ? 'Qui décide quoi ?' : 'Ordre de grandeur';
+      const badge = isWho ? q.whoDecides.level : q.scale.label;
+      const text = isWho ? q.whoDecides.text : q.scale.text;
+      const badgeCls = isWho
+        ? 'bg-indigo-50 text-indigo-800 border-indigo-200 dark:bg-indigo-500/20 dark:text-indigo-300 dark:border-indigo-500/30'
+        : 'bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-500/20 dark:text-amber-300 dark:border-amber-500/30';
+
+      document.getElementById('modal-info-popover-content').innerHTML = `
+        <div class="flex items-start justify-between gap-2">
+          <div class="space-y-1">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500">${title}</span>
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white leading-snug">${escapeHtml(q.text)}</h3>
+          </div>
+          <button type="button" onclick="closeInfoPopover()" class="text-slate-400 hover:text-slate-700 dark:hover:text-white text-xl leading-none px-1">&times;</button>
+        </div>
+        <div>
+          <span class="inline-block text-xs font-extrabold px-2.5 py-1 rounded-full border ${badgeCls}">${escapeHtml(badge)}</span>
+        </div>
+        <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">${escapeHtml(text)}</p>
+        <div class="pt-2 border-t border-slate-200 dark:border-slate-800 flex justify-end">
+          <button type="button" onclick="closeInfoPopover()" class="px-3.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200">Compris</button>
+        </div>
+      `;
+      document.getElementById('modal-info-popover').classList.remove('hidden');
+    };
+
+    window.closeInfoPopover = function() {
+      document.getElementById('modal-info-popover').classList.add('hidden');
+    };
+
     window.openCandidateSourceModal = function(qId, candId) {
       const q = QUESTIONS.find(x => x.id === qId);
       const c = CANDIDATES.find(x => x.id === candId);
@@ -1359,7 +1726,7 @@
               <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${escapeHtml(c.party)}</p>
             </div>
           </div>
-          <button onclick="closeCandidateSourceModal()" class="text-slate-400 hover:text-slate-700 dark:hover:text-white text-xl leading-none px-1">&times;</button>
+          <button type="button" onclick="closeCandidateSourceModal()" class="text-slate-400 hover:text-slate-700 dark:hover:text-white text-xl leading-none px-1">&times;</button>
         </div>
         <div>${posBadge}</div>
         ${note ? `<p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">${escapeHtml(note)}</p>` : ''}
@@ -1368,7 +1735,7 @@
             <span>Consulter la source</span>
             <span>↗</span>
           </a>
-          <button onclick="closeCandidateSourceModal()" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200">Fermer</button>
+          <button type="button" onclick="closeCandidateSourceModal()" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-200">Fermer</button>
         </div>
       `;
       document.getElementById('modal-candidate-source').classList.remove('hidden');
@@ -1397,37 +1764,68 @@
         const curWeight = getWeight(q.id);
         const isOpen = !!state.expanded[q.id] || isHandledVote(userVote);
         const globalIdx = QUESTIONS.findIndex(x => x.id === q.id) + 1;
-
         const missingCands = CANDIDATES.filter(c => !q.positions || q.positions[c.id] === null || q.positions[c.id] === undefined);
 
         return `
           <article class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-[10px] font-bold uppercase tracking-wide text-blue-700 dark:text-sky-400 bg-blue-50 dark:bg-sky-500/10 px-2 py-0.5 rounded-full border border-blue-200 dark:border-sky-500/20">${escapeHtml(q.category)}</span>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-[10px] font-bold uppercase tracking-wide text-blue-700 dark:text-sky-400 bg-blue-50 dark:bg-sky-500/10 px-2 py-0.5 rounded-full border border-blue-200 dark:border-sky-500/20">${escapeHtml(q.category)}</span>
+                <span class="text-[10px] font-semibold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-full">${escapeHtml(q.subCurrent)}</span>
+              </div>
               <span class="text-[10px] font-semibold text-slate-500">Q${globalIdx}/${QUESTIONS.length}</span>
             </div>
 
             <h3 class="text-sm font-bold text-slate-900 dark:text-white leading-snug">${escapeHtml(q.text)}</h3>
 
-            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed"><strong class="text-slate-900 dark:text-white">Contexte :</strong> ${escapeHtml(q.contexte)}</p>
-
-            <div class="bg-amber-50 border border-amber-200 dark:bg-amber-950/35 dark:border-amber-500/40 rounded-xl p-3 space-y-1">
-              <div class="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-amber-800 dark:text-amber-400">
-                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M12 2a10 10 0 100 20 10 10 0 000-20z"/></svg>
-                <span>Situation actuelle (fin 2026)</span>
-              </div>
-              <p class="text-xs text-amber-950 dark:text-amber-100/90 leading-relaxed">${escapeHtml(q.situationActuelle)}</p>
+            <!-- Icônes pédagogiques cliquables -->
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="openInfoPopover('${q.id}', 'who')" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-800 border border-indigo-200 hover:bg-indigo-100 dark:bg-indigo-500/15 dark:text-indigo-300 dark:border-indigo-500/30 text-[10px] font-bold transition">
+                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 6h18M12 3v18M6 10l-3 5h6l-3-5zm12 0l-3 5h6l-3-5z"/></svg>
+                <span>Qui décide quoi ?</span>
+              </button>
+              <button type="button" onclick="openInfoPopover('${q.id}', 'scale')" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-500/30 text-[10px] font-bold transition">
+                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 19h16M7 16v-5m5 5V7m5 9v-8"/></svg>
+                <span>Ordre de grandeur</span>
+              </button>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-              <div class="bg-emerald-50 border border-emerald-200 dark:bg-emerald-950/25 dark:border-emerald-500/30 rounded-xl p-3">
-                <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-400 block mb-1">Arguments Pour</span>
-                <p class="text-emerald-950 dark:text-slate-200 leading-relaxed">${escapeHtml(q.pour)}</p>
-              </div>
-              <div class="bg-rose-50 border border-rose-200 dark:bg-rose-950/25 dark:border-rose-500/30 rounded-xl p-3">
-                <span class="text-[10px] font-bold uppercase tracking-wider text-rose-800 dark:text-rose-400 block mb-1">Arguments Contre</span>
-                <p class="text-rose-950 dark:text-slate-200 leading-relaxed">${escapeHtml(q.contre)}</p>
-              </div>
+            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed"><strong class="text-slate-900 dark:text-white">Contexte :</strong> ${escapeHtml(q.contexte)}</p>
+
+            <!-- Détails déroulables fermés par défaut pour alléger la lecture mobile -->
+            <div class="space-y-2">
+              <details class="group bg-amber-50 border border-amber-200 dark:bg-amber-950/35 dark:border-amber-500/40 rounded-xl overflow-hidden">
+                <summary class="cursor-pointer select-none px-3 py-2 flex items-center justify-between gap-2 text-[11px] font-bold uppercase tracking-wider text-amber-800 dark:text-amber-400 list-none">
+                  <span class="flex items-center gap-1.5">
+                    <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M12 2a10 10 0 100 20 10 10 0 000-20z"/></svg>
+                    <span>Situation actuelle (fin 2026)</span>
+                  </span>
+                  <span class="text-[10px] transition-transform duration-200 group-open:rotate-180">▼</span>
+                </summary>
+                <div class="px-3 pb-3 pt-2 text-xs text-amber-950 dark:text-amber-100/90 leading-relaxed border-t border-amber-200/60 dark:border-amber-500/20">
+                  ${escapeHtml(q.situationActuelle)}
+                </div>
+              </details>
+
+              <details class="group bg-slate-50 border border-slate-200 dark:bg-slate-950/60 dark:border-slate-700/80 rounded-xl overflow-hidden">
+                <summary class="cursor-pointer select-none px-3 py-2 flex items-center justify-between gap-2 text-[11px] font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 list-none">
+                  <span class="flex items-center gap-1.5">
+                    <svg class="w-3.5 h-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+                    <span>Arguments Pour / Contre</span>
+                  </span>
+                  <span class="text-[10px] transition-transform duration-200 group-open:rotate-180">▼</span>
+                </summary>
+                <div class="p-2.5 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs border-t border-slate-200/70 dark:border-slate-800">
+                  <div class="bg-emerald-50 border border-emerald-200 dark:bg-emerald-950/25 dark:border-emerald-500/30 rounded-xl p-3">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-400 block mb-1">Arguments Pour</span>
+                    <p class="text-emerald-950 dark:text-slate-200 leading-relaxed">${escapeHtml(q.pour)}</p>
+                  </div>
+                  <div class="bg-rose-50 border border-rose-200 dark:bg-rose-950/25 dark:border-rose-500/30 rounded-xl p-3">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-rose-800 dark:text-rose-400 block mb-1">Arguments Contre</span>
+                    <p class="text-rose-950 dark:text-slate-200 leading-relaxed">${escapeHtml(q.contre)}</p>
+                  </div>
+                </div>
+              </details>
             </div>
 
             <div class="space-y-1.5 pt-1">
@@ -1435,7 +1833,7 @@
               <div class="grid grid-cols-4 gap-1.5">
                 ${WEIGHT_OPTIONS.map(w => {
                   const active = curWeight === w.value;
-                  return `<button onclick="setWeight('${q.id}', ${w.value})" class="py-1.5 px-1 rounded-xl border text-[11px] font-bold transition ${active ? 'bg-amber-500 text-slate-950 border-amber-500 shadow-sm' : 'bg-slate-50 text-slate-700 border-slate-200 dark:bg-slate-950 dark:text-slate-300 dark:border-slate-700'}">
+                  return `<button type="button" onclick="setWeight('${q.id}', ${w.value})" class="py-1.5 px-1 rounded-xl border text-[11px] font-bold transition ${active ? 'bg-amber-500 text-slate-950 border-amber-500 shadow-sm' : 'bg-slate-50 text-slate-700 border-slate-200 dark:bg-slate-950 dark:text-slate-300 dark:border-slate-700'}">
                     <span class="block leading-tight">${w.label}</span>
                     <span class="text-[10px] opacity-80">${w.mult}</span>
                   </button>`;
@@ -1447,14 +1845,14 @@
               <div class="flex items-center justify-between gap-2">
                 <span class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Ton avis</span>
                 <div class="flex items-center gap-3">
-                  <button onclick="voteNsp('${q.id}')" class="text-[10px] font-bold px-2 py-0.5 rounded-lg border transition ${isNsp ? 'bg-slate-800 text-white border-slate-800 dark:bg-slate-200 dark:text-slate-950' : 'bg-slate-100 text-slate-600 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700'}">Ne se prononce pas</button>
-                  ${isHandledVote(userVote) ? `<button onclick="clearVote('${q.id}')" class="text-[10px] font-semibold text-slate-500 hover:text-rose-600 underline">Effacer</button>` : ''}
+                  <button type="button" onclick="voteNsp('${q.id}')" class="text-[10px] font-bold px-2 py-0.5 rounded-lg border transition ${isNsp ? 'bg-slate-800 text-white border-slate-800 dark:bg-slate-200 dark:text-slate-950' : 'bg-slate-100 text-slate-600 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700'}">Ne se prononce pas</button>
+                  ${isHandledVote(userVote) ? `<button type="button" onclick="clearVote('${q.id}')" class="text-[10px] font-semibold text-slate-500 hover:text-rose-600 underline">Effacer</button>` : ''}
                 </div>
               </div>
               <div class="grid grid-cols-5 gap-1.5">
                 ${SCALE_OPTIONS.map(opt => {
                   const active = userVote === opt.value;
-                  return `<button onclick="voteQuestion('${q.id}', ${opt.value})" class="py-2 px-1 rounded-xl border text-center transition ${active ? opt.active + ' shadow-md' : 'bg-slate-50 text-slate-700 border-slate-200 dark:bg-slate-950 dark:text-slate-300 dark:border-slate-700'}">
+                  return `<button type="button" onclick="voteQuestion('${q.id}', ${opt.value})" class="py-2 px-1 rounded-xl border text-center transition ${active ? opt.active + ' shadow-md' : 'bg-slate-50 text-slate-700 border-slate-200 dark:bg-slate-950 dark:text-slate-300 dark:border-slate-700'}">
                     <span class="block text-xs font-extrabold leading-none">${opt.short}</span>
                     <span class="block text-[9px] font-semibold mt-1 leading-tight truncate">${opt.label}</span>
                   </button>`;
@@ -1463,7 +1861,7 @@
             </div>
 
             <div class="pt-2 border-t border-slate-200 dark:border-slate-800">
-              <button onclick="toggleCandidatesPanel('${q.id}')" class="w-full flex items-center justify-between text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-blue-700 dark:hover:text-amber-400">
+              <button type="button" onclick="toggleCandidatesPanel('${q.id}')" class="w-full flex items-center justify-between text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-blue-700 dark:hover:text-amber-400">
                 <span>Placement des 10 candidats (cliquer sur les initiales pour la source)</span>
                 <span class="text-[10px]">${isOpen ? '▲' : '▼'}</span>
               </button>
@@ -1501,11 +1899,16 @@
     }
 
     // =========================================================================
-    // ONGLET 3 : ANALYSE + DIAGNOSTIC + SUJETS PRIORITAIRES + DÉTAIL CANDIDAT
+    // ONGLET 3 : ANALYSE (DIAGNOSTIC + VOS NUANCES + SOUS-COURANTS)
     // =========================================================================
+    window.toggleSubCurrent = function(key) {
+      state.openSubCurrents[key] = !state.openSubCurrents[key];
+      renderAnalysis();
+    };
+
     function renderAnalysis() {
       const container = document.getElementById('analysis-container');
-      const userPos = computeUserPosition();
+      const userPos = computeUserPosition('global');
       const ranked = computeWeightedAffinities();
       const handledCount = getHandledCount();
       const numericAnswered = QUESTIONS.filter(q => isNumericVote(state.votes[q.id]));
@@ -1514,14 +1917,15 @@
         container.innerHTML = `
           <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 text-center border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
             <h2 class="text-base font-bold text-slate-900 dark:text-white">Aucune analyse disponible</h2>
-            <p class="text-xs text-slate-500 dark:text-slate-400 max-w-sm mx-auto">Réponds à au moins une question (hors « Ne se prononce pas ») dans l'onglet <strong class="text-blue-700 dark:text-amber-400">Avis</strong> pour afficher ton profil expliqué et ton classement pondéré.</p>
-            <button onclick="switchTab('vote')" class="px-4 py-2 rounded-xl bg-blue-700 dark:bg-amber-500 text-white dark:text-slate-950 text-xs font-bold">Répondre aux questions</button>
+            <p class="text-xs text-slate-500 dark:text-slate-400 max-w-sm mx-auto">Réponds à au moins une question (hors « Ne se prononce pas ») dans l'onglet <strong class="text-blue-700 dark:text-amber-400">Avis</strong> pour afficher ton profil expliqué, tes nuances et ton classement pondéré.</p>
+            <button type="button" onclick="switchTab('vote')" class="px-4 py-2 rounded-xl bg-blue-700 dark:bg-amber-500 text-white dark:text-slate-950 text-xs font-bold">Répondre aux questions</button>
           </div>
         `;
         return;
       }
 
       const exp = explainDetailedProfile(userPos.x, userPos.y, numericAnswered);
+      const nuances = detectNuances(userPos);
       const ecoPct = Math.round(((userPos.x + 10) / 20) * 100);
       const socPct = Math.round(((userPos.y + 10) / 20) * 100);
 
@@ -1565,9 +1969,87 @@
             }).join('')}
           </div>
         </div>
-      ` : `
-        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm text-xs text-slate-500 dark:text-slate-400">
-          Astuce : utilise les boutons <strong class="text-amber-600 dark:text-amber-400">Important (×2)</strong> ou <strong class="text-amber-600 dark:text-amber-400">Prioritaire (×3)</strong> dans l’onglet <strong>Avis</strong> pour voir ici la synthèse de tes sujets clés.
+      ` : '';
+
+      const nuancesHTML = `
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-400">Pédagogie & paradoxes</span>
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white">Vos nuances</h3>
+          </div>
+          <div class="space-y-2.5">
+            ${nuances.map(n => `
+              <div class="p-3 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/25 border border-indigo-200/80 dark:border-indigo-500/30 space-y-1.5">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                  <span class="text-xs font-bold text-slate-900 dark:text-white">${escapeHtml(n.title)}</span>
+                  ${lexLink(n.lex, n.lex)}
+                </div>
+                <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">${escapeHtml(n.text)}</p>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      const scoreLabelsShort = { 1: '1/5 Pas du tout', 2: '2/5 Plutôt pas', 3: '3/5 Neutre', 4: '4/5 Plutôt oui', 5: '5/5 Tout à fait' };
+      const subCurrentsHTML = `
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-blue-700 dark:text-amber-400">Catégorisation idéologique</span>
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white">Sous-courants politiques</h3>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400">Clique sur un courant pour voir les questions exactes qui en relèvent et tes réponses.</p>
+          </div>
+          <div class="space-y-2">
+            ${SUB_CURRENTS.map(sc => {
+              const qs = QUESTIONS.filter(q => q.subCurrent === sc.key);
+              const answeredQs = qs.filter(q => isNumericVote(state.votes[q.id]));
+              const avgScore = answeredQs.length
+                ? Math.round((answeredQs.reduce((s, q) => s + ((state.votes[q.id] - 1) / 4) * 100, 0)) / answeredQs.length)
+                : null;
+              const isOpen = !!state.openSubCurrents[sc.key];
+              const trendText = avgScore === null
+                ? 'Non répondu'
+                : (avgScore >= 60 ? `${avgScore}% favorable` : avgScore <= 40 ? `${avgScore}% plutôt réservé` : `${avgScore}% nuancé`);
+
+              return `
+                <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 overflow-hidden">
+                  <button type="button" onclick="toggleSubCurrent('${escapeHtml(sc.key)}')" class="w-full p-3 flex items-center justify-between gap-2 text-left hover:bg-slate-100/70 dark:hover:bg-slate-900/70 transition">
+                    <div class="min-w-0 space-y-0.5">
+                      <div class="flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${sc.color}"></span>
+                        <span class="text-xs font-bold text-slate-900 dark:text-white truncate">${escapeHtml(sc.key)}</span>
+                        <span class="text-[10px] text-slate-500">(${qs.length} q.)</span>
+                      </div>
+                      <p class="text-[10px] text-slate-500 dark:text-slate-400 truncate">${escapeHtml(sc.desc)}</p>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                      <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200">${trendText}</span>
+                      <span class="text-[10px] text-slate-400">${isOpen ? '▲' : '▼'}</span>
+                    </div>
+                  </button>
+                  ${isOpen ? `
+                    <div class="px-3 pb-3 pt-1 border-t border-slate-200 dark:border-slate-800 space-y-2 fade-in">
+                      <div class="flex justify-end">
+                        ${lexLink('Voir la fiche Lexique', sc.lexTerm)}
+                      </div>
+                      <div class="space-y-1.5">
+                        ${qs.map(q => {
+                          const v = state.votes[q.id];
+                          const vTxt = v === NSP_VALUE ? 'NSP' : (isNumericVote(v) ? scoreLabelsShort[v] : 'Non répondu');
+                          return `
+                            <div class="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 flex items-start justify-between gap-2 text-[11px]">
+                              <span class="text-slate-700 dark:text-slate-300 leading-snug"><strong class="text-slate-400 uppercase mr-1">${q.id}</strong>${escapeHtml(q.text)}</span>
+                              <span class="shrink-0 font-bold text-blue-700 dark:text-amber-400 text-[10px]">${vTxt}</span>
+                            </div>
+                          `;
+                        }).join('')}
+                      </div>
+                    </div>
+                  ` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
         </div>
       `;
 
@@ -1625,6 +2107,8 @@
           </div>
         </div>
 
+        ${nuancesHTML}
+        ${subCurrentsHTML}
         ${prioritiesHTML}
 
         <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm space-y-3">
@@ -1718,7 +2202,7 @@
               <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${escapeHtml(c.party)}</p>
             </div>
           </div>
-          <button onclick="closeCandidateDetailModal()" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center text-lg leading-none">&times;</button>
+          <button type="button" onclick="closeCandidateDetailModal()" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center text-lg leading-none">&times;</button>
         </div>
 
         <div class="flex-1 overflow-y-auto p-4 space-y-4">
@@ -1747,7 +2231,7 @@
                   {k:'all', l:'Toutes'},
                   {k:'agree', l:'Accords'},
                   {k:'disagree', l:'Désaccords'}
-                ].map(f => `<button onclick="setCandidateDetailFilter('${f.k}')" class="px-2.5 py-1 rounded-lg text-[10px] font-bold transition ${state.detailFilter===f.k ? 'bg-blue-700 text-white dark:bg-amber-500 dark:text-slate-950' : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'}">${f.l}</button>`).join('')}
+                ].map(f => `<button type="button" onclick="setCandidateDetailFilter('${f.k}')" class="px-2.5 py-1 rounded-lg text-[10px] font-bold transition ${state.detailFilter===f.k ? 'bg-blue-700 text-white dark:bg-amber-500 dark:text-slate-950' : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'}">${f.l}</button>`).join('')}
               </div>
             </div>
 
@@ -1803,23 +2287,33 @@
     }
 
     // =========================================================================
-    // ONGLET 5 : LEXIQUE (18 FICHES)
+    // ONGLET 5 : LEXIQUE (18 FICHES + BOUSSOLE HISTORIQUE)
     // =========================================================================
     function renderGlossary() {
       const q = (document.getElementById('glossary-search').value || '').toLowerCase().trim();
       const filtered = LEXICON.filter(item =>
-        !q || item.term.toLowerCase().includes(q) || item.cat.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q)
+        !q ||
+        item.term.toLowerCase().includes(q) ||
+        item.cat.toLowerCase().includes(q) ||
+        item.desc.toLowerCase().includes(q) ||
+        (item.history && item.history.toLowerCase().includes(q))
       );
       document.getElementById('glossary-list').innerHTML = filtered.map(item => {
         const termId = slugifyTerm(item.term);
         const isHighlighted = state.highlightedTermId === termId;
         return `
-          <div id="${termId}" class="bg-white dark:bg-slate-900 rounded-2xl p-4 border transition-all duration-500 shadow-sm space-y-1.5 ${isHighlighted ? 'border-blue-600 dark:border-amber-400 ring-2 ring-blue-500/30 dark:ring-amber-400/30' : 'border-slate-200 dark:border-slate-800'}">
+          <div id="${termId}" class="bg-white dark:bg-slate-900 rounded-2xl p-4 border transition-all duration-500 shadow-sm space-y-2 ${isHighlighted ? 'border-blue-600 dark:border-amber-400 ring-2 ring-blue-500/30 dark:ring-amber-400/30' : 'border-slate-200 dark:border-slate-800'}">
             <div class="flex items-center justify-between gap-2">
               <h3 class="text-sm font-bold text-slate-900 dark:text-white">${escapeHtml(item.term)}</h3>
               <span class="shrink-0 text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-blue-700 dark:text-amber-300">${escapeHtml(item.cat)}</span>
             </div>
             <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${escapeHtml(item.desc)}</p>
+            ${item.history ? `
+              <div class="p-2.5 rounded-xl bg-amber-50/70 dark:bg-amber-950/25 border border-amber-200/80 dark:border-amber-500/25 flex items-start gap-2">
+                <svg class="w-3.5 h-3.5 text-amber-700 dark:text-amber-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                <div class="text-[11px] text-amber-950 dark:text-amber-100/90 leading-snug"><strong class="text-amber-800 dark:text-amber-400">Boussole historique :</strong> ${escapeHtml(item.history)}</div>
+              </div>
+            ` : ''}
           </div>
         `;
       }).join('') || `<div class="bg-white dark:bg-slate-900 rounded-2xl p-6 text-center text-xs text-slate-500 border border-slate-200 dark:border-slate-800">Aucun terme trouvé.</div>`;
@@ -1845,6 +2339,7 @@
       if (Array.isArray(data.questions) && data.questions.length) QUESTIONS = data.questions;
       if (Array.isArray(data.agenda)) AGENDA = data.agenda;
       populateAgendaFilter();
+      populateMapThemeSelect();
       updateProgressUI();
       renderCandidates();
       renderPoliticalChart();
@@ -1888,6 +2383,7 @@
       loadLocalState();
       updateProgressUI();
       populateAgendaFilter();
+      populateMapThemeSelect();
 
       if (window.matchMedia) {
         const mq = window.matchMedia('(prefers-color-scheme: dark)');
@@ -1902,6 +2398,12 @@
 
       document.querySelectorAll('.nav-btn').forEach(btn => {
         btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      document.getElementById('map-theme-select').addEventListener('change', e => {
+        state.mapTheme = e.target.value;
+        document.getElementById('map-selected-card').classList.add('hidden');
+        renderPoliticalChart();
       });
 
       document.getElementById('agenda-candidate-filter').addEventListener('change', e => {
